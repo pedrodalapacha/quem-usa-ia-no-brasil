@@ -86,4 +86,21 @@
 
 **Onde paramos:** Fase 3 pronta e publicada.
 
-**Próximo passo:** OK de Pedro para push; depois Fase 4 (SQL no DuckDB + `excel/conferencia.xlsx`).
+**Próximo passo:** ~~OK de Pedro para push; depois Fase 4~~ feito.
+
+## 10/12/2026 — Fase 4 (SQL + conferência em Excel)
+
+**Feito**
+- `sql/00_base.sql`: visão `pessoas`, tabela `dimensoes` (formato longo, 12 recortes) e macro `estimar()` (proporção, margem por pesos replicados com função de janela, regra para grupos pequenos).
+- `sql/01`–`04`: uma consulta por pergunta (P1 uso de IA, P3 finalidade, P4 motivos, P5 ocupados) → `data/marts/*.parquet`. `sql/05`: conferência com o universo do Cetic.
+- `src/rodar_sql.py`: roda tudo, confere junções (sem explosão de linhas), 200 réplicas por grupo, SQL × Python (diferença máx. 3,4e-13) e gera `excel/conferencia.xlsx` (fórmulas de diferença e situação).
+- Conferência: 340 células de M1/M2/M3 → 268 idênticas, 72 só arredondamento (o Cetic grava alguns valores com menos casas), 0 divergentes.
+
+**Achados técnicos**
+- DuckDB 2.0: relações não têm mais `fetchone()`; e o resultado de `execute()` precisa ser consumido inteiro.
+- Grupos minúsculos (analfabetos que usaram IA, n = 2) têm réplicas sem ninguém sorteado (0/0): tratadas como réplica inválida, em SQL e em Python. Nenhum desses grupos passa na regra.
+- As tabelas publicadas usam "-" para não resposta ao item (4 células, identidade de gênero "Travesti" na M2).
+
+**Onde paramos:** Fase 4 pronta, sem push. Pendentes de decisão de Pedro: (1) versionar ou não os marts e o Excel; (2) classificação das barreiras da pergunta 4.
+
+**Próximo passo:** Fase 6 (análises), começando pela explicação de regressão logística ponderada e efeitos marginais.

@@ -54,8 +54,12 @@ def proporcao(df: pd.DataFrame, y: str, peso: str = "PESO", fator: float = FATOR
     valores = base[y].to_numpy(dtype=float)
     p = (valores * base[peso]).sum() / base[peso].sum()
     pesos_rep = base[REPS].to_numpy(dtype=float)
-    p_rep = (pesos_rep * valores[:, None]).sum(axis=0) / pesos_rep.sum(axis=0)
-    var = fator * ((p_rep - p_rep.mean()) ** 2).sum() / (len(REPS) - 1)
+    soma_rep = pesos_rep.sum(axis=0)
+    # Réplica em que nenhum entrevistado do grupo foi sorteado: estimativa indefinida (0/0), fica de fora.
+    # Mesmo tratamento da macro SQL (sql/00_base.sql). Só ocorre em grupos minúsculos.
+    with np.errstate(invalid="ignore", divide="ignore"):
+        p_rep = np.where(soma_rep > 0, (pesos_rep * valores[:, None]).sum(axis=0) / soma_rep, np.nan)
+    var = fator * np.nansum((p_rep - np.nanmean(p_rep)) ** 2) / (len(REPS) - 1)
     return Estimativa(100 * p, 100 * Z_95 * np.sqrt(var), len(base))
 
 
