@@ -77,6 +77,19 @@ Fixada antes de qualquer resultado do modelo. Só foram vistas contagens de entr
 
 **"Ocupado" pode ser mediador:** parte do efeito da escolaridade pode passar pelo trabalho (quem estudou mais trabalha mais, e em funções que usam IA). A diferença entre o AME da escolaridade **sem** e **com** "ocupado" no modelo mede quanto do efeito da escolaridade é absorvido pela ocupação. É uma decomposição descritiva, não uma estimativa causal de mediação.
 
+## Análise adicional PÓS-HOC: modelo principal só com 16 anos ou mais (10/12/2026)
+**Pós-hoc:** decidida por Pedro **depois** de ver os resultados do modelo registrado.
+
+**Motivo:** no modelo registrado, o efeito de 10–15 anos é +25,9 pontos, enquanto a diferença bruta é −4,6. Quase todos de 10 a 15 anos estão no fundamental por causa da idade. O modelo os compara com adultos de 25–34 anos que também têm só o fundamental, uma comparação que quase não existe na população. A faixa pode distorcer os demais efeitos, em especial o de "até fundamental".
+
+**Especificação:** igual ao modelo principal (mesmas variáveis, referências e junções), no universo de usuários de internet com 16 anos ou mais. Efeitos reportados: os 18 do principal menos "10 a 15 vs 25 a 34" = **17**, com Holm sobre 17.
+
+**Critério de "mudança relevante", fixado antes de rodar.** A comparação é feita nos 17 efeitos comuns, e há mudança relevante se:
+- algum efeito mudar de conclusão (significativo ↔ não significativo, após Holm); **ou**
+- algum efeito variar 3 pontos percentuais ou mais entre os dois modelos.
+
+**Consequência:** se houver mudança relevante, as recomendações ao RH passam a usar o modelo de 16+, e o texto diz isso. O público do RH é adulto. O modelo registrado continua reportado como o principal da pré-especificação.
+
 ## Decisão: classificação das barreiras de não uso — pergunta 4 (10/12/2026, antes de calcular os números)
 Decidida por Pedro antes de qualquer número de barreira ser calculado, para que a classificação não seja escolhida pelo resultado.
 Universo: usuários de internet que responderam "não" à C13A (`C3 = 1` e `C13A = 0`). Motivos são de múltipla escolha.
@@ -163,6 +176,8 @@ Nota: com a fórmula padrão sem o fator de escala, o RS teria ±7,2 e passaria.
 
 **Grupos de cor ou raça (Fase 3, 10/12/2026):** amarela (n = 445, ±13,0), indígena (n = 301, ±14,1) e "não respondeu" (±14,6) não passam na regra e não têm junção que faça sentido → só no apêndice, como "amostra insuficiente".
 **Requisito do relatório final (pedido por Pedro):** incluir uma frase explicando que indígenas e amarelos foram para o apêndice porque a margem de erro passa de ±7,5 pontos, e não por falta de interesse no grupo.
+
+**Requisito do notebook e do relatório (Pedro, 10/12/2026):** em cor ou raça, mostrar a diferença bruta (cerca de 7 pontos) **e** a ajustada. Explicar que a diferença acompanha classe, escolaridade e área, que também são desigualdades raciais. Nunca escrever que cor ou raça "não influencia".
 
 O número de 69% da classe A continua válido como dado publicado pelo Cetic e pode ser citado como fonte, mas não entra nas conclusões do projeto.
 
