@@ -50,6 +50,33 @@ Substitui a decisão "escopo enxuto" abaixo, que fica como histórico.
 
 Cruzamentos dentro dos ocupados (ex.: ocupados × classe) passam pela regra caso a caso na análise.
 
+## Decisão: especificação do modelo da pergunta 2 (10/12/2026, aprovada por Pedro antes de rodar)
+Fixada antes de qualquer resultado do modelo. Só foram vistas contagens de entrevistados por categoria (não resultados de uso de IA).
+
+**Modelo principal:** regressão logística ponderada por `PESO`. Universo: usuários de internet (`C3 = 1`), n = 18.045. Resposta: `usa_ia` (97/98 = não, como nas proporções).
+
+| Variável | Categorias | Referência | Efeitos reportados |
+|---|---|---|---|
+| Classe | A+B, C, DE | C | A+B; DE |
+| Escolaridade | Até fundamental (Analfabeto/Ed. Infantil + Fundamental), Médio, Superior | Médio | Até fundamental; Superior |
+| Faixa etária | 10–15, 16–24, 25–34, 35–44, 45–59, 60+ | 25–34 | 10–15; 16–24; 35–44; 45–59; 60+ |
+| Sexo | Masculino, Feminino | Masculino | Feminino |
+| Área | Urbana, Rural | Urbana | Rural |
+| Região | Sudeste, Nordeste, Sul, Norte, Centro-Oeste | Sudeste | Nordeste; Sul; Norte; Centro-Oeste |
+| Cor ou raça | Branca, Preta, Parda, Outras ou não respondeu (Amarela + Indígena + Não respondeu) | Branca | Preta; Parda (**"Outras" é só controle, não reportado**: grupos que não passam na regra) |
+| Ocupado | Sim (`PEA` 1–3), Não | Não | Sim |
+
+- **Efeitos marginais reportados no modelo principal: 18** (2 + 2 + 5 + 1 + 1 + 4 + 2 + 1). **Correção de Holm aplicada aos 18 testes** (α = 5%). Fora do modelo: renda familiar (quase redundante com a classe).
+- **Efeito marginal médio (AME):** para cada pessoa, probabilidade prevista com a categoria × com a referência, mantendo o resto; média ponderada da diferença, em pontos percentuais.
+- **Incerteza:** o modelo é reajustado com cada um dos 200 pesos de réplica; var = 1,3009 × Σ(AMEᵣ − média)² / 199; IC 95% = AME ± 1,96 × √var. Premissa: o fator 1,3009 foi calibrado em proporções, não em coeficientes.
+- **Sensibilidade (pedido de Pedro):** todas as margens e o Holm são recalculados **sem o fator 1,3009**; o notebook diz explicitamente se alguma conclusão (efeito significativo após Holm ou não) muda.
+
+**Modelos de robustez** (Holm aplicado dentro de cada modelo, ao número de efeitos dele; as conclusões principais vêm do modelo principal):
+1. **Só ocupados** (pergunta 5), n = 10.723, sem a variável "ocupado". A faixa 10–15 tem só 175 ocupados (< 300) → **junta com 16–24** ("10 a 24 anos") neste modelo. Efeitos: 2 + 2 + 4 + 1 + 1 + 4 + 2 = 16.
+2. **Sem a variável "ocupado"** (mesmo universo do principal): 17 efeitos.
+
+**"Ocupado" pode ser mediador:** parte do efeito da escolaridade pode passar pelo trabalho (quem estudou mais trabalha mais, e em funções que usam IA). A diferença entre o AME da escolaridade **sem** e **com** "ocupado" no modelo mede quanto do efeito da escolaridade é absorvido pela ocupação. É uma decomposição descritiva, não uma estimativa causal de mediação.
+
 ## Decisão: classificação das barreiras de não uso — pergunta 4 (10/12/2026, antes de calcular os números)
 Decidida por Pedro antes de qualquer número de barreira ser calculado, para que a classificação não seja escolhida pelo resultado.
 Universo: usuários de internet que responderam "não" à C13A (`C3 = 1` e `C13A = 0`). Motivos são de múltipla escolha.
