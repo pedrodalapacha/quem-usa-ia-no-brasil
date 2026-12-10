@@ -143,3 +143,10 @@
 - `modelo_logit.py` ganhou a opção `so_16_mais`; o mart `efeitos_marginais` tem agora 4 modelos.
 
 **Próximo passo:** Fase 7, prévia de uma tela do Power BI.
+
+### 10/12/2026 — Fase 7, painel
+
+- O painel passou a ter 5 telas em storytelling: introdução, quem usa, o que pesa mais (modelo 16+), o que falta e conclusão. Registrado em `go_no_go.md`.
+- Paleta "Ipê": fundo Nuvem `#F6F5FB`, destaque único Ipê-roxo `#6C4CF0`, Neblina `#A8A3BE` com rótulo direto. Validador de daltonismo: a separação passa; a croma da Neblina reprova, mas o teste é para paletas categóricas e ela é o neutro intencional. Registrado.
+- Tela 4 aprovada depois de 5 versões; guardadas só a v1 (o "antes", para o README) e a final.
+- Próximo passo: prévias das telas 1, 2, 3 e 5.

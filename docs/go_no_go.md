@@ -23,7 +23,7 @@ Substitui a decisão "escopo enxuto" abaixo, que fica como histórico.
 - **Base única:** TIC Domicílios 2025, indivíduos v1.1 (já conferida contra a tabela M1).
 - **Microsoft AI Diffusion:** só um número de contexto (Brasil 20,2%, 58º de 147 no 2º tri de 2026), sem regressão entre países, com a ressalva de que mede outra coisa (telemetria, pessoas de 15 a 64 anos).
 - **Saem** (viram "próximos passos" no README): Análise A (regressão entre países com o Banco Mundial), capítulo de empresas (TIC Empresas × Eurostat) e as fontes apenas citadas (AI Index, OIT, "Canaries" etc.).
-- **Power BI:** 3 telas.
+- **Power BI:** ~~3 telas~~ → 5 telas em formato de storytelling (decisão de 10/12/2026, abaixo).
 - **Continuam valendo:** a regra para grupos pequenos e o fator 1,3009 na variância (provisório, até a resposta do Cetic).
 
 **As 5 perguntas**
@@ -76,6 +76,40 @@ Fixada antes de qualquer resultado do modelo. Só foram vistas contagens de entr
 2. **Sem a variável "ocupado"** (mesmo universo do principal): 17 efeitos.
 
 **"Ocupado" pode ser mediador:** parte do efeito da escolaridade pode passar pelo trabalho (quem estudou mais trabalha mais, e em funções que usam IA). A diferença entre o AME da escolaridade **sem** e **com** "ocupado" no modelo mede quanto do efeito da escolaridade é absorvido pela ocupação. É uma decomposição descritiva, não uma estimativa causal de mediação.
+
+## Decisão: painel em 5 telas, como storytelling (10/12/2026)
+Substitui as 3 telas do escopo v6.
+
+| # | Tela | Conteúdo |
+|---|---|---|
+| 1 | Introdução: por que isso importa | Quase só texto. Um número de contexto da Microsoft (Brasil 20,2%, 58º de 147), com a ressalva de que é telemetria e não se compara com a TIC. A pergunta do RH e o que o painel responde. |
+| 2 | Quem usa | Proporções da P1; segmentador Todos / Ocupados / Formais / Informais. |
+| 3 | O que pesa mais | Efeitos marginais do **modelo de 16+** (base das recomendações). |
+| 4 | O que falta para quem não usa | A tela de barreiras aprovada (número grande "só treináveis", barras cinza com destaque laranja, contraste 66% × só treináveis); mesmo segmentador. |
+| 5 | Conclusão | Quase só texto: 3 recomendações ao RH, cada uma ligada a um número das telas anteriores. |
+
+- O rodapé de cada tela faz a pergunta que leva à próxima.
+- Nenhuma tela com dados de outras pesquisas; no máximo uma nota com fonte na tela 5.
+- **Tela 4 aprovada (10/12/2026).** Título-conclusão em duas linhas, com "1 em cada N" dinâmico pelo segmentador. Um gráfico só, com as 4 categorias; a residual se chama "Só privacidade ou outro motivo". Dica de ferramenta por barra, com valor, margem e definição. Fatos de apoio só com 66,3% e 63,3%, já que 47,7% e 28,6% estão nas barras. Prévia: `docs/img/previa_tela4.png`; o "antes" é `previa_tela4_v1.png`.
+- **Tela 5:** uma das 3 recomendações fica ligada aos 28,6% que citaram só falta de interesse: "o caminho é mostrar usos, não ensinar". É **opinião/hipótese**, não testada pelos dados, e o texto diz isso.
+
+## Decisão: paleta "Ipê" para as prévias e o tema do Power BI (10/12/2026)
+Uma única cor de destaque, a mesma nas 5 telas.
+
+| Papel | Nome | Cor | Contraste sobre o fundo |
+|---|---|---|---|
+| Fundo | Nuvem | `#F6F5FB` | — |
+| Destaque (barra da conclusão, número grande, 2ª linha do título, "Conclusão →") | Ipê-roxo | `#6C4CF0` | 4,9:1 (passa AA como texto) |
+| Barras do resto | Neblina | `#A8A3BE` | 2,2:1, por isso **sempre com rótulo direto** |
+| Texto do título | Tinta | `#1E1E2E` | 15,1:1 |
+| Texto de apoio | Cinza-arroxeado | `#5F5A78` | 6,0:1 |
+| Filetes | Lavanda | `#E4E2EE` | só separador |
+
+**Validador de daltonismo** (destaque + Neblina sobre Nuvem):
+- separação para daltonismo passa (ΔE 23,8, protanopia), e visão normal também (ΔE 26,3);
+- contraste da Neblina: aviso, atendido com rótulo direto;
+- croma da Neblina: reprovado (0,039, "parece cinza"). O teste é para paletas categóricas. Aqui a Neblina é o neutro intencional de um esquema "cinza + um destaque", então a reprovação não se aplica a esse papel.
+- Se algum dia houver mais de uma série com identidade própria, a paleta precisa ser revalidada.
 
 ## Análise adicional PÓS-HOC: modelo principal só com 16 anos ou mais (10/12/2026)
 **Pós-hoc:** decidida por Pedro **depois** de ver os resultados do modelo registrado.
