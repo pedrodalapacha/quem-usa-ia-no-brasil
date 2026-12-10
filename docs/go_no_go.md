@@ -73,6 +73,20 @@ Universo: usuários de internet que responderam "não" à C13A (`C3 = 1` e `C13A
 
 **Nota obrigatória junto aos números:** mostrar usos práticos da IA pode alcançar parte do grupo "só falta de interesse" (quem não vê necessidade talvez não conheça os usos). Isso é uma hipótese, **não** é contado como resultado nem somado aos treináveis.
 
+**Acréscimos de Pedro (10/12/2026, início da Fase 6)**
+- **Linguagem:** a C13C é uma lista de itens de sim ou não. Em todo texto, tela e relatório, escrever "X% **citaram** falta de habilidade", nunca "o motivo é".
+- **Limitação a registrar no relatório:** a base não identifica o motivo *principal* de cada pessoa, e respostas em lista de sim/não podem ter tendência a "sim" em vários itens (aquiescência), o que infla a categoria "mistas".
+- **Divisão das barreiras também entre ocupados, formais e informais** (o número mais relevante para o RH). Todos passam na regra:
+
+| Recorte (não usam IA) | n | Só treináveis | Mistas | Só falta de interesse | Nenhuma de A/B/C |
+|---|---|---|---|---|---|
+| Todos | 13.279 | 18,6 ± 1,9 | 47,7 ± 3,0 | 28,6 ± 2,7 | 5,1 ± 1,1 |
+| Ocupados | 7.407 | 16,3 ± 2,6 | 49,5 ± 3,9 | 29,8 ± 3,5 | 4,4 ± 1,7 |
+| Ocupados formais | 3.559 | 12,6 ± 3,3 | 48,8 ± 5,9 | 34,3 ± 5,2 | 4,3 ± 2,3 |
+| Ocupados informais | 3.848 | 21,0 ± 3,7 | 50,3 ± 4,6 | 24,2 ± 3,7 | 4,5 ± 2,5 |
+
+Formais × informais: os intervalos não se sobrepõem em "só treináveis" (9,3–15,9 × 17,3–24,7) nem em "só falta de interesse" (29,1–39,5 × 20,5–27,9) → diferença conclusiva pelo critério do projeto. Nas "mistas" a diferença não é conclusiva. São comparações feitas depois de ver os dados: tratar como descritivas, não como hipótese testada. Mart: `data/marts/barreiras_por_grupo.parquet` (recortes OCUPAÇÃO e TIPO DE OCUPAÇÃO).
+
 ## Decisão: escopo enxuto (10/12/2026, antes da Fase 1) — *substituída pela v6*
 Com 6 a 10 horas por semana, um projeto de 12 a 13 semanas corre o risco de parar no meio. Um projeto enxuto e terminado vale mais que um ambicioso pela metade. Os cortes tiram volume, não rigor: as duas análises próprias que ficam (A e B) já mostram junção de bases, regressão, pesos amostrais e a regra para grupos pequenos.
 
