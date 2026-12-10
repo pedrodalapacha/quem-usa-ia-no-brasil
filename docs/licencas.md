@@ -13,5 +13,10 @@ Escopo v6: o projeto processa uma única base (TIC Domicílios 2025) e cita um n
 ## Fontes que saíram do escopo
 AI Index (CC BY-ND 4.0, sem obras derivadas), OIT, Eurostat, TIC Empresas, Banco Mundial, PNAD e Epoch AI saíram com as versões "escopo enxuto" e v6. Se voltarem como "próximos passos", conferir a licença de cada uma antes de usar.
 
-## Código deste repositório
-A definir por Pedro antes de publicar (sugestão: MIT para o código; os dados seguem a licença da fonte).
+## Este repositório
+| O quê | Licença |
+|---|---|
+| **Código** (scripts, SQL, notebooks, tema do Power BI) | **MIT** — ver [`LICENSE`](../LICENSE) na raiz |
+| **Dados da TIC Domicílios 2025** e números derivados deles (tabelas, gráficos, relatório) | Seguem a licença da fonte: **CC BY 4.0**, com crédito ao Cetic.br/NIC.br (ver "Atribuição padrão" acima) |
+
+A licença MIT vale só para o código do autor; ela não muda a licença dos dados do Cetic.br.
