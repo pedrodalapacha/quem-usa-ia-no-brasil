@@ -1,5 +1,20 @@
 # IA no mundo: checagem das bases (10 de dezembro de 2026)
 
+## Decisão: escopo enxuto (10/12/2026, antes da Fase 1)
+Com 6 a 10 horas por semana, um projeto de 12 a 13 semanas corre o risco de parar no meio. Um projeto enxuto e terminado vale mais que um ambicioso pela metade. Os cortes tiram volume, não rigor: as duas análises próprias que ficam (A e B) já mostram junção de bases, regressão, pesos amostrais e a regra para grupos pequenos.
+
+| Corte | Antes | Depois | Motivo |
+|---|---|---|---|
+| **Análise C** (OIT × PNAD) | Análise própria com microdados da PNAD | Capítulo 5 vira **contexto citado** (OIT 2025; Brynjolfsson et al., "Canaries"). Recomendação ao cliente: mapear as ocupações da própria empresa com o índice da OIT | Maior risco (escores baixáveis? cobertura ≥ 90%?), maior custo (~2,5–3 semanas), ensina pouco além de A e B, e uma parcela nacional não diz quanto da força de trabalho *da empresa* está exposta |
+| **Capítulo 1** (Epoch AI) | Base processada + tela de contexto | **Contexto citado** (Stanford AI Index 2026: investimento e ritmo dos modelos) | Não sustenta conclusão própria; quase 1 semana de trabalho para algo que uma frase com fonte resolve |
+| **Fase 5** (Excel) | Fase separada | **Entra na Fase 4**: conferência dos números contra as publicações, mantendo `excel/conferencia.xlsx` como saída | Uma fase só para isso é burocracia; o arquivo fica porque mostra Excel no portfólio a custo baixo |
+
+**Saem do projeto:** PNAD Contínua, `docs/correspondencia_ocupacoes.md`, `notebooks/05_trabalho_exposto.ipynb`, coleta da Epoch, go/no-go 4 e 5.
+**Telas do Power BI:** 4 (O Brasil no mundo, Quem usa no Brasil, Empresas, O que fazer). Contexto e Trabalho ficam no relatório, em texto com fonte.
+**O RS continua:** passa na regra para grupos pequenos na TIC Domicílios (n = 793, ±7,1) e pode aparecer na Análise B.
+**Ordem de entrega:** depois da Fase 1, fazer a Análise B (capítulo 3) de ponta a ponta e publicar primeiro no GitHub; em seguida A, Empresas, Power BI e relatório.
+**Estimativa:** 7 a 8 semanas a 8 h/semana.
+
 ## Decisão: regra para grupos pequenos (vale para todo o projeto)
 Decidida antes da análise, para não escolher recortes depois de ver os resultados.
 
@@ -11,7 +26,7 @@ Decidida antes da análise, para não escolher recortes depois de ver os resulta
   2. Se não houver junção que faça sentido, não mostrar o número. Escrever "amostra insuficiente" na tabela completa do apêndice.
 - **Nunca** usar um grupo que não passou na regra em título, número de destaque ou recomendação.
 - **Grupos que passam, mas com margem acima de ±5 pontos:** podem aparecer, sempre com o intervalo visível. Não comparar com outro grupo se os intervalos se sobrepõem; nesse caso, escrever "diferença não conclusiva".
-- **Onde se aplica:** TIC Domicílios (Análise B), TIC Empresas, PNAD por UF e por setor (Análise C) e qualquer cruzamento de pesquisa amostral.
+- **Onde se aplica:** TIC Domicílios (Análise B), TIC Empresas e qualquer cruzamento de pesquisa amostral. (A PNAD saiu do escopo com a Análise C.)
 - **Onde não se aplica:** a Microsoft (estimativa por telemetria, sem amostra) e o Eurostat (estatística oficial publicada). Mesmo assim, mostrar a limitação de cada fonte.
 - Os números que não passarem ficam registrados no notebook com o motivo, para transparência.
 
