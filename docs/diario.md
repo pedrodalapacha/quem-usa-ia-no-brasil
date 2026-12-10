@@ -31,4 +31,24 @@
 
 **Onde paramos:** pendentes (1) origem do fator 1,3009; (2) denominador da M2 (finalidade).
 
-**Próximo passo:** decidir sobre o fator (Pedro escrever ao Cetic?) e seguir para a sessão 2 (Microsoft + Banco Mundial).
+**Próximo passo:** ~~decidir sobre o fator e seguir para a sessão 2 (Microsoft + Banco Mundial).~~ Ver escopo v6.
+
+## 10/12/2026 — Decisão de escopo v6
+
+- Projeto passa a usar só a TIC Domicílios 2025. Título: "Quem usa IA no Brasil, e o que falta para o resto usar". Cliente: RH de empresa média (programa de capacitação em IA).
+- Microsoft só como número de contexto (20,2%, 58º de 147). Saem Análise A, empresas e fontes citadas → "próximos passos" no README.
+- 5 perguntas, 3 telas. Regra para grupos pequenos e fator 1,3009 (provisório) continuam. Detalhes em `docs/go_no_go.md`.
+- Nova sessão 2: variável de ocupação, denominador da M2, licenças e glossário; depois, rascunho do e-mail ao Cetic.
+
+## 10/12/2026 — Fase 1, sessão 2
+
+**Feito**
+- M2 e M3 reproduzidas: universo do Cetic é `C13A == 1` / `C13A == 0` sem filtrar `C3` (inconsistente com a M1). Decisão: análise própria usa `C3 == 1` em tudo.
+- Fator 1,3009 confirmado também em M2, M3 e na força de trabalho da M1.
+- Trabalho: não há variável de ocupação (CBO); há `PEA`, `OCUP_12` e `TIPO_OCUP`. Ocupados (`PEA` 1–3): n = 10.723, 39,0% ± 3,1 → passa na regra.
+- `docs/licencas.md` (TIC: CC BY 4.0 conferida no site) e `docs/glossario.md` criados.
+- E-mail ao Cetic redigido para revisão.
+
+**Onde paramos:** Fase 1 praticamente fechada. Falta: Pedro revisar e enviar o e-mail; `docs/medidas.md` (agora curto, uma só base + o número da Microsoft); aprovação final da Fase 1.
+
+**Próximo passo:** escrever `medidas.md`, apresentar o pacote da Fase 1 para aprovação e criar o repositório público.

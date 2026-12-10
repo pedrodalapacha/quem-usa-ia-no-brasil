@@ -33,6 +33,12 @@ Edição mais recente: a TIC Domicílios 2026 ainda está em campo (dez/2026); n
 | `COD_UF` | UF (código IBGE) | 43 = RS; demais pelo padrão IBGE |
 | `PESO` | Peso amostral (calibrado à PNAD Contínua) | soma = 185,4 milhões de pessoas |
 | `rep1`–`rep200` | Pesos de réplica bootstrap | **não constam no dicionário**; existem no CSV |
+| `PEA` | Condição de atividade | 1 = trabalha, remunerado; 2 = trabalha, não remunerado (ajudante); 3 = trabalha, afastado; 4 = procurou trabalho (30 dias); 5 = fora da força de trabalho |
+| `PEA_2` | Agrupamento de `PEA` | 1 = na força de trabalho (`PEA` 1–4); 2 = fora (`PEA` 5) |
+| `TIPO_OCUP` | Tipo de ocupação (agrupamento) | 1 = formal; 2 = informal; dicionário diz 4 = não se aplica, mas **o CSV usa 99** |
+| `OCUP_12` | Posição na ocupação | 1 = doméstico; 2 = militar; 3 = empregado setor privado; 4 = empregado setor público; 5 = empregador; 6 = conta própria; 7 = familiar não remunerado; 97/98/99 |
+
+**Não há variável de ocupação (CBO/ISCO)** — só posição na ocupação (`OCUP_12`) e formalidade (`TIPO_OCUP`). A pergunta 5 trata de *ocupados*, não de *ocupações*.
 
 ### Armadilhas encontradas
 1. **Denominador da C13A.** A C13A foi respondida também por 1.130 não usuários (`C3` = 2, 3 ou 99). O universo oficial ("usuários de internet") é **`C3 == 1`** (n = 18.045). O filtro `C13A != 99` (n = 19.175) dá 31,8% em vez dos 32,5% publicados.
@@ -45,6 +51,16 @@ Fonte: relatório metodológico, p. 54–55. Método de replicação bootstrap (
 **Conferência contra a tabela M1** (C13A, usuários de internet):
 - **Proporções: reproduzidas com exatidão** (diferença < 0,01 ponto em todos os 23 grupos publicados).
 - **Margens:** a fórmula padrão `var = Σ(θᵣ − θ̄)² / (R − 1)` dá margens ~12% menores que as publicadas. A razão de variâncias publicada/calculada é **1,3009, constante** em todos os grupos da M1 (total, área, região, sexo, instrução, idade, classe).
-- Na M2 (finalidade) a razão é ~1,25, mas ali o denominador ainda não foi reproduzido. **Pendente.**
+- ~~Na M2 a razão é ~1,25.~~ Era efeito do universo errado. Com o universo correto (ver abaixo), a razão é **1,3009 também na M2 e na M3**, e a margem da força de trabalho na M1 (38,87% ± 2,90) bate com a publicada.
+
+### Universos de cada tabela publicada (reproduzidos até a 4ª casa)
+| Tabela | Título | Universo que reproduz | n |
+|---|---|---|---|
+| M1 | Usuários de internet, por uso de IA | `C3 == 1` | 18.045 |
+| M2 | Usuários que usaram IA, por finalidade (C13B) | **`C13A == 1`, sem filtrar `C3`** | 4.561 |
+| M3 | Usuários que não usaram IA, por motivo (C13C) | **`C13A == 0`, sem filtrar `C3`** | 14.224 |
+
+Inconsistência do Cetic: M2 e M3 dizem "usuários de internet" no título, mas incluem 133 (M2) e 945 (M3) entrevistados com `C3 ≠ 1`. Em todas, 97/98 ficam no denominador.
+**Decisão:** reproduzir as tabelas publicadas com o universo delas (para conferência) e, na análise própria, usar `C3 == 1` em todas as perguntas, por coerência com a M1. Diferença esperada: < 1 ponto.
 
 **Decisão provisória:** usar `var = 1,3009 × Σ(θᵣ − θ̄)² / (R − 1)`, que reproduz a M1 até a 4ª casa. É a opção conservadora (intervalos mais largos). Status: **empírico, não documentado pelo Cetic** — confirmar com o Cetic antes da publicação.

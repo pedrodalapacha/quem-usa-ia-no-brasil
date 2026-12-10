@@ -1,6 +1,41 @@
 # IA no mundo: checagem das bases (10 de dezembro de 2026)
 
-## Decisão: escopo enxuto (10/12/2026, antes da Fase 1)
+## Decisão: escopo v6 — só TIC Domicílios 2025 (10/12/2026, Fase 1) — **vigente**
+Substitui a decisão "escopo enxuto" abaixo, que fica como histórico.
+
+- **Novo título:** "Quem usa IA no Brasil, e o que falta para o resto usar".
+- **Cliente fictício:** o RH de uma empresa média decidindo um programa de capacitação em IA.
+- **Base única:** TIC Domicílios 2025, indivíduos v1.1 (já conferida contra a tabela M1).
+- **Microsoft AI Diffusion:** só um número de contexto (Brasil 20,2%, 58º de 147 no 2º tri de 2026), sem regressão entre países, com a ressalva de que mede outra coisa (telemetria, pessoas de 15 a 64 anos).
+- **Saem** (viram "próximos passos" no README): Análise A (regressão entre países com o Banco Mundial), capítulo de empresas (TIC Empresas × Eurostat) e as fontes apenas citadas (AI Index, OIT, "Canaries" etc.).
+- **Power BI:** 3 telas.
+- **Continuam valendo:** a regra para grupos pequenos e o fator 1,3009 na variância (provisório, até a resposta do Cetic).
+
+**As 5 perguntas**
+| # | Pergunta | Variáveis | Condição antes de usar |
+|---|---|---|---|
+| 1 | Quantos usam e quem são | C13A × classe (A+B / C / DE), escolaridade, idade, sexo, área, região | Já reproduzido (M1) |
+| 2 | O que pesa mais | Regressão logística ponderada; efeitos marginais em pontos percentuais | Explicar o método antes do código |
+| 3 | Para que usam | C13B | Reproduzir o denominador da tabela M2 |
+| 4 | Por que os outros não usam | C13C, separando barreiras que um treinamento resolve (falta de habilidade, não conhecer a ferramenta) das que não resolve | Reproduzir o denominador da tabela M3 |
+| 5 | O mesmo retrato entre ocupados | Variável de ocupação/condição de atividade | Confirmar a variável e se o grupo passa na regra |
+
+**Resultado da sessão 2 (10/12/2026)**
+- **Pergunta 3 (M2) e 4 (M3): ✅ denominadores reproduzidos** até a 4ª casa. O Cetic usa `C13A == 1` (M2) e `C13A == 0` (M3) sem filtrar `C3`, apesar do título "usuários de internet". Na análise própria usaremos `C3 == 1` em tudo, por coerência com a M1 (diferença < 1 ponto). Detalhes em `docs/dicionario_de_dados.md`.
+- **Fator 1,3009: confirmado em M1, M2 e M3** (razão de variâncias 1,3008–1,3009 em todos os testes). Continua provisório só quanto à *origem*; e-mail ao Cetic redigido.
+- **Pergunta 5: ✅ viável, com ajuste de nome.** Não existe variável de *ocupação* (CBO/ISCO); existe condição de atividade (`PEA`), posição na ocupação (`OCUP_12`) e formalidade (`TIPO_OCUP`). Ocupados = `PEA` 1–3. Entre usuários de internet:
+
+| Recorte | n | Uso de IA | Regra |
+|---|---|---|---|
+| Força de trabalho (confere com M1: 38,8659 ± 2,9037) | 11.683 | 38,9% ± 2,9 | ✅ |
+| Ocupados (`PEA` 1–3) | 10.723 | 39,0% ± 3,1 | ✅ |
+| Ocupados formais | 5.588 | 42,8% ± 3,8 | ✅ |
+| Ocupados informais | 5.135 | 33,3% ± 4,6 | ✅ |
+| Empregados do setor privado (`OCUP_12 = 3`) | 3.577 | 44,2% ± 4,9 | ✅ |
+
+Cruzamentos dentro dos ocupados (ex.: ocupados × classe) passam pela regra caso a caso na análise.
+
+## Decisão: escopo enxuto (10/12/2026, antes da Fase 1) — *substituída pela v6*
 Com 6 a 10 horas por semana, um projeto de 12 a 13 semanas corre o risco de parar no meio. Um projeto enxuto e terminado vale mais que um ambicioso pela metade. Os cortes tiram volume, não rigor: as duas análises próprias que ficam (A e B) já mostram junção de bases, regressão, pesos amostrais e a regra para grupos pequenos.
 
 | Corte | Antes | Depois | Motivo |
@@ -99,5 +134,5 @@ Base: quem respondeu à C13A (códigos 0, 1, 97 e 98). Ponderado por `PESO`. Os 
 - ~~Calcular "classes A e B juntas" com intervalo.~~ Feito: 53,3% ± 6,5.
 - ~~Conferir o rótulo de `GRAU_INST_1 = 1`.~~ Feito.
 - ~~Conferir rótulos de `COD_REGIAO_2` e `AREA`.~~ Feito.
-- Confirmar com o Cetic a origem do fator 1,3009 na variância.
-- Reproduzir o denominador da tabela M2 (finalidade de uso) antes de usar a C13B.
+- Confirmar com o Cetic a origem do fator 1,3009 na variância (e-mail redigido em 10/12/2026, aguardando envio por Pedro).
+- ~~Reproduzir o denominador da tabela M2.~~ Feito (e M3 também).
