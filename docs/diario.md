@@ -17,4 +17,18 @@
 - Ficam: Análise A (Microsoft + Banco Mundial), Análise B (TIC Domicílios), Empresas (TIC Empresas × Eurostat). 4 telas; 7 a 8 semanas.
 - Ordem: Análise B primeiro, publicada no GitHub assim que pronta.
 
-**Próximo passo:** aprovar o cronograma revisado da Fase 1.
+**Próximo passo:** ~~aprovar o cronograma revisado da Fase 1.~~ Aprovado.
+
+## 10/12/2026 — Fase 1, sessão 1 (TIC Domicílios)
+
+**Feito**
+- TIC 2026 ainda em campo → usar 2025 v1.1. Download direto do CSV funciona do computador local (o bloqueio era só do ambiente anterior).
+- Baixados CSV, dicionário v1.1, tabelas publicadas e relatório metodológico para `data/raw/tic_domicilios_2025/`.
+- Rótulos confirmados; `docs/dicionario_de_dados.md` criado (parte TIC).
+- **Correção:** o denominador certo é `C3 == 1`, não `C13A != 99`. Proporções agora batem com a M1 publicada (32,50%).
+- Margens: fator 1,3009 na variância reproduz a M1; origem ainda não explicada.
+- Consequência: RS não passa na regra (±8,2) → usar Região Sul.
+
+**Onde paramos:** pendentes (1) origem do fator 1,3009; (2) denominador da M2 (finalidade).
+
+**Próximo passo:** decidir sobre o fator (Pedro escrever ao Cetic?) e seguir para a sessão 2 (Microsoft + Banco Mundial).

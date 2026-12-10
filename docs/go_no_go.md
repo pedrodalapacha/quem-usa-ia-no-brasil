@@ -33,12 +33,19 @@ Decidida antes da análise, para não escolher recortes depois de ver os resulta
 ### Como a regra muda o que já foi calculado
 | Recorte | n | Margem | Decisão |
 |---|---|---|---|
-| Classe A | 119 | ±15,5 | ❌ não aparece sozinha → usar **classes A e B juntas** |
-| Classe B | 1.753 | ±6,1 | ✅ só dentro de "A e B" (para manter a escala A+B, C, DE) |
-| Classe C | 9.048 | ±2,4 | ✅ |
-| Classes DE | 8.255 | ±1,9 | ✅ |
-| Rio Grande do Sul | 793 | ±7,1 | ✅ com intervalo visível; diferença em relação ao Brasil não conclusiva até conferir a sobreposição dos intervalos |
+*Revisado em 10/12/2026 (Fase 1, sessão 1): denominador corrigido para `C3 == 1` e margens no padrão publicado pelo Cetic (ver `docs/dicionario_de_dados.md`).*
+
+| Recorte | n | Margem | Decisão |
+|---|---|---|---|
+| Classe A | 117 | ±17,8 (publicada) | ❌ não aparece sozinha → usar **classes A e B juntas** |
+| Classes A+B | 1.821 | ±6,5 | ✅ |
+| Classe B | 1.704 | ±6,9 (publicada) | ✅ só dentro de "A e B" (para manter a escala A+B, C, DE) |
+| Classe C | 8.652 | ±2,8 (publicada) | ✅ |
+| Classes DE | 7.572 | ±2,3 (publicada) | ✅ |
+| Rio Grande do Sul | 746 | ±8,2 | ❌ **não passa** (margem > 7,5) → junção pelo significado: **Região Sul** (n = 2.261, ±5,2 publicada). RS sozinho só no apêndice, como "amostra insuficiente" |
 | `GRAU_INSTRUCAO_1` (detalhado) | vários grupos com n < 300 | — | ❌ usar `GRAU_INST_1` (4 níveis) |
+
+Nota: com a fórmula padrão sem o fator de escala, o RS teria ±7,2 e passaria. A decisão segue a fórmula que reproduz as margens publicadas, não a que favorece o recorte.
 
 O número de 69% da classe A continua válido como dado publicado pelo Cetic e pode ser citado como fonte, mas não entra nas conclusões do projeto.
 
@@ -65,6 +72,13 @@ O número de 69% da classe A continua válido como dado publicado pelo Cetic e p
   - Confirmar os rótulos no dicionário v1.1.
 
 ## Reprodução dos números publicados
+
+### Revisão de 10/12/2026 (Fase 1, sessão 1) — substitui a tabela abaixo
+- **Base correta:** usuários de internet, `C3 == 1` (n = 18.045). Com ela, as proporções batem com a tabela M1 publicada em todos os 23 grupos (diferença < 0,01 ponto): total **32,50%** (publicado 32,499%), classes DE 16,33%, superior 59,02%.
+- **Margens:** a fórmula padrão de bootstrap dá margens ~12% menores; um fator constante de 1,3009 na variância reproduz a M1 até a 4ª casa (total ±2,07). Detalhes e pendências em `docs/dicionario_de_dados.md`.
+- **Rótulos:** confirmados no dicionário v1.1 (`CLASSE_2015`, `GRAU_INST_1`, `FAIXA_ETARIA`, `AREA`, `COD_REGIAO_2`). `GRAU_INST_1 = 1` = "Analfabeto/Educação Infantil"; 0,04% é real.
+
+### Versão original (denominador errado; mantida para registro)
 Base: quem respondeu à C13A (códigos 0, 1, 97 e 98). Ponderado por `PESO`. Os intervalos de 95% usam os 200 pesos replicados, com variância = média dos (réplica − estimativa)². A fórmula precisa ser confirmada contra as margens de erro que o Cetic publica.
 
 | Recorte | Calculado | Publicado |
@@ -81,7 +95,9 @@ Base: quem respondeu à C13A (códigos 0, 1, 97 e 98). Ponderado por `PESO`. Os 
 
 **Faixa etária (códigos 1 a 6):** 39,2%, 55,0%, 43,6%, 29,6%, 17,3% e 6,0%. Provavelmente correspondem a 10–15, 16–24, 25–34, 35–44, 45–59 e 60 ou mais; conferir no dicionário.
 
-**Pendências:**
-- Calcular "classes A e B juntas" com intervalo.
-- `GRAU_INST_1 = 1` dá 0,0% (n = 566). Conferir o rótulo; deve ser analfabeto ou educação infantil.
-- Os rótulos de `COD_REGIAO_2` e `AREA` ainda não foram conferidos.
+**Pendências** (atualizadas em 10/12/2026):
+- ~~Calcular "classes A e B juntas" com intervalo.~~ Feito: 53,3% ± 6,5.
+- ~~Conferir o rótulo de `GRAU_INST_1 = 1`.~~ Feito.
+- ~~Conferir rótulos de `COD_REGIAO_2` e `AREA`.~~ Feito.
+- Confirmar com o Cetic a origem do fator 1,3009 na variância.
+- Reproduzir o denominador da tabela M2 (finalidade de uso) antes de usar a C13B.
