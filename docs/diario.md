@@ -101,6 +101,11 @@
 - Grupos minúsculos (analfabetos que usaram IA, n = 2) têm réplicas sem ninguém sorteado (0/0): tratadas como réplica inválida, em SQL e em Python. Nenhum desses grupos passa na regra.
 - As tabelas publicadas usam "-" para não resposta ao item (4 células, identidade de gênero "Travesti" na M2).
 
-**Onde paramos:** Fase 4 pronta, sem push. Pendentes de decisão de Pedro: (1) versionar ou não os marts e o Excel; (2) classificação das barreiras da pergunta 4.
+**Decisões de Pedro (10/12/2026)**
+- Marts e `excel/conferencia.xlsx` versionados (só agregados por grupo; menor grupo n = 2, o mesmo publicado pelo Cetic na M2). Licença CC BY 4.0 registrada em `licencas.md`.
+- Classificação das barreiras registrada em `go_no_go.md` (commit 0698ab0, 16:29) **antes** de calcular. `sql/06_barreiras.sql`: indicador "tem barreira treinável" (B ou C), privacidade à parte, e divisão sem sobreposição em 4 categorias (a 4ª, "nenhuma de A, B ou C", é residual para somar 100%).
+- Total (usuários de internet que não usaram IA, n = 13.279): tem barreira treinável 66,3% ± 2,9; só treináveis 18,6% ± 1,9; mistas 47,7% ± 3,0; só falta de interesse 28,6% ± 2,7; nenhuma de A/B/C 5,1% ± 1,1; privacidade 63,3% ± 2,3.
+
+**Onde paramos:** Fase 4 fechada e publicada.
 
 **Próximo passo:** Fase 6 (análises), começando pela explicação de regressão logística ponderada e efeitos marginais.

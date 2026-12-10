@@ -71,8 +71,21 @@ def conferir_juncoes(con: duckdb.DuckDBPyConnection) -> None:
                                FROM pessoas WHERE usuario_internet) ON COLUMNS(*) INTO NAME i VALUE v)""").fetchall()[0][0]
         obtido = con.execute(f"SELECT count(*) FROM {visao}").fetchall()[0][0]
         falhar_se(obtido != esperado, f"{visao}: {obtido} linhas (respostas válidas esperadas: {esperado})")
+    # Barreiras: universo = usuários que disseram "não" à C13A; a divisão tem de ser uma partição
+    nao_usuarios = con.execute("SELECT count(*) FROM pessoas WHERE usuario_internet AND C13A = 0").fetchall()[0][0]
+    pessoas_barreira = con.execute("SELECT count(*) FROM barreiras_pessoa").fetchall()[0][0]
+    falhar_se(pessoas_barreira != nao_usuarios,
+              f"barreiras_pessoa: {pessoas_barreira} pessoas = usuários que responderam 'não' à C13A ({nao_usuarios})")
+    fora_de_uma = con.execute("""SELECT count(*) FROM barreiras_pessoa
+        WHERE div_so_treinaveis + div_mistas + div_so_falta_interesse + div_nenhuma_de_a_b_c <> 1""").fetchall()[0][0]
+    falhar_se(fora_de_uma > 0, "divisão sem sobreposição: cada pessoa em exatamente uma categoria")
+    soma_ruim = con.execute("""SELECT count(*) FROM (
+        SELECT dimensao, grupo, sum(proporcao) AS s FROM barreiras_por_grupo
+        WHERE indicador LIKE 'div_%' GROUP BY ALL) WHERE abs(s - 100) > 1e-9""").fetchall()[0][0]
+    falhar_se(soma_ruim > 0, "divisão sem sobreposição: as 4 categorias somam 100% em todos os grupos")
+
     for mart in ["uso_ia_por_grupo", "finalidade_por_grupo", "motivos_por_grupo",
-                 "ocupados_uso_ia_por_grupo", "conferencia_cetic"]:
+                 "ocupados_uso_ia_por_grupo", "barreiras_por_grupo", "conferencia_cetic"]:
         ruins = con.execute(f"SELECT count(*) FROM {mart} WHERE n_replicas <> 200").fetchall()[0][0]
         total = con.execute(f"SELECT count(*) FROM {mart}").fetchall()[0][0]
         falhar_se(ruins > 0, f"{mart}: {total} grupos, todos com 200 réplicas")
