@@ -132,3 +132,14 @@
 - `nbformat` e `nbclient` adicionados ao `requirements.txt` para executar o notebook pelo terminal.
 
 **Próximo passo:** Fase 7 (Power BI, 3 telas), começando pela prévia de uma tela para aprovação.
+
+### 10/12/2026 — Pós-hoc 16+ e cor ou raça
+
+- Push dos 4 commits aprovado e feito (`3b18912..722d41a`).
+- Pedro pediu uma análise **pós-hoc** só com 16 anos ou mais, por causa da faixa de 10–15. Motivo e critério de "mudança relevante" foram registrados e commitados antes de rodar (`ad4aece`).
+- Resultado: mudança relevante. A+B vs C, rural e ocupado deixam de ser significativos após Holm; nenhum efeito variou 3 pontos ou mais (máximo 1,9). As recomendações ao RH passam a usar o modelo de 16+, e o notebook diz isso.
+- Cor ou raça: o notebook mostra a diferença bruta (−6,9 pretos, −7,4 pardos) e a ajustada (+0,3 e −1,9, não conclusivas). O texto explica que a diferença acompanha classe, escolaridade e área, que também são desigualdades raciais; não diz que cor ou raça "não influencia". Requisito registrado para o relatório.
+- Gráficos: rodapé agora explica que o intervalo é de 95% sem correção e a cor usa Holm (por isso um intervalo que não cruza o zero pode estar vazado). Novo gráfico do 16+.
+- `modelo_logit.py` ganhou a opção `so_16_mais`; o mart `efeitos_marginais` tem agora 4 modelos.
+
+**Próximo passo:** Fase 7, prévia de uma tela do Power BI.

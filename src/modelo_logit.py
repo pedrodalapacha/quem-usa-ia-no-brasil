@@ -74,9 +74,17 @@ def preparar(df: pd.DataFrame, juntar_10_24: bool = False) -> pd.DataFrame:
     )
 
 
-def especificacao(variaveis: list[str], juntar_10_24: bool) -> dict[str, tuple[str, list[str]]]:
-    """Referência e categorias reportadas de cada variável, já com as junções."""
+def especificacao(
+    variaveis: list[str], juntar_10_24: bool, so_16_mais: bool = False
+) -> dict[str, tuple[str, list[str]]]:
+    """Referência e categorias reportadas de cada variável, já com as junções.
+
+    so_16_mais: análise pós-hoc sem a faixa de 10 a 15 anos (ver go_no_go.md).
+    """
     specs = {v: VARIAVEIS[v] for v in variaveis}
+    if so_16_mais and "Faixa etária" in specs:
+        ref, rep = specs["Faixa etária"]
+        specs["Faixa etária"] = (ref, [c for c in rep if c != "10 a 15"])
     if juntar_10_24 and "Faixa etária" in specs:
         ref, rep = specs["Faixa etária"]
         specs["Faixa etária"] = (ref, ["10 a 24"] + [c for c in rep if c not in ("10 a 15", "16 a 24")])
@@ -89,9 +97,13 @@ class Modelo:
     juntar_10_24: no modelo só de ocupados, 10–15 anos (n = 175) junta com 16–24.
     """
 
-    def __init__(self, df: pd.DataFrame, variaveis: list[str], juntar_10_24: bool = False):
+    def __init__(
+        self, df: pd.DataFrame, variaveis: list[str], juntar_10_24: bool = False, so_16_mais: bool = False
+    ):
+        if so_16_mais:
+            df = df[df["FAIXA_ETARIA_rot"] != "De 10 a 15 anos"]
         X = preparar(df, juntar_10_24)[variaveis]
-        self.specs = especificacao(variaveis, juntar_10_24)
+        self.specs = especificacao(variaveis, juntar_10_24, so_16_mais)
         assert not X.isna().any().any(), "há valores faltando nas variáveis do modelo"
 
         # Matriz de dummies: uma coluna por categoria, menos a referência
@@ -199,10 +211,14 @@ def comparar_mediacao(com: Resultado, sem: Resultado, fator: float = FATOR_CETIC
     )
 
 
-def diferenca_bruta(df: pd.DataFrame, variaveis: list[str], juntar_10_24: bool = False) -> pd.Series:
+def diferenca_bruta(
+    df: pd.DataFrame, variaveis: list[str], juntar_10_24: bool = False, so_16_mais: bool = False
+) -> pd.Series:
     """Diferença simples (sem ajuste) entre a categoria e a referência, em pp.
     Serve para comparar com o AME: quanto do gap bruto sobra depois de
     controlar pelo resto do perfil."""
+    if so_16_mais:
+        df = df[df["FAIXA_ETARIA_rot"] != "De 10 a 15 anos"]
     X = preparar(df, juntar_10_24)
 
     def taxa(v: str, cat: str) -> float:
@@ -210,7 +226,7 @@ def diferenca_bruta(df: pd.DataFrame, variaveis: list[str], juntar_10_24: bool =
         return 100 * np.average(df["usa_ia"].to_numpy()[m], weights=df["PESO"].to_numpy()[m])
 
     saida = {}
-    for v, (ref, reportadas) in especificacao(variaveis, juntar_10_24).items():
+    for v, (ref, reportadas) in especificacao(variaveis, juntar_10_24, so_16_mais).items():
         for cat in reportadas:
             saida[f"{v}: {cat} vs {ref}"] = taxa(v, cat) - taxa(v, ref)
     return pd.Series(saida)

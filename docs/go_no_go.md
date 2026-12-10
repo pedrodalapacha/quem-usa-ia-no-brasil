@@ -90,6 +90,12 @@ Fixada antes de qualquer resultado do modelo. Só foram vistas contagens de entr
 
 **Consequência:** se houver mudança relevante, as recomendações ao RH passam a usar o modelo de 16+, e o texto diz isso. O público do RH é adulto. O modelo registrado continua reportado como o principal da pré-especificação.
 
+**Resultado (10/12/2026, depois de rodar; n = 16.891):** **mudança relevante, sim.**
+- Três efeitos deixam de ser significativos após Holm: A+B vs C (+7,8 ±7,1), Rural vs Urbana (−5,8 ±4,4) e Ocupado (+5,7 ±4,1).
+- Nenhum efeito variou 3 pontos ou mais; a maior variação foi de 1,9 ponto.
+- Continuam significativos: escolaridade (superior +28,0 ±5,0; até fundamental −10,4 ±3,9), todas as faixas de idade e DE vs C (−8,9 ±4,2).
+- Rural e ocupado seriam significativos sem o fator 1,3009.
+- **As recomendações ao RH usam o modelo de 16+**, e o notebook diz isso.
 ## Decisão: classificação das barreiras de não uso — pergunta 4 (10/12/2026, antes de calcular os números)
 Decidida por Pedro antes de qualquer número de barreira ser calculado, para que a classificação não seja escolhida pelo resultado.
 Universo: usuários de internet que responderam "não" à C13A (`C3 = 1` e `C13A = 0`). Motivos são de múltipla escolha.
