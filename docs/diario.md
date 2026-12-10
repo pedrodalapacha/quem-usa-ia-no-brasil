@@ -59,4 +59,12 @@
 - Conferido no código: o fator 1,3009 vem de `Σ(θᵣ − θ̄)² / (R − 1)` (centrado na média das réplicas). E-mail ao Cetic ajustado para citar também a variante "/R centrada na estimativa" (fator ≈ 1,299).
 - Repositório público: `pedrodalapacha/quem-usa-ia-no-brasil` (pasta local continua `ia-no-mundo`). `gh` não instalado → Pedro cria o repositório vazio no GitHub; o push é feito daqui.
 
-**Próximo passo:** Fase 2 (coleta): `src/coleta_tic.py` baixando CSV, dicionário, tabelas e relatório, com data de download.
+**Próximo passo:** ~~Fase 2 (coleta): `src/coleta_tic.py`~~ feito.
+
+## 10/12/2026 — Fase 2 (coleta), início
+
+- Repositório público `pedrodalapacha/quem-usa-ia-no-brasil` no ar; LICENSE MIT; README provisório curto (aguardando OK de Pedro para push).
+- `src/coleta_tic.py`: baixa CSV, dicionário, tabelas (extrai o ZIP) e relatório; confere o tamanho da v1.1; grava `manifesto.json` com data, bytes e SHA-256.
+- Teste do zero (`--forcar`): os 4 arquivos baixados; CSV idêntico ao usado na Fase 1 (SHA-256 9039374115…a469).
+
+**Próximo passo:** `docs/referencias.md` com as datas de download; push após OK de Pedro.
