@@ -23,6 +23,12 @@ python -m venv .venv
 - `tratamento_tic.py` rotula as variáveis pelo dicionário oficial, cria as variáveis do projeto, grava `data/processed/tic_individuos.parquet` e gera [docs/perfil_dos_dados.md](docs/perfil_dos_dados.md). Ele para com erro se não reproduzir a proporção e a margem publicadas na tabela M1.
 - `rodar_sql.py` executa as consultas de [sql/](sql/) no DuckDB, grava as tabelas analíticas em `data/marts/` e gera [excel/conferencia.xlsx](excel/conferencia.xlsx), que compara 340 células das tabelas M1, M2 e M3 publicadas com os números recalculados (nenhuma divergente; diferenças só de arredondamento).
 - [notebooks/03_quem_usa_no_brasil.ipynb](notebooks/03_quem_usa_no_brasil.ipynb) responde às 5 perguntas a partir dos marts e da regressão logística (`src/modelo_logit.py`). Rodar todas as células leva cerca de 2 minutos (3 modelos × 201 ajustes) e grava `data/marts/efeitos_marginais.parquet` e o gráfico em `docs/img/`.
+- **Painel (Power BI):** abra `powerbi/power-bi-quem-usa-ia-no-brasil.pbip` no Power BI Desktop. Em Transformar dados → Parâmetros, aponte `PastaDados` para a sua pasta `data\marts\`, com a barra no final, e atualize. O projeto é gerado por `src/gerar_pbip.py`.
+- **Antes de editar o parâmetro**, rode o comando abaixo uma vez. Ele faz o Git ignorar as mudanças locais no arquivo que guarda o caminho, para que o seu caminho nunca entre num commit:
+  ```powershell
+  git update-index --skip-worktree powerbi/power-bi-quem-usa-ia-no-brasil.SemanticModel/definition/expressions.tmdl
+  ```
+  Para desfazer (por exemplo, se o parâmetro precisar mudar no repositório), use `--no-skip-worktree`.
 
 ## Fonte e licença
 - **Dados:** Cetic.br/NIC.br, Pesquisa TIC Domicílios 2025, microdados de indivíduos v1.1 — licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Os dados não estão neste repositório; download em [cetic.br/pt/microdados](https://cetic.br/pt/microdados/).
