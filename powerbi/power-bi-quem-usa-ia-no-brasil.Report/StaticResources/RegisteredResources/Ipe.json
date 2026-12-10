@@ -12,7 +12,7 @@
   "tableAccent": "#6C4CF0",
   "textClasses": {
     "title": {
-      "fontFace": "Segoe UI Semibold",
+      "fontFace": "Segoe UI",
       "color": "#1E1E2E",
       "fontSize": 14
     },
@@ -22,7 +22,7 @@
       "fontSize": 11
     },
     "callout": {
-      "fontFace": "Segoe UI Bold",
+      "fontFace": "Segoe UI",
       "color": "#1E1E2E",
       "fontSize": 28
     }

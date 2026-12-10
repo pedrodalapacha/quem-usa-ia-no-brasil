@@ -51,11 +51,12 @@ table Uso
 		mode: import
 		source =
 				let
-				    Geral = Parquet.Document(File.Contents(PastaDados & "uso_ia_por_grupo.parquet")),
+				    Pasta = if Text.EndsWith(PastaDados, "\") then PastaDados else PastaDados & "\",
+				    Geral = Parquet.Document(File.Contents(Pasta & "uso_ia_por_grupo.parquet")),
 				    Todos = Table.AddColumn(Geral, "segmento", each "Todos", type text),
 				    // o mart de ocupados não tem linha TOTAL: ela é a linha OCUPAÇÃO = Ocupado do mart geral
 				    TotOcup = Table.TransformColumns(Table.SelectRows(Geral, each [dimensao] = "OCUPAÇÃO" and [grupo] = "Ocupado"), {{"dimensao", each "TOTAL"}, {"grupo", each "Total"}}),
-				    Ocup = Table.AddColumn(Table.Combine({Parquet.Document(File.Contents(PastaDados & "ocupados_uso_ia_por_grupo.parquet")), TotOcup}), "segmento", each "Ocupados", type text),
+				    Ocup = Table.AddColumn(Table.Combine({Parquet.Document(File.Contents(Pasta & "ocupados_uso_ia_por_grupo.parquet")), TotOcup}), "segmento", each "Ocupados", type text),
 				    Uniao = Table.Combine({Todos, Ocup}),
 				    // rótulos curtos só para os grupos mostrados na tela 2 (o resto fica nulo e some do gráfico)
 				    Mapa = [#"Superior" = {"Superior", 1}, #"Médio" = {"Médio", 2}, #"Fundamental" = {"Fundamental", 3},

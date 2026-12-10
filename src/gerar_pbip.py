@@ -12,6 +12,9 @@ DEF = RP / "definition"
 
 TINTA, TINTA2, FILETE, PLANO = "#1E1E2E", "#5F5A78", "#E4E2EE", "#F6F5FB"
 DESTAQUE, NEBLINA = "#6C4CF0", "#A8A3BE"
+# fontes no formato que o Power BI grava, com a lista de reserva (sem ela o cartão cai numa fonte serifada)
+FONTE_TEXTO = "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+FONTE_NUMERO = "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
 PASTA_PADRAO = r"C:\quem-usa-ia-no-brasil\data\marts" + "\\"  # exemplo neutro; cada um ajusta o parâmetro
 
 # =====================================================================
@@ -52,16 +55,20 @@ def tmdl_tabela(nome, colunas, m, medidas=(), oculta=False):
 
 T, I, D, B = "string", "int64", "double", "boolean"
 
+# aceita PastaDados com ou sem a barra final
+PASTA = '    Pasta = if Text.EndsWith(PastaDados, "\\") then PastaDados else PastaDados & "\\",'
+
 uso_cols = [("segmento", T, None, False), ("dimensao", T, None, False), ("grupo", T, None, False),
             ("rotulo", T, "ordem", False), ("ordem", I, None, True), ("n", I, None, False),
             ("proporcao", D, None, False), ("margem", D, None, False), ("passa_regra", B, None, False)]
 uso_m = [
     "let",
-    '    Geral = Parquet.Document(File.Contents(PastaDados & "uso_ia_por_grupo.parquet")),',
+    PASTA,
+    '    Geral = Parquet.Document(File.Contents(Pasta & "uso_ia_por_grupo.parquet")),',
     '    Todos = Table.AddColumn(Geral, "segmento", each "Todos", type text),',
     "    // o mart de ocupados não tem linha TOTAL: ela é a linha OCUPAÇÃO = Ocupado do mart geral",
     '    TotOcup = Table.TransformColumns(Table.SelectRows(Geral, each [dimensao] = "OCUPAÇÃO" and [grupo] = "Ocupado"), {{"dimensao", each "TOTAL"}, {"grupo", each "Total"}}),',
-    '    Ocup = Table.AddColumn(Table.Combine({Parquet.Document(File.Contents(PastaDados & "ocupados_uso_ia_por_grupo.parquet")), TotOcup}), "segmento", each "Ocupados", type text),',
+    '    Ocup = Table.AddColumn(Table.Combine({Parquet.Document(File.Contents(Pasta & "ocupados_uso_ia_por_grupo.parquet")), TotOcup}), "segmento", each "Ocupados", type text),',
     "    Uniao = Table.Combine({Todos, Ocup}),",
     "    // rótulos curtos só para os grupos mostrados na tela 2 (o resto fica nulo e some do gráfico)",
     '    Mapa = [#"Superior" = {"Superior", 1}, #"Médio" = {"Médio", 2}, #"Fundamental" = {"Fundamental", 3},',
@@ -83,7 +90,8 @@ bar_cols = [("segmento", T, None, False), ("indicador", T, None, False), ("dimen
             ("margem", D, None, False), ("passa_regra", B, None, False)]
 bar_m = [
     "let",
-    '    Fonte = Parquet.Document(File.Contents(PastaDados & "barreiras_por_grupo.parquet")),',
+    PASTA,
+    '    Fonte = Parquet.Document(File.Contents(Pasta & "barreiras_por_grupo.parquet")),',
     "    // segmento do segmentador da tela 4; linhas de outros recortes (idade etc.) ficam sem segmento",
     '    Seg = Table.AddColumn(Fonte, "segmento", each if [dimensao] = "TOTAL" then "Todos"',
     '        else if [dimensao] = "OCUPAÇÃO" and [grupo] = "Ocupado" then "Ocupados"',
@@ -107,7 +115,8 @@ ef_cols = [("efeito", T, None, False), ("rotulo", T, None, False), ("destaque", 
            ("ic_sup", D, None, False), ("p_holm", D, None, False), ("significativo_holm", B, None, False)]
 ef_m = [
     "let",
-    '    Fonte = Parquet.Document(File.Contents(PastaDados & "efeitos_marginais.parquet")),',
+    PASTA,
+    '    Fonte = Parquet.Document(File.Contents(Pasta & "efeitos_marginais.parquet")),',
     "    // modelo pós-hoc de 16 anos ou mais (base das recomendações)",
     '    So16 = Table.SelectRows(Fonte, each Text.StartsWith([modelo], "16 anos")),',
     '    Nomes = [#"Escolaridade: Superior vs Médio" = "Superior × médio", #"Faixa etária: 16 a 24 vs 25 a 34" = "16 a 24 anos × 25 a 34",',
@@ -150,12 +159,13 @@ for nome, dim, grupo in [("T2 superior", "GRAU DE INSTRUÇÃO", "Superior"), ("T
     MEDIDAS.append((nome, f'VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[proporcao]), Uso[segmento] = s, Uso[dimensao] = "{dim}", Uso[grupo] = "{grupo}")', P))
 MEDIDAS += [
     ("T2 n", 'VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[n]), Uso[segmento] = s, Uso[dimensao] = "TOTAL")', "#,0"),
-    ("T2 diferença", '"+" & FORMAT(ROUND([T2 superior] - [T2 fundamental], 0), "0") & " pontos"', None),
-    ("T2 texto diferença", 'FORMAT([T2 superior], "0.0") & "% com curso superior usaram IA, contra " & FORMAT([T2 fundamental], "0.0") & "% com fundamental. Diferença sem ajuste (a tela 3 ajusta)."', None),
-    ("T2 título 2", '"Com curso superior, " & FORMAT([T2 superior], "0") & "%; com fundamental, " & FORMAT([T2 fundamental], "0") & "%."', None),
-    ("T2 fato classe", 'FORMAT([T2 AB], "0") & "% × " & FORMAT([T2 DE], "0") & "%"', None),
-    ("T2 fato idade", 'FORMAT([T2 16 a 24], "0") & "% × " & FORMAT([T2 60 mais], "0") & "%"', None),
-    ("T2 subtítulo", 'IF([Seg T2] = "Ocupados", "Usuários de internet ocupados", "Usuários de internet") & " que usaram IA nos últimos 3 meses, Brasil, 2025 (n = " & FORMAT([T2 n], "#,0") & ")."', None),
+    # textos dinâmicos: nenhum quebra com valor vazio; sem dado, mostram um texto neutro
+    ("T2 diferença", 'VAR a = [T2 superior] VAR b = [T2 fundamental] RETURN IF(ISBLANK(a) || ISBLANK(b), "—", "+" & FORMAT(ROUND(a - b, 0), "0") & " pontos")', None),
+    ("T2 texto diferença", 'VAR a = [T2 superior] VAR b = [T2 fundamental] RETURN IF(ISBLANK(a) || ISBLANK(b), "Diferença entre curso superior e fundamental, sem ajuste (a tela 3 ajusta).", FORMAT(a, "0.0") & "% com curso superior usaram IA, contra " & FORMAT(b, "0.0") & "% com fundamental. Diferença sem ajuste (a tela 3 ajusta).")', None),
+    ("T2 título 2", 'VAR a = [T2 superior] VAR b = [T2 fundamental] RETURN IF(ISBLANK(a) || ISBLANK(b), "Compare os grupos no gráfico ao lado.", "Com curso superior, " & FORMAT(a, "0") & "%; com fundamental, " & FORMAT(b, "0") & "%.")', None),
+    ("T2 fato classe", 'VAR a = [T2 AB] VAR b = [T2 DE] RETURN IF(ISBLANK(a) || ISBLANK(b), "—", FORMAT(a, "0") & "% × " & FORMAT(b, "0") & "%")', None),
+    ("T2 fato idade", 'VAR a = [T2 16 a 24] VAR b = [T2 60 mais] RETURN IF(ISBLANK(a) || ISBLANK(b), "—", FORMAT(a, "0") & "% × " & FORMAT(b, "0") & "%")', None),
+    ("T2 subtítulo", 'VAR n = [T2 n] RETURN IF([Seg T2] = "Ocupados", "Usuários de internet ocupados", "Usuários de internet") & " que usaram IA nos últimos 3 meses, Brasil, 2025" & IF(ISBLANK(n), ".", " (n = " & FORMAT(n, "#,0") & ").")', None),
     # ---------- tela 3
     ("Efeito", "VAR r = SELECTEDVALUE(Efeitos[rotulo]) RETURN IF(NOT ISBLANK(r), MAX(Efeitos[efeito_pp]))", '+0.0;-0.0;0.0'),
     ("IC inferior", "IF(NOT ISBLANK(SELECTEDVALUE(Efeitos[rotulo])), MAX(Efeitos[ic_inf]))", '+0.0;-0.0;0.0'),
@@ -170,13 +180,13 @@ MEDIDAS += [
     ("Barreira margem", "VAR s = [Seg] VAR c = SELECTEDVALUE(Barreiras[categoria]) RETURN IF(NOT ISBLANK(c), CALCULATE(MAX(Barreiras[margem]), Barreiras[segmento] = s))", '"±"0.0'),
     ("Barreira definição", "SELECTEDVALUE(Barreiras[definicao])", None),
     ("Cor barra T4", 'IF(SELECTEDVALUE(Barreiras[categoria]) = "Só barreiras treináveis", "#6C4CF0", "#A8A3BE")', None),
-    ("T4 título 1", 'VAR p = [T4 alguma treinável] / 100 VAR f = SWITCH(TRUE(), p >= 0.685, "Sete em cada dez", p >= 0.633, "Dois em cada três", "Três em cada cinco") RETURN f & " citam uma barreira que um treinamento resolve."', None),
-    ("T4 um em cada", 'FORMAT(ROUND(100 / [T4 só treináveis], 0), "0")', None),
-    ("T4 título 2", '"Mas só 1 em cada " & [T4 um em cada] & " tem apenas essas barreiras."', None),
-    ("T4 rodapé", '"Se treinamento sozinho alcança só 1 em cada " & [T4 um em cada] & ", o que o RH deve fazer?"', None),
-    ("T4 subtítulo", 'VAR s = [Seg] RETURN "Usuários de internet" & SWITCH(s, "Ocupados", " ocupados", "Formais", " ocupados formais", "Informais", " ocupados informais", "") & " que não usaram IA nos últimos 3 meses, Brasil, 2025 (n = " & FORMAT([T4 n], "#,0") & "). Motivos de múltipla escolha: os números dizem quantos citaram."', None),
+    ("T4 título 1", 'VAR p = DIVIDE([T4 alguma treinável], 100) RETURN IF(ISBLANK(p), "Muitos citam uma barreira que um treinamento resolve.", SWITCH(TRUE(), p >= 0.685, "Sete em cada dez", p >= 0.633, "Dois em cada três", "Três em cada cinco") & " citam uma barreira que um treinamento resolve.")', None),
+    ("T4 um em cada", 'VAR k = DIVIDE(100, [T4 só treináveis]) RETURN IF(ISBLANK(k), BLANK(), FORMAT(ROUND(k, 0), "0"))', None),
+    ("T4 título 2", 'VAR k = [T4 um em cada] RETURN IF(ISBLANK(k), "Mas poucos têm apenas essas barreiras.", "Mas só 1 em cada " & k & " tem apenas essas barreiras.")', None),
+    ("T4 rodapé", 'VAR k = [T4 um em cada] RETURN IF(ISBLANK(k), "Se treinamento sozinho não alcança todos, o que o RH deve fazer?", "Se treinamento sozinho alcança só 1 em cada " & k & ", o que o RH deve fazer?")', None),
+    ("T4 subtítulo", 'VAR s = [Seg] VAR n = [T4 n] RETURN "Usuários de internet" & SWITCH(s, "Ocupados", " ocupados", "Formais", " ocupados formais", "Informais", " ocupados informais", "") & " que não usaram IA nos últimos 3 meses, Brasil, 2025" & IF(ISBLANK(n), "", " (n = " & FORMAT(n, "#,0") & ")") & ". Motivos de múltipla escolha: os números dizem quantos citaram."', None),
     # fato da recomendação 1: todos que não usam, não muda com o segmentador
-    ("T4 fato idade", 'VAR a = CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[grupo] = "De 60 anos ou mais", Barreiras[indicador] = "div_so_treinaveis") VAR b = CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[grupo] = "De 25 a 34 anos", Barreiras[indicador] = "div_so_treinaveis") RETURN FORMAT(a, "0") & "% × " & FORMAT(b, "0") & "%"', None),
+    ("T4 fato idade", 'VAR a = CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[grupo] = "De 60 anos ou mais", Barreiras[indicador] = "div_so_treinaveis") VAR b = CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[grupo] = "De 25 a 34 anos", Barreiras[indicador] = "div_so_treinaveis") RETURN IF(ISBLANK(a) || ISBLANK(b), "—", FORMAT(a, "0") & "% × " & FORMAT(b, "0") & "%")', None),
     ("Idade só treináveis %", 'CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_treinaveis", Barreiras[passa_regra] = TRUE())', P),
     ("Idade só falta de interesse %", 'CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_falta_interesse", Barreiras[passa_regra] = TRUE())', P),
 ]
@@ -196,9 +206,12 @@ tabelas = {
 for nome, txt in tabelas.items():
     SM.joinpath("tables", f"{nome}.tmdl").write_text(txt, encoding="utf-8")
 
-SM.joinpath("expressions.tmdl").write_text(
-    f'expression PastaDados = "{PASTA_PADRAO}" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]\n'
-    "\tannotation PBI_ResultType = Text\n", encoding="utf-8")
+# o parâmetro só é criado se ainda não existir: depois de ajustado no Desktop, guarda o caminho
+# local de cada um (protegido com git update-index --skip-worktree) e nunca é sobrescrito aqui
+if not SM.joinpath("expressions.tmdl").exists():
+    SM.joinpath("expressions.tmdl").write_text(
+        f'expression PastaDados = "{PASTA_PADRAO}" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]\n'
+        "\tannotation PBI_ResultType = Text\n", encoding="utf-8")
 
 ordem = ["PastaDados"] + list(tabelas)
 SM.joinpath("model.tmdl").write_text(
@@ -276,7 +289,7 @@ def titulo_dinamico(pagina, nome, x, y, w, h, nome_medida, tam, c, neg=True):
                                             "outline": [{"properties": {"show": L("false")}}]}},
         {"title": [{"properties": {"show": L("true"), "text": {"expr": medida(nome_medida)}, "fontColor": cor(c),
                                    "fontSize": L(f"{tam}D"), "bold": L("true" if neg else "false"),
-                                   "alignment": L("'left'"), "titleWrap": L("true"), "fontFamily": L("'Segoe UI'")}}]})
+                                   "alignment": L("'left'"), "titleWrap": L("true"), "fontFamily": L(FONTE_TEXTO)}}]})
 
 
 def filete(pagina, nome, x, y, w, h=2):
@@ -292,7 +305,7 @@ def cartao(pagina, nome, x, y, w, h, nome_medida, tam, c, dica_pagina=None):
     add(pagina, nome, x, y, w, h,
         {"visualType": "card",
          "query": {"queryState": {"Values": {"projections": [proj(medida(nome_medida))]}}},
-         "objects": {"labels": [{"properties": {"color": cor(c), "fontSize": L(f"{tam}D"), "fontFamily": L("'Segoe UI Bold'")}}],
+         "objects": {"labels": [{"properties": {"color": cor(c), "fontSize": L(f"{tam}D"), "fontFamily": L(FONTE_NUMERO)}}],
                      "categoryLabels": [{"properties": {"show": L("false")}}]}}, extra)
 
 
@@ -545,9 +558,9 @@ tema = {
     "dataColors": [DESTAQUE, NEBLINA, TINTA2, "#C9C5DA", TINTA],
     "background": PLANO, "foreground": TINTA, "tableAccent": DESTAQUE,
     "textClasses": {
-        "title": {"fontFace": "Segoe UI Semibold", "color": TINTA, "fontSize": 14},
+        "title": {"fontFace": "Segoe UI", "color": TINTA, "fontSize": 14},
         "label": {"fontFace": "Segoe UI", "color": TINTA, "fontSize": 11},
-        "callout": {"fontFace": "Segoe UI Bold", "color": TINTA, "fontSize": 28},
+        "callout": {"fontFace": "Segoe UI", "color": TINTA, "fontSize": 28},
     },
     "visualStyles": {
         "*": {"*": {"background": [{"show": False}], "border": [{"show": False}], "dropShadow": [{"show": False}]}},

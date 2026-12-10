@@ -61,7 +61,8 @@ table Barreiras
 		mode: import
 		source =
 				let
-				    Fonte = Parquet.Document(File.Contents(PastaDados & "barreiras_por_grupo.parquet")),
+				    Pasta = if Text.EndsWith(PastaDados, "\") then PastaDados else PastaDados & "\",
+				    Fonte = Parquet.Document(File.Contents(Pasta & "barreiras_por_grupo.parquet")),
 				    // segmento do segmentador da tela 4; linhas de outros recortes (idade etc.) ficam sem segmento
 				    Seg = Table.AddColumn(Fonte, "segmento", each if [dimensao] = "TOTAL" then "Todos"
 				        else if [dimensao] = "OCUPAÇÃO" and [grupo] = "Ocupado" then "Ocupados"

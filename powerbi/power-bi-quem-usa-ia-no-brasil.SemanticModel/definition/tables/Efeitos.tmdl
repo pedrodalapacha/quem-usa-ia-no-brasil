@@ -49,7 +49,8 @@ table Efeitos
 		mode: import
 		source =
 				let
-				    Fonte = Parquet.Document(File.Contents(PastaDados & "efeitos_marginais.parquet")),
+				    Pasta = if Text.EndsWith(PastaDados, "\") then PastaDados else PastaDados & "\",
+				    Fonte = Parquet.Document(File.Contents(Pasta & "efeitos_marginais.parquet")),
 				    // modelo pós-hoc de 16 anos ou mais (base das recomendações)
 				    So16 = Table.SelectRows(Fonte, each Text.StartsWith([modelo], "16 anos")),
 				    Nomes = [#"Escolaridade: Superior vs Médio" = "Superior × médio", #"Faixa etária: 16 a 24 vs 25 a 34" = "16 a 24 anos × 25 a 34",

@@ -164,3 +164,12 @@
 - `.pbix`, `cache.abf` e `localSettings.json` fora do Git; só o formato texto é versionado.
 
 **Próximo passo:** Pedro abre o `.pbip`, ajusta `PastaDados`, atualiza e informa erros; depois, relatório final e README.
+
+### 10/12/2026 — Correções depois do primeiro teste no Desktop
+
+- Erro na tela 4: `ROUND` recebia uma divisão por vazio. As duas medidas que dividem passaram a usar `DIVIDE`. Revisei as 41 medidas: todas as de texto mostram um texto neutro ("—" ou uma frase genérica) quando o número está vazio.
+- Telas 2, 3 e 4 vazias e segmentadores sem itens: sinal de que a atualização falhou e nenhuma tabela carregou. Suspeito principal: o mart `efeitos_marginais` era gravado pelo pandas com texto `large_string` (parquet 2.6), enquanto os outros, gravados pelo DuckDB, usam `string`.
+  - O notebook passou a gravar o mart pelo DuckDB. Regravei o arquivo atual; os dados são idênticos.
+  - As consultas aceitam `PastaDados` com ou sem a barra final.
+- O gerador não sobrescreve mais o `expressions.tmdl`, que fica com o caminho local protegido por `--skip-worktree`.
+- Números grandes em fonte serifada: cartões e títulos dinâmicos usam Segoe UI no formato com fontes de reserva, e o tema usa Segoe UI.
