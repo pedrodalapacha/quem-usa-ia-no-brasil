@@ -10,6 +10,15 @@
 - **Regra para grupos pequenos**, decidida antes da análise: um grupo só aparece sozinho com pelo menos 300 entrevistados e margem de erro de até ±7,5 pontos ([docs/go_no_go.md](docs/go_no_go.md)).
 - **Pesos replicados.** Todas as margens de erro usam os 200 pesos de réplica bootstrap da pesquisa, e não a contagem de linhas ([docs/dicionario_de_dados.md](docs/dicionario_de_dados.md)).
 
+## Como reproduzir
+Requer Python 3.14 (Windows, PowerShell):
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe src\coleta_tic.py
+```
+O script baixa os microdados, o dicionário, as tabelas publicadas e o relatório metodológico para `data/raw/tic_domicilios_2025/` e confere se o CSV é idêntico (tamanho e hash SHA-256) à versão usada no projeto. Se a base tiver mudado no site do Cetic, ele para com erro.
+
 ## Fonte e licença
 - **Dados:** Cetic.br/NIC.br, Pesquisa TIC Domicílios 2025, microdados de indivíduos v1.1 — licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Os dados não estão neste repositório; download em [cetic.br/pt/microdados](https://cetic.br/pt/microdados/).
 - **Código:** licença [MIT](LICENSE).

@@ -12,7 +12,7 @@ O que faz, em passos:
     1. Baixa 4 arquivos para data/raw/tic_domicilios_2025/:
        microdados (CSV), dicionário de variáveis (XLSX), tabelas publicadas (ZIP)
        e relatório metodológico (PDF).
-    2. Confere o tamanho do CSV contra o tamanho conhecido da versão v1.1.
+    2. Confere o tamanho e o hash SHA-256 do CSV contra os da versão v1.1 usada no projeto.
     3. Extrai as tabelas publicadas para a subpasta tabelas/.
     4. Grava manifesto.json com a data de download ("dados de"), o tamanho
        e o hash SHA-256 de cada arquivo, para provar que a base não mudou.
@@ -56,8 +56,9 @@ ARQUIVOS = {
         f"{BASE_URL}/1026/tic_domicilios_2025_relatorio_metodologico_v1.0.pdf",
 }
 
-# Tamanho conhecido do CSV v1.1 (conferido em 10/12/2026). Se mudar, a base mudou.
+# Tamanho e hash conhecidos do CSV v1.1 (conferidos em 10/12/2026). Se mudarem, a base mudou.
 TAMANHO_CSV_V11 = 45_841_951
+SHA256_CSV_V11 = "9039374115042884377c78f00275e0fb896bab82dba41dd977c4d8077e97a469"
 
 # Identificação genérica do cliente HTTP (sem dados pessoais)
 CABECALHOS = {"User-Agent": "coleta-tic-domicilios/1.0 (projeto de portfolio)"}
@@ -122,12 +123,14 @@ def main() -> int:
         manifesto[nome]["bytes"] = caminho.stat().st_size
         manifesto[nome]["sha256"] = sha256(caminho)
 
-    # Conferência: o CSV é mesmo a versão v1.1?
-    tamanho = manifesto["tic_domicilios_2025_individuos_v1.1.csv"]["bytes"]
-    if tamanho != TAMANHO_CSV_V11:
-        print(f"ERRO: o CSV tem {tamanho} bytes; a v1.1 tem {TAMANHO_CSV_V11}. "
+    # Conferência: o CSV é mesmo a versão v1.1 usada no projeto? (tamanho e hash)
+    csv_info = manifesto["tic_domicilios_2025_individuos_v1.1.csv"]
+    if csv_info["bytes"] != TAMANHO_CSV_V11 or csv_info["sha256"] != SHA256_CSV_V11:
+        print(f"ERRO: o CSV baixado ({csv_info['bytes']} bytes, sha256 {csv_info['sha256'][:12]}…) "
+              f"não é a v1.1 usada no projeto ({TAMANHO_CSV_V11} bytes, sha256 {SHA256_CSV_V11[:12]}…). "
               "A base pode ter mudado no site do Cetic. Confira antes de seguir.", file=sys.stderr)
         return 1
+    print("[conferido] CSV idêntico à v1.1 usada no projeto (tamanho e SHA-256)")
 
     tabelas = extrair_tabelas(DESTINO / "tabelas_xlsx_v1.0.zip", DESTINO / "tabelas")
     print(f"[extraído]  {len(tabelas)} tabelas publicadas em tabelas/")
