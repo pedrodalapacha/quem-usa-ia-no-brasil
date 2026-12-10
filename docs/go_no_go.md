@@ -97,6 +97,9 @@ Decidida antes da análise, para não escolher recortes depois de ver os resulta
 
 Nota: com a fórmula padrão sem o fator de escala, o RS teria ±7,2 e passaria. A decisão segue a fórmula que reproduz as margens publicadas, não a que favorece o recorte.
 
+**Grupos de cor ou raça (Fase 3, 10/12/2026):** amarela (n = 445, ±13,0), indígena (n = 301, ±14,1) e "não respondeu" (±14,6) não passam na regra e não têm junção que faça sentido → só no apêndice, como "amostra insuficiente".
+**Requisito do relatório final (pedido por Pedro):** incluir uma frase explicando que indígenas e amarelos foram para o apêndice porque a margem de erro passa de ±7,5 pontos, e não por falta de interesse no grupo.
+
 O número de 69% da classe A continua válido como dado publicado pelo Cetic e pode ser citado como fonte, mas não entra nas conclusões do projeto.
 
 ## Microsoft AI Diffusion

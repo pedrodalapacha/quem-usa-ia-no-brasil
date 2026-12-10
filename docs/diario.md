@@ -67,4 +67,23 @@
 - `src/coleta_tic.py`: baixa CSV, dicionário, tabelas (extrai o ZIP) e relatório; confere o tamanho da v1.1; grava `manifesto.json` com data, bytes e SHA-256.
 - Teste do zero (`--forcar`): os 4 arquivos baixados; CSV idêntico ao usado na Fase 1 (SHA-256 9039374115…a469).
 
-**Próximo passo:** `docs/referencias.md` com as datas de download; push após OK de Pedro.
+**Próximo passo:** ~~`docs/referencias.md`~~ feito e publicado. **Fase 2 fechada.**
+
+## 10/12/2026 — Fase 3 (tratamento e perfil)
+
+**Feito**
+- `src/estimativas.py`: função documentada de proporção ponderada com margem por pesos replicados (fator 1,3009) e marcação da regra para grupos pequenos.
+- `src/tratamento_tic.py`: lê o CSV, rotula pelo dicionário, cria `usuario_internet`, `usa_ia`, `classe_3`, `ocupado`, `C13B_*_sim`, `C13C_*_sim`; grava `data/processed/tic_individuos.parquet` (24.535 × 256); 10 conferências embutidas, incluindo proporção **e** margem da M1 (32,4990 ± 2,0741).
+- `docs/perfil_dos_dados.md` gerado pelo script. Margens por grupo coincidem com as da M1 publicada.
+
+**Achados**
+- Tamanho efetivo de amostra (Kish) = 2.374 (10% de 24.535): pesos muito desiguais; os 5 maiores são de SP urbano (Sudeste sub-representado na amostra).
+- Regra: n ≥ 300 não basta. Cor ou raça amarela (n = 445, ±13,0), indígena (n = 301, ±14,1) e "não respondeu" (±14,6) falham pela margem → só no apêndice, "amostra insuficiente". Classe A só como A+B.
+- Base sem estrato/UPA: na Fase 6, o erro padrão da regressão logística virá de reajustar o modelo com as 200 réplicas.
+
+- Perfil público mostra os maiores pesos só de forma agregada (região, área, faixa de idade); o detalhe fica em `data/processed/pesos_extremos_detalhe.csv`, fora do Git.
+- Relatório final: incluir a frase sobre indígenas e amarelos no apêndice por margem > ±7,5, não por falta de interesse (registrado em `go_no_go.md`).
+
+**Onde paramos:** Fase 3 pronta e publicada.
+
+**Próximo passo:** OK de Pedro para push; depois Fase 4 (SQL no DuckDB + `excel/conferencia.xlsx`).
