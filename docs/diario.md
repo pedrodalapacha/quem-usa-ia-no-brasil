@@ -51,4 +51,12 @@
 
 **Onde paramos:** Fase 1 praticamente fechada. Falta: Pedro revisar e enviar o e-mail; `docs/medidas.md` (agora curto, uma só base + o número da Microsoft); aprovação final da Fase 1.
 
-**Próximo passo:** escrever `medidas.md`, apresentar o pacote da Fase 1 para aprovação e criar o repositório público.
+**Próximo passo:** ~~escrever `medidas.md`, apresentar o pacote da Fase 1 para aprovação e criar o repositório público.~~
+
+## 10/12/2026 — Fechamento da Fase 1
+
+- Fase 1 aprovada. `docs/medidas.md` e README provisório escritos.
+- Conferido no código: o fator 1,3009 vem de `Σ(θᵣ − θ̄)² / (R − 1)` (centrado na média das réplicas). E-mail ao Cetic ajustado para citar também a variante "/R centrada na estimativa" (fator ≈ 1,299).
+- Repositório público: `pedrodalapacha/quem-usa-ia-no-brasil` (pasta local continua `ia-no-mundo`). `gh` não instalado → Pedro cria o repositório vazio no GitHub; o push é feito daqui.
+
+**Próximo passo:** Fase 2 (coleta): `src/coleta_tic.py` baixando CSV, dicionário, tabelas e relatório, com data de download.

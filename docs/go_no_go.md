@@ -1,4 +1,19 @@
-# IA no mundo: checagem das bases (10 de dezembro de 2026)
+# Quem usa IA no Brasil: checagem das bases (10 de dezembro de 2026)
+
+*O projeto se chamava "IA no mundo: onde o Brasil está" até a decisão de escopo v6. Repositório: `pedrodalapacha/quem-usa-ia-no-brasil`.*
+
+## Fechamento da Fase 1 (10/12/2026) — aprovada por Pedro
+| Checagem | Resultado |
+|---|---|
+| Edição mais recente da TIC Domicílios | 2025 v1.1 (a 2026 ainda está em campo) ✅ |
+| Download sem intervenção manual | Funciona do computador local ✅ |
+| Rótulos das variáveis | Conferidos no dicionário v1.1 ✅ |
+| Proporções publicadas (M1, M2, M3) | Reproduzidas até a 4ª casa ✅ (universo de cada tabela documentado) |
+| Margens de erro publicadas | Reproduzidas com fator 1,3009 sobre `Σ(θᵣ − θ̄)² / (R − 1)` ✅ — origem do fator: e-mail ao Cetic |
+| Variável de trabalho (pergunta 5) | Ocupados (`PEA` 1–3) passa na regra; não há CBO ✅ |
+| Documentos | `dicionario_de_dados.md`, `licencas.md`, `glossario.md`, `medidas.md` ✅ |
+
+**Fórmula de variância usada em todo o projeto:** `var = 1,3009 × Σ(θᵣ − θ̄)² / (R − 1)`, R = 200, θ̄ = média das 200 réplicas. A fórmula da "versão original" mais abaixo (média de (réplica − estimativa)², dividindo por 200) foi só uma das variantes testadas; com ela, o fator equivalente seria ≈ 1,299.
 
 ## Decisão: escopo v6 — só TIC Domicílios 2025 (10/12/2026, Fase 1) — **vigente**
 Substitui a decisão "escopo enxuto" abaixo, que fica como histórico.
