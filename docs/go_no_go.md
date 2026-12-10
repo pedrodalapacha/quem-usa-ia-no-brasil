@@ -91,6 +91,13 @@ Substitui as 3 telas do escopo v6.
 - O rodapé de cada tela faz a pergunta que leva à próxima.
 - Nenhuma tela com dados de outras pesquisas; no máximo uma nota com fonte na tela 5.
 - **Tela 4 aprovada (10/12/2026).** Título-conclusão em duas linhas, com "1 em cada N" dinâmico pelo segmentador. Um gráfico só, com as 4 categorias; a residual se chama "Só privacidade ou outro motivo". Dica de ferramenta por barra, com valor, margem e definição. Fatos de apoio só com 66,3% e 63,3%, já que 47,7% e 28,6% estão nas barras. Prévia: `docs/img/previa_tela4.png`; o "antes" é `previa_tela4_v1.png`.
+- **Tela 5, recomendação 1, checada antes de fechar (10/12/2026, descritivo e pós-hoc).** Pedro pediu: se os mais velhos ou menos escolarizados citassem mais "só falta de interesse", a recomendação viraria "comece por eles, mostrando usos antes de ensinar". Resultado: **é o contrário.**
+  - 60+: só falta de interesse 14,0 ±2,9 e só treináveis 32,3 ±5,2. Na faixa de 25–34: 41,3 ±7,2 e 11,2 ±3,0.
+  - Fundamental: 17,2 ±2,3 e 27,0 ±3,3. Médio: 33,9 ±4,1 e 13,6 ±2,5.
+  - As duas comparações são conclusivas, sem sobreposição dos intervalos. Superior e 16–24 falham na regra em parte dos indicadores.
+  - **A recomendação 1 fica "comece por quem tem menos escolaridade e mais idade"**, com o apoio de que, entre eles, as barreiras citadas são mais treináveis.
+  - A recomendação 3 ("mostrar usos") se aplica mais aos mais jovens e mais escolarizados.
+
 - **Tela 5:** uma das 3 recomendações fica ligada aos 28,6% que citaram só falta de interesse: "o caminho é mostrar usos, não ensinar". É **opinião/hipótese**, não testada pelos dados, e o texto diz isso.
 
 ## Decisão: paleta "Ipê" para as prévias e o tema do Power BI (10/12/2026)

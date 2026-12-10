@@ -21,3 +21,8 @@ __pycache__/
 Thumbs.db
 .vscode/
 .claude/settings.local.json
+
+# Power BI: .pbix e o cache guardam cópia dos dados; versiona-se só o formato .pbip (texto)
+*.pbix
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
