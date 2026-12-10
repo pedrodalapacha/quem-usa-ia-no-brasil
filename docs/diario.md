@@ -119,3 +119,16 @@
 - Só foram olhadas contagens por categoria, nenhum resultado de uso de IA.
 
 **Próximo passo:** notebook `notebooks/03_quem_usa_no_brasil.ipynb`.
+
+
+### 10/12/2026 — Fase 6, notebook da análise
+
+- `src/modelo_logit.py`: logística ponderada (GLM binomial), AME por previsão contrafactual, 200 reajustes com os pesos de réplica, Holm, sensibilidade sem o fator e comparação de mediação.
+- `notebooks/03_quem_usa_no_brasil.ipynb`: as 5 perguntas, executado sem erros (~2 min). Saídas: `data/marts/efeitos_marginais.parquet` (só agregados) e `docs/img/p2_efeitos_marginais.png`.
+- Resultados do modelo principal (n = 18.045, 18 efeitos, Holm): 11 significativos. Superior vs médio +27,0 (±4,8); 60+ vs 25–34 −29,0 (±5,3); DE vs C −9,4 (±3,7); rural −7,0 (±4,0); ocupado +7,3 (±4,1). Sexo, região e cor ou raça: não conclusivos.
+- Sensibilidade sem o fator: nada muda no principal; no modelo só de ocupados, A+B vs C e Sul vs Sudeste mudariam, e ficam como não conclusivos.
+- Mediação: "ocupado" absorve 1,2 ponto (±0,9) do efeito do superior, cerca de 4%.
+- Ressalva nova: o efeito ajustado de 10–15 anos (+25,9) inverte o bruto (−4,6) porque quase todos estão no fundamental pela idade; marcado no gráfico e no texto, fora da recomendação.
+- `nbformat` e `nbclient` adicionados ao `requirements.txt` para executar o notebook pelo terminal.
+
+**Próximo passo:** Fase 7 (Power BI, 3 telas), começando pela prévia de uma tela para aprovação.

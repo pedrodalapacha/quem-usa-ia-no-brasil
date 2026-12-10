@@ -22,6 +22,7 @@ python -m venv .venv
 - `coleta_tic.py` baixa os microdados, o dicionário, as tabelas publicadas e o relatório metodológico para `data/raw/tic_domicilios_2025/` e confere se o CSV é idêntico (tamanho e hash SHA-256) à versão usada no projeto. Se a base tiver mudado no site do Cetic, ele para com erro.
 - `tratamento_tic.py` rotula as variáveis pelo dicionário oficial, cria as variáveis do projeto, grava `data/processed/tic_individuos.parquet` e gera [docs/perfil_dos_dados.md](docs/perfil_dos_dados.md). Ele para com erro se não reproduzir a proporção e a margem publicadas na tabela M1.
 - `rodar_sql.py` executa as consultas de [sql/](sql/) no DuckDB, grava as tabelas analíticas em `data/marts/` e gera [excel/conferencia.xlsx](excel/conferencia.xlsx), que compara 340 células das tabelas M1, M2 e M3 publicadas com os números recalculados (nenhuma divergente; diferenças só de arredondamento).
+- [notebooks/03_quem_usa_no_brasil.ipynb](notebooks/03_quem_usa_no_brasil.ipynb) responde às 5 perguntas a partir dos marts e da regressão logística (`src/modelo_logit.py`). Rodar todas as células leva cerca de 2 minutos (3 modelos × 201 ajustes) e grava `data/marts/efeitos_marginais.parquet` e o gráfico em `docs/img/`.
 
 ## Fonte e licença
 - **Dados:** Cetic.br/NIC.br, Pesquisa TIC Domicílios 2025, microdados de indivíduos v1.1 — licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Os dados não estão neste repositório; download em [cetic.br/pt/microdados](https://cetic.br/pt/microdados/).
