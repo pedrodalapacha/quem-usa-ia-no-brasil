@@ -1,0 +1,66 @@
+table Efeitos
+
+	column efeito
+		dataType: string
+		summarizeBy: none
+		sourceColumn: efeito
+
+	column rotulo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: rotulo
+
+	column destaque
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: destaque
+
+	column efeito_pp
+		dataType: double
+		summarizeBy: none
+		sourceColumn: efeito_pp
+
+	column margem_pp
+		dataType: double
+		summarizeBy: none
+		sourceColumn: margem_pp
+
+	column ic_inf
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ic_inf
+
+	column ic_sup
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ic_sup
+
+	column p_holm
+		dataType: double
+		summarizeBy: none
+		sourceColumn: p_holm
+
+	column significativo_holm
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: significativo_holm
+
+	partition Efeitos = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "efeitos_marginais.parquet")),
+				    // modelo pós-hoc de 16 anos ou mais (base das recomendações)
+				    So16 = Table.SelectRows(Fonte, each Text.StartsWith([modelo], "16 anos")),
+				    Nomes = [#"Escolaridade: Superior vs Médio" = "Superior × médio", #"Faixa etária: 16 a 24 vs 25 a 34" = "16 a 24 anos × 25 a 34",
+				             #"Classe: DE vs C" = "Classe DE × C", #"Escolaridade: Até fundamental vs Médio" = "Até fundamental × médio",
+				             #"Faixa etária: 35 a 44 vs 25 a 34" = "35 a 44 anos × 25 a 34", #"Faixa etária: 45 a 59 vs 25 a 34" = "45 a 59 anos × 25 a 34",
+				             #"Faixa etária: 60 ou mais vs 25 a 34" = "60 anos ou mais × 25 a 34"],
+				    // só os efeitos conclusivos (significativos após Holm) ganham rótulo e aparecem no gráfico
+				    R = Table.AddColumn(So16, "rotulo", each if [significativo_holm] and Record.HasFields(Nomes, [efeito]) then Record.Field(Nomes, [efeito]) else null, type text),
+				    Dq = Table.AddColumn(R, "destaque", each List.Contains({"Escolaridade: Superior vs Médio", "Faixa etária: 60 ou mais vs 25 a 34"}, [efeito]), type logical),
+				    Sel = Table.SelectColumns(Dq, {"efeito", "rotulo", "destaque", "efeito_pp", "margem_pp", "ic_inf", "ic_sup", "p_holm", "significativo_holm"}),
+				    Tipos = Table.TransformColumnTypes(Sel, {{"efeito", type text}, {"efeito_pp", type number}, {"margem_pp", type number}, {"ic_inf", type number}, {"ic_sup", type number}, {"p_holm", type number}, {"significativo_holm", type logical}})
+				in
+				    Tipos
+

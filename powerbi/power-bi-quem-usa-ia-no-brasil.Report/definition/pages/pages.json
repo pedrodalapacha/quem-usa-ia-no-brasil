@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "tela1",
+    "tela2",
+    "tela3",
+    "tela4",
+    "tela5",
+    "dicaidade"
+  ],
+  "activePageName": "tela1"
+}

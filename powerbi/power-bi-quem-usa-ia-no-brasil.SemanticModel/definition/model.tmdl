@@ -1,0 +1,23 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["PastaDados", "Uso", "Barreiras", "Efeitos", "Segmento", "Segmento T2", "Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Uso
+ref table Barreiras
+ref table Efeitos
+ref table Segmento
+ref table 'Segmento T2'
+ref table Medidas
+
+ref cultureInfo pt-BR
+

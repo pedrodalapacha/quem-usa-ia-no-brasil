@@ -1,0 +1,22 @@
+table Segmento
+
+	column segmento
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segmento
+		sortByColumn: ordem
+
+	column ordem
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ordem
+
+	partition Segmento = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [segmento = text, ordem = Int64.Type], {{"Todos", 1}, {"Ocupados", 2}, {"Formais", 3}, {"Informais", 4}})
+				in
+				    Fonte
+

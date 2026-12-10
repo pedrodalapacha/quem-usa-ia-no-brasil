@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "dicaidade",
+  "displayName": "Dica: barreiras por idade",
+  "displayOption": "FitToPage",
+  "height": 320,
+  "width": 480,
+  "pageBinding": {
+    "name": "dicaidade_binding",
+    "type": "Tooltip",
+    "parameters": []
+  },
+  "visibility": "HiddenInViewMode"
+}

@@ -1,0 +1,75 @@
+{
+  "name": "Ipê",
+  "dataColors": [
+    "#6C4CF0",
+    "#A8A3BE",
+    "#5F5A78",
+    "#C9C5DA",
+    "#1E1E2E"
+  ],
+  "background": "#F6F5FB",
+  "foreground": "#1E1E2E",
+  "tableAccent": "#6C4CF0",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1E1E2E",
+      "fontSize": 14
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#1E1E2E",
+      "fontSize": 11
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "color": "#1E1E2E",
+      "fontSize": 28
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F6F5FB"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F6F5FB"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

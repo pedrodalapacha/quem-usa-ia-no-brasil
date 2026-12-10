@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "power-bi-quem-usa-ia-no-brasil"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0e1e5631-3ddf-4311-99db-f2b564c60e1a"
+  }
+}

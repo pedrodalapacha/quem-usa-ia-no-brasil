@@ -1,0 +1,81 @@
+table Barreiras
+
+	column segmento
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segmento
+
+	column indicador
+		dataType: string
+		summarizeBy: none
+		sourceColumn: indicador
+
+	column dimensao
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dimensao
+
+	column grupo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: grupo
+
+	column categoria
+		dataType: string
+		summarizeBy: none
+		sourceColumn: categoria
+		sortByColumn: ordem_categoria
+
+	column ordem_categoria
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ordem_categoria
+
+	column definicao
+		dataType: string
+		summarizeBy: none
+		sourceColumn: definicao
+
+	column n
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: n
+
+	column proporcao
+		dataType: double
+		summarizeBy: none
+		sourceColumn: proporcao
+
+	column margem
+		dataType: double
+		summarizeBy: none
+		sourceColumn: margem
+
+	column passa_regra
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: passa_regra
+
+	partition Barreiras = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "barreiras_por_grupo.parquet")),
+				    // segmento do segmentador da tela 4; linhas de outros recortes (idade etc.) ficam sem segmento
+				    Seg = Table.AddColumn(Fonte, "segmento", each if [dimensao] = "TOTAL" then "Todos"
+				        else if [dimensao] = "OCUPAÇÃO" and [grupo] = "Ocupado" then "Ocupados"
+				        else if [dimensao] = "TIPO DE OCUPAÇÃO" and [grupo] = "Formal" then "Formais"
+				        else if [dimensao] = "TIPO DE OCUPAÇÃO" and [grupo] = "Informal" then "Informais" else null, type text),
+				    Cats = [div_so_treinaveis = {"Só barreiras treináveis", 1, "Citaram não conhecer ou não saber usar, e não citaram falta de interesse."},
+				            div_mistas = {"Treináveis e falta de interesse", 2, "Citaram não conhecer ou não saber usar, e também falta de interesse."},
+				            div_so_falta_interesse = {"Só falta de interesse", 3, "Citaram falta de interesse ou necessidade, sem barreira treinável."},
+				            div_nenhuma_de_a_b_c = {"Só privacidade ou outro motivo", 4, "Não citaram falta de interesse, desconhecimento nem falta de habilidade. A grande maioria citou privacidade; inclui 18 entrevistados (0,1%) que não citaram nenhum motivo."}],
+				    C1 = Table.AddColumn(Seg, "categoria", each if Record.HasFields(Cats, [indicador]) then Record.Field(Cats, [indicador]){0} else null, type text),
+				    C2 = Table.AddColumn(C1, "ordem_categoria", each if [categoria] <> null then Record.Field(Cats, [indicador]){1} else 99, Int64.Type),
+				    C3 = Table.AddColumn(C2, "definicao", each if [categoria] <> null then Record.Field(Cats, [indicador]){2} else null, type text),
+				    Sel = Table.SelectColumns(C3, {"segmento", "indicador", "dimensao", "grupo", "categoria", "ordem_categoria", "definicao", "n", "proporcao", "margem", "passa_regra"}),
+				    Tipos = Table.TransformColumnTypes(Sel, {{"indicador", type text}, {"dimensao", type text}, {"grupo", type text}, {"n", Int64.Type}, {"proporcao", type number}, {"margem", type number}, {"passa_regra", type logical}})
+				in
+				    Tipos
+

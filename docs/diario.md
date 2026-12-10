@@ -150,3 +150,17 @@
 - Paleta "Ipê": fundo Nuvem `#F6F5FB`, destaque único Ipê-roxo `#6C4CF0`, Neblina `#A8A3BE` com rótulo direto. Validador de daltonismo: a separação passa; a croma da Neblina reprova, mas o teste é para paletas categóricas e ela é o neutro intencional. Registrado.
 - Tela 4 aprovada depois de 5 versões; guardadas só a v1 (o "antes", para o README) e a final.
 - Próximo passo: prévias das telas 1, 2, 3 e 5.
+### 10/12/2026 — Fase 7, montagem do PBIP
+
+- Prévias finais das 5 telas aprovadas e commitadas. A tela 4 ganhou o fato "32% × 11%" (só barreiras treináveis, 60+ × 25–34, todos que não usam). A recomendação 3 cita os 41% de 25 a 34 anos.
+- `src/gerar_pbip.py` gera o projeto do Power BI em texto: modelo semântico (TMDL) e relatório (PBIR).
+  - O parâmetro `PastaDados` tem um caminho de exemplo neutro. Cada um aponta para a própria pasta `data\marts\`, sem commitar o caminho local.
+  - Tabelas: Uso (todos + ocupados), Barreiras, Efeitos (modelo 16+), dois segmentadores desconectados e uma tabela de 41 medidas.
+  - As medidas devolvem vazio quando o valor não passa na regra.
+  - Títulos dinâmicos: tela 2 (linha 2 e subtítulo) e tela 4 ("Dois em cada três", "1 em cada N", rodapé).
+  - Dicas de ferramenta: margem ou intervalo em cada barra, definição de cada categoria na tela 4 e uma página de dica "por idade" ligada ao fato 32% × 11%.
+  - Tema Ipê registrado como tema personalizado.
+- Ainda não aberto no Power BI Desktop. Pontos que podem precisar de ajuste manual: segmentador em linha, página de dica, formas com título ligado a medida.
+- `.pbix`, `cache.abf` e `localSettings.json` fora do Git; só o formato texto é versionado.
+
+**Próximo passo:** Pedro abre o `.pbip`, ajusta `PastaDados`, atualiza e informa erros; depois, relatório final e README.
