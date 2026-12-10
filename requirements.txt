@@ -1,0 +1,21 @@
+# Versões fixadas para reprodutibilidade (Python 3.14, dezembro de 2026)
+
+# Manipulação de dados
+pandas==3.1.2
+pyarrow==26.0.1
+duckdb==2.0.1
+
+# Estatística (regressão linear, logística ponderada, efeitos marginais)
+statsmodels==0.15.0
+
+# Gráficos de apoio
+matplotlib==3.11.2
+
+# Coleta (APIs e downloads)
+requests==2.34.2
+
+# Leitura e escrita de Excel
+openpyxl==3.1.5
+
+# Notebooks
+ipykernel==7.4.0

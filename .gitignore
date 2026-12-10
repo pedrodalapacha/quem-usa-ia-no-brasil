@@ -1,0 +1,23 @@
+# Ambiente virtual
+.venv/
+
+# Dados brutos e intermediários (grandes; o README explica como baixar)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Power BI: arquivos temporários
+*.pbix.bak
+~$*
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/settings.local.json

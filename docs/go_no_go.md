@@ -1,0 +1,72 @@
+# IA no mundo: checagem das bases (10 de dezembro de 2026)
+
+## Decisão: regra para grupos pequenos (vale para todo o projeto)
+Decidida antes da análise, para não escolher recortes depois de ver os resultados.
+
+- **Um grupo só aparece sozinho** (em gráfico, tabela, título ou texto) se cumprir as duas condições:
+  1. ter **pelo menos 300 entrevistados**;
+  2. ter **margem de erro de no máximo ±7,5 pontos percentuais** (intervalo de 95%).
+- **Se não cumprir:**
+  1. Juntar com a categoria vizinha que faça sentido (ex.: classes A e B juntas). A junção é decidida pelo significado do grupo, não pelo resultado.
+  2. Se não houver junção que faça sentido, não mostrar o número. Escrever "amostra insuficiente" na tabela completa do apêndice.
+- **Nunca** usar um grupo que não passou na regra em título, número de destaque ou recomendação.
+- **Grupos que passam, mas com margem acima de ±5 pontos:** podem aparecer, sempre com o intervalo visível. Não comparar com outro grupo se os intervalos se sobrepõem; nesse caso, escrever "diferença não conclusiva".
+- **Onde se aplica:** TIC Domicílios (Análise B), TIC Empresas, PNAD por UF e por setor (Análise C) e qualquer cruzamento de pesquisa amostral.
+- **Onde não se aplica:** a Microsoft (estimativa por telemetria, sem amostra) e o Eurostat (estatística oficial publicada). Mesmo assim, mostrar a limitação de cada fonte.
+- Os números que não passarem ficam registrados no notebook com o motivo, para transparência.
+
+### Como a regra muda o que já foi calculado
+| Recorte | n | Margem | Decisão |
+|---|---|---|---|
+| Classe A | 119 | ±15,5 | ❌ não aparece sozinha → usar **classes A e B juntas** |
+| Classe B | 1.753 | ±6,1 | ✅ só dentro de "A e B" (para manter a escala A+B, C, DE) |
+| Classe C | 9.048 | ±2,4 | ✅ |
+| Classes DE | 8.255 | ±1,9 | ✅ |
+| Rio Grande do Sul | 793 | ±7,1 | ✅ com intervalo visível; diferença em relação ao Brasil não conclusiva até conferir a sobreposição dos intervalos |
+| `GRAU_INSTRUCAO_1` (detalhado) | vários grupos com n < 300 | — | ❌ usar `GRAU_INST_1` (4 níveis) |
+
+O número de 69% da classe A continua válido como dado publicado pelo Cetic e pode ser citado como fonte, mas não entra nas conclusões do projeto.
+
+## Microsoft AI Diffusion
+- Repositório: github.com/microsoft/ai-diffusion-report, arquivo `data/AI_Diffusion_Q22026_Update.csv`. Licença MIT.
+- 147 economias e 4 períodos: 1º semestre de 2025, 2º semestre de 2025, 1º trimestre de 2026 e 2º trimestre de 2026.
+- O arquivo não está todo em UTF-8. Em Python, ler com `encoding="latin-1"` e conferir os nomes com acento.
+- Brasil: 15,6%, 17,1%, 19,1% e 20,2% nos quatro períodos. No 2º trimestre de 2026, ficou em 58º de 147.
+
+## TIC Domicílios 2025, base de indivíduos v1.1
+- Arquivo: `https://cetic.br/media/microdados/1131/tic_domicilios_2025_individuos_base_de_microdados_v1.1.csv`. Tem 45,8 MB, separador `;`, 24.535 registros e 475 colunas. Licença CC BY 4.0.
+- O download pelo ambiente do Claude é bloqueado. O arquivo foi lido pelo Chrome.
+- **Variáveis de IA:**
+  - `C13A`: uso de IA nos últimos 3 meses.
+  - `C13B_A` a `C13B_C` e `C13B_OUTRO`: finalidade de uso.
+  - `C13C_A` a `C13C_D` e `C13C_OUTRO`: motivo de não uso.
+- **Códigos da C13A no CSV:** 1 = sim, 0 = não, 97 e 98 = não sabe ou não respondeu, 99 = não se aplica. O questionário usa 2 para "não"; o CSV usa 0.
+- **Pesos:** `PESO` (peso principal) e `rep1` a `rep200` (pesos replicados).
+- **Variáveis para a Análise B:**
+  - `CLASSE_2015` (1 = A, 2 = B, 3 = C, 4 = DE)
+  - `GRAU_INST_1` (4 níveis) e `GRAU_INSTRUCAO_1` (detalhado)
+  - `FAIXA_ETARIA`, `SEXO`, `AREA`, `COD_REGIAO_2`, `COD_UF`
+  - `RENDA_FAMILIAR`, `PEA`, `RACA`, `IDADE`
+  - Confirmar os rótulos no dicionário v1.1.
+
+## Reprodução dos números publicados
+Base: quem respondeu à C13A (códigos 0, 1, 97 e 98). Ponderado por `PESO`. Os intervalos de 95% usam os 200 pesos replicados, com variância = média dos (réplica − estimativa)². A fórmula precisa ser confirmada contra as margens de erro que o Cetic publica.
+
+| Recorte | Calculado | Publicado |
+|---|---|---|
+| Total | 31,8% [30,0–33,5], n = 19.175 | 32% |
+| Classe A | 69,3% [53,8–84,8], n = 119 (não passa na regra) | 69% |
+| Classe B | 51,3% [45,3–57,4] | — |
+| Classe C | 31,3% [28,9–33,6] | — |
+| Classes DE | 15,8% [13,9–17,7] | 16% |
+| GRAU_INST_1 = 4 (superior?) | 58,7% [54,3–63,1] | 59% (superior) |
+| GRAU_INST_1 = 2 (fundamental?) | 16,0% [14,0–18,0] | 17% (fundamental) |
+| Área 1 / 2 | 33,5% / 17,8% | — |
+| RS (COD_UF 43) | 38,2% [31,1–45,2], n = 793 | — |
+
+**Faixa etária (códigos 1 a 6):** 39,2%, 55,0%, 43,6%, 29,6%, 17,3% e 6,0%. Provavelmente correspondem a 10–15, 16–24, 25–34, 35–44, 45–59 e 60 ou mais; conferir no dicionário.
+
+**Pendências:**
+- Calcular "classes A e B juntas" com intervalo.
+- `GRAU_INST_1 = 1` dá 0,0% (n = 566). Conferir o rótulo; deve ser analfabeto ou educação infantil.
+- Os rótulos de `COD_REGIAO_2` e `AREA` ainda não foram conferidos.
