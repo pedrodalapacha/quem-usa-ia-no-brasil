@@ -18,5 +18,6 @@ AI Index (CC BY-ND 4.0, sem obras derivadas), OIT, Eurostat, TIC Empresas, Banco
 |---|---|
 | **Código** (scripts, SQL, notebooks, tema do Power BI) | **MIT** — ver [`LICENSE`](../LICENSE) na raiz |
 | **Dados da TIC Domicílios 2025** e números derivados deles (tabelas, gráficos, relatório) | Seguem a licença da fonte: **CC BY 4.0**, com crédito ao Cetic.br/NIC.br (ver "Atribuição padrão" acima) |
+| **Tabelas analíticas `data/marts/*.parquet` e `excel/conferencia.xlsx`** (versionadas no Git) | **CC BY 4.0**: são obras derivadas da TIC Domicílios 2025 (proporções e margens por grupo recalculadas a partir dos microdados e, no Excel, comparadas às tabelas publicadas). Contêm só agregados por grupo, nenhuma linha de entrevistado. Crédito: Cetic.br/NIC.br, TIC Domicílios 2025; cálculos de Pedro Christo Reis |
 
 A licença MIT vale só para o código do autor; ela não muda a licença dos dados do Cetic.br.

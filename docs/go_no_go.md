@@ -50,6 +50,29 @@ Substitui a decisão "escopo enxuto" abaixo, que fica como histórico.
 
 Cruzamentos dentro dos ocupados (ex.: ocupados × classe) passam pela regra caso a caso na análise.
 
+## Decisão: classificação das barreiras de não uso — pergunta 4 (10/12/2026, antes de calcular os números)
+Decidida por Pedro antes de qualquer número de barreira ser calculado, para que a classificação não seja escolhida pelo resultado.
+Universo: usuários de internet que responderam "não" à C13A (`C3 = 1` e `C13A = 0`). Motivos são de múltipla escolha.
+
+| Motivo (C13C) | Classe | Justificativa |
+|---|---|---|
+| B — não conhece a ferramenta | **Treinável** | Apresentar a ferramenta resolve |
+| C — falta de habilidade | **Treinável** | É o que um treinamento ensina |
+| D — preocupação com segurança ou privacidade | **Parcial — reportada à parte** | Orientação de uso seguro e política da empresa reduzem, mas parte é escolha legítima. Não entra em nenhum indicador de "treinável" |
+| A — falta de interesse ou necessidade | **Não treinável** | Treinamento não cria necessidade |
+| Outro (0,6%) | Fora da classificação | Pequeno e indefinido |
+
+**Indicadores**
+1. **Tem pelo menos uma barreira treinável:** B **ou** C. (D não conta.)
+2. **Privacidade (D):** reportada sozinha, como proporção própria.
+3. **Divisão sem sobreposição de quem não usa** (cada pessoa em exatamente uma categoria; somam 100%), com base só em A, B e C:
+   - **Só barreiras treináveis:** B ou C, e não A.
+   - **Mistas:** B ou C, e também A.
+   - **Só falta de interesse:** A, e nem B nem C.
+   - **Nenhuma de A, B ou C** (só privacidade, só "outro" ou nenhum motivo): categoria residual, necessária para a divisão somar 100%. D não muda a categoria de ninguém.
+
+**Nota obrigatória junto aos números:** mostrar usos práticos da IA pode alcançar parte do grupo "só falta de interesse" (quem não vê necessidade talvez não conheça os usos). Isso é uma hipótese, **não** é contado como resultado nem somado aos treináveis.
+
 ## Decisão: escopo enxuto (10/12/2026, antes da Fase 1) — *substituída pela v6*
 Com 6 a 10 horas por semana, um projeto de 12 a 13 semanas corre o risco de parar no meio. Um projeto enxuto e terminado vale mais que um ambicioso pela metade. Os cortes tiram volume, não rigor: as duas análises próprias que ficam (A e B) já mostram junção de bases, regressão, pesos amostrais e a regra para grupos pequenos.
 
