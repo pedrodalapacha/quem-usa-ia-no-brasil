@@ -109,3 +109,13 @@
 **Onde paramos:** Fase 4 fechada e publicada.
 
 **Próximo passo:** Fase 6 (análises), começando pela explicação de regressão logística ponderada e efeitos marginais.
+
+
+### 10/12/2026 — Fase 6, especificação da pergunta 2
+
+- Pedro aprovou a especificação do modelo com três ajustes: lista exata dos efeitos marginais, sensibilidade sem o fator 1,3009 e nota de mediação de "ocupado".
+- Registrada em `go_no_go.md` **antes** de rodar: 18 efeitos marginais no modelo principal, Holm sobre 18 (a proposta anterior dizia 15, contagem errada).
+- Robustez: modelo só com ocupados (16 efeitos; 10–15 anos junta com 16–24, porque só 175 ocupados nessa faixa) e modelo sem "ocupado" (17 efeitos).
+- Só foram olhadas contagens por categoria, nenhum resultado de uso de IA.
+
+**Próximo passo:** notebook `notebooks/03_quem_usa_no_brasil.ipynb`.
