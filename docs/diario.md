@@ -182,3 +182,13 @@
   - Medidas renomeadas para "Só barreiras treináveis" (roxo) e "Só falta de interesse" (Neblina). A legenda técnica saiu e entrou uma chave com o quadrado na cor da série e o nome em tinta, porque a Neblina não tem contraste para texto.
   - Onde a faixa não passa na regra (16 a 24, só falta de interesse), a medida devolve 0 e um formato dinâmico escreve "amostra insuficiente" no rótulo.
   - Página de 480×320 para 560×420, com barras mais altas.
+
+### 11/12/2026 — Desktop sobrescreveu as correções; tela 3
+
+- O Desktop, aberto desde o primeiro teste, salvou a versão antiga do modelo e do relatório por cima das correções (DIVIDE, textos neutros, fonte, dica por idade). Nada era edição manual: só a versão antiga regravada, mais o segmentador salvo com "Todos", que passou a ser o padrão do gerador. O PBIP foi regerado a partir de `src/gerar_pbip.py`.
+- Tela 3: `MAX` não aceita coluna booleana. "Cor efeito" passou a usar `MAXX(Efeitos, INT(Efeitos[destaque])) = 1`. Era o único `MAX`/`MIN` sobre booleano no modelo.
+- Fatos de apoio da tela 4 em branco e título "Três em cada cinco" com "Todos": um clique numa barra filtrava a categoria, e a medida ficava vazia, o que caía no último caso do `SWITCH`. Correções:
+  - os números fixos usam `REMOVEFILTERS`;
+  - clicar num gráfico de barras não filtra mais os outros visuais da página;
+  - os segmentadores abrem com "Todos" selecionado.
+- Regra de trabalho: fechar o Desktop antes de regerar o PBIP e abrir de novo depois. Salvar numa sessão antiga sobrescreve tudo.

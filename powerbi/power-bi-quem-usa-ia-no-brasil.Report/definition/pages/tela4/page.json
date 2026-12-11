@@ -4,5 +4,137 @@
   "displayName": "4 · O que falta",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "t4_barras",
+      "target": "tela4_titulo1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "tela4_titulo2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "tela4_subtitulo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "tela4_nav",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "tela4_filete_topo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "tela4_filete_rodape",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "tela4_rodape",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "tela4_proxima",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_seg",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_seg_txt",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_num",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_num_txt",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_f1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_fatos_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_fato1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_fato1_txt",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_f2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_fato2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_fato2_txt",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_f3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_fato3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_fato3_txt",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_vert",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_graf_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t4_barras",
+      "target": "t4_nota",
+      "type": "NoFilter"
+    }
+  ]
 }

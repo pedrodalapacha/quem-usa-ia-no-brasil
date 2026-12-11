@@ -165,9 +165,9 @@ MEDIDAS = [
 for nome, dim, grupo in [("T2 superior", "GRAU DE INSTRUÇÃO", "Superior"), ("T2 fundamental", "GRAU DE INSTRUÇÃO", "Fundamental"),
                          ("T2 AB", "CLASSE (A+B, C, DE)", "A+B"), ("T2 DE", "CLASSE (A+B, C, DE)", "DE"),
                          ("T2 16 a 24", "FAIXA ETÁRIA", "De 16 a 24 anos"), ("T2 60 mais", "FAIXA ETÁRIA", "De 60 anos ou mais")]:
-    MEDIDAS.append((nome, f'VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[proporcao]), Uso[segmento] = s, Uso[dimensao] = "{dim}", Uso[grupo] = "{grupo}")', P))
+    MEDIDAS.append((nome, f'VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[proporcao]), REMOVEFILTERS(Uso), Uso[segmento] = s, Uso[dimensao] = "{dim}", Uso[grupo] = "{grupo}")', P))
 MEDIDAS += [
-    ("T2 n", 'VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[n]), Uso[segmento] = s, Uso[dimensao] = "TOTAL")', "#,0"),
+    ("T2 n", 'VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[n]), REMOVEFILTERS(Uso), Uso[segmento] = s, Uso[dimensao] = "TOTAL")', "#,0"),
     # textos dinâmicos: nenhum quebra com valor vazio; sem dado, mostram um texto neutro
     ("T2 diferença", 'VAR a = [T2 superior] VAR b = [T2 fundamental] RETURN IF(ISBLANK(a) || ISBLANK(b), "—", "+" & FORMAT(ROUND(a - b, 0), "0") & " pontos")', None),
     ("T2 texto diferença", 'VAR a = [T2 superior] VAR b = [T2 fundamental] RETURN IF(ISBLANK(a) || ISBLANK(b), "Diferença entre curso superior e fundamental, sem ajuste (a tela 3 ajusta).", FORMAT(a, "0.0") & "% com curso superior usaram IA, contra " & FORMAT(b, "0.0") & "% com fundamental. Diferença sem ajuste (a tela 3 ajusta).")', None),
@@ -179,12 +179,12 @@ MEDIDAS += [
     ("Efeito", "VAR r = SELECTEDVALUE(Efeitos[rotulo]) RETURN IF(NOT ISBLANK(r), MAX(Efeitos[efeito_pp]))", '+0.0;-0.0;0.0'),
     ("IC inferior", "IF(NOT ISBLANK(SELECTEDVALUE(Efeitos[rotulo])), MAX(Efeitos[ic_inf]))", '+0.0;-0.0;0.0'),
     ("IC superior", "IF(NOT ISBLANK(SELECTEDVALUE(Efeitos[rotulo])), MAX(Efeitos[ic_sup]))", '+0.0;-0.0;0.0'),
-    ("Cor efeito", 'IF(MAX(Efeitos[destaque]), "#6C4CF0", "#A8A3BE")', None),
+    ("Cor efeito", 'IF(MAXX(Efeitos, INT(Efeitos[destaque])) = 1, "#6C4CF0", "#A8A3BE")', None),
 ]
 for nome, ind in [("T4 só treináveis", "div_so_treinaveis"), ("T4 alguma treinável", "tem_barreira_treinavel"), ("T4 privacidade", "privacidade")]:
-    MEDIDAS.append((nome, f'VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[proporcao]), Barreiras[segmento] = s, Barreiras[indicador] = "{ind}")', P))
+    MEDIDAS.append((nome, f'VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[proporcao]), REMOVEFILTERS(Barreiras), Barreiras[segmento] = s, Barreiras[indicador] = "{ind}")', P))
 MEDIDAS += [
-    ("T4 n", 'VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[n]), Barreiras[segmento] = s, Barreiras[indicador] = "div_so_treinaveis")', "#,0"),
+    ("T4 n", 'VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[n]), REMOVEFILTERS(Barreiras), Barreiras[segmento] = s, Barreiras[indicador] = "div_so_treinaveis")', "#,0"),
     ("Barreira %", "VAR s = [Seg] VAR c = SELECTEDVALUE(Barreiras[categoria]) RETURN IF(NOT ISBLANK(c), CALCULATE(MAX(Barreiras[proporcao]), Barreiras[segmento] = s))", P),
     ("Barreira margem", "VAR s = [Seg] VAR c = SELECTEDVALUE(Barreiras[categoria]) RETURN IF(NOT ISBLANK(c), CALCULATE(MAX(Barreiras[margem]), Barreiras[segmento] = s))", '"±"0.0'),
     ("Barreira definição", "SELECTEDVALUE(Barreiras[definicao])", None),
@@ -195,7 +195,7 @@ MEDIDAS += [
     ("T4 rodapé", 'VAR k = [T4 um em cada] RETURN IF(ISBLANK(k), "Se treinamento sozinho não alcança todos, o que o RH deve fazer?", "Se treinamento sozinho alcança só 1 em cada " & k & ", o que o RH deve fazer?")', None),
     ("T4 subtítulo", 'VAR s = [Seg] VAR n = [T4 n] RETURN "Usuários de internet" & SWITCH(s, "Ocupados", " ocupados", "Formais", " ocupados formais", "Informais", " ocupados informais", "") & " que não usaram IA nos últimos 3 meses, Brasil, 2025" & IF(ISBLANK(n), "", " (n = " & FORMAT(n, "#,0") & ")") & ". Motivos de múltipla escolha: os números dizem quantos citaram."', None),
     # fato da recomendação 1: todos que não usam, não muda com o segmentador
-    ("T4 fato idade", 'VAR a = CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[grupo] = "De 60 anos ou mais", Barreiras[indicador] = "div_so_treinaveis") VAR b = CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[grupo] = "De 25 a 34 anos", Barreiras[indicador] = "div_so_treinaveis") RETURN IF(ISBLANK(a) || ISBLANK(b), "—", FORMAT(a, "0") & "% × " & FORMAT(b, "0") & "%")', None),
+    ("T4 fato idade", 'VAR a = CALCULATE(MAX(Barreiras[proporcao]), REMOVEFILTERS(Barreiras), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[grupo] = "De 60 anos ou mais", Barreiras[indicador] = "div_so_treinaveis") VAR b = CALCULATE(MAX(Barreiras[proporcao]), REMOVEFILTERS(Barreiras), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[grupo] = "De 25 a 34 anos", Barreiras[indicador] = "div_so_treinaveis") RETURN IF(ISBLANK(a) || ISBLANK(b), "—", FORMAT(a, "0") & "% × " & FORMAT(b, "0") & "%")', None),
     # dica por idade: fora da regra devolve 0 e o formato dinâmico escreve "amostra insuficiente" no lugar da barra
     ("Só barreiras treináveis", 'VAR f = SELECTEDVALUE(Barreiras[faixa]) VAR v = CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_treinaveis") VAR ok = CALCULATE(COUNTROWS(Barreiras), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_treinaveis", Barreiras[passa_regra] = TRUE()) > 0 RETURN IF(ISBLANK(f) || ISBLANK(v), BLANK(), IF(ok, v, 0))', None, 'IF(CALCULATE(COUNTROWS(Barreiras), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_treinaveis", Barreiras[passa_regra] = TRUE()) > 0, "0.0""%""", """amostra insuficiente""")'),
     ("Só falta de interesse", 'VAR f = SELECTEDVALUE(Barreiras[faixa]) VAR v = CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_falta_interesse") VAR ok = CALCULATE(COUNTROWS(Barreiras), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_falta_interesse", Barreiras[passa_regra] = TRUE()) > 0 RETURN IF(ISBLANK(f) || ISBLANK(v), BLANK(), IF(ok, v, 0))', None, 'IF(CALCULATE(COUNTROWS(Barreiras), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_falta_interesse", Barreiras[passa_regra] = TRUE()) > 0, "0.0""%""", """amostra insuficiente""")'),
@@ -339,10 +339,14 @@ def barras(pagina, nome, x, y, w, h, cat, valor, cor_medida, dicas=(), ordenar_p
 def segmentador(pagina, nome, x, y, w, h, tabela):
     add(pagina, nome, x, y, w, h,
         {"visualType": "slicer",
-         "query": {"queryState": {"Values": {"projections": [proj(coluna(tabela, "segmento"))]}}},
+         "query": {"queryState": {"Values": {"projections": [dict(proj(coluna(tabela, "segmento")), active=True)]}}},
          "objects": {"data": [{"properties": {"mode": L("'Basic'")}}],
                      "selection": [{"properties": {"singleSelect": L("true"), "strictSingleSelect": L("true")}}],
-                     "general": [{"properties": {"orientation": L("1D")}}],
+                     "general": [{"properties": {"orientation": L("1D"), "filter": {"filter": {
+                         "Version": 2, "From": [{"Name": "s", "Entity": tabela, "Type": 0}],
+                         "Where": [{"Condition": {"In": {
+                             "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "s"}}, "Property": "segmento"}}],
+                             "Values": [[{"Literal": {"Value": "'Todos'"}}]]}}}]}}}}],
                      "header": [{"properties": {"show": L("false")}}],
                      "items": [{"properties": {"fontColor": cor(TINTA), "textSize": L("12D")}}]}})
 
@@ -558,6 +562,11 @@ for pid, (nome, w, h) in paginas_def.items():
     if pid == "dicaidade":
         page["pageBinding"] = {"name": "dicaidade_binding", "type": "Tooltip", "parameters": []}
         page["visibility"] = "HiddenInViewMode"
+    # interações: gráficos de barras não filtram nem realçam os outros visuais (os segmentadores continuam valendo)
+    graficos = [v["name"] for v in paginas[pid] if v["visual"]["visualType"] in ("barChart", "clusteredBarChart")]
+    interacoes = [{"source": g, "target": v["name"], "type": "NoFilter"} for g in graficos for v in paginas[pid] if v["name"] != g]
+    if interacoes:
+        page["visualInteractions"] = interacoes
     (d / "page.json").write_text(json.dumps(page, ensure_ascii=False, indent=2), encoding="utf-8")
     for v in paginas[pid]:
         vd = d / "visuals" / v["name"]

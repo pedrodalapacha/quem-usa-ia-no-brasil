@@ -4,5 +4,97 @@
   "displayName": "3 · O que pesa mais",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "t3_barras",
+      "target": "tela3_titulo1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "tela3_titulo2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "tela3_subtitulo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "tela3_nav",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "tela3_filete_topo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "tela3_filete_rodape",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "tela3_rodape",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "tela3_proxima",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "t3_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "t3_num",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "t3_num_txt",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "t3_f1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "t3_cor_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "t3_cor_txt",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "t3_vert",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "t3_graf_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "t3_eixo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t3_barras",
+      "target": "t3_nota",
+      "type": "NoFilter"
+    }
+  ]
 }

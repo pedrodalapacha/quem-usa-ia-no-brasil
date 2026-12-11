@@ -21,25 +21,25 @@ table Medidas
 
 	measure 'Cor barra T2' = IF(SELECTEDVALUE(Uso[rotulo]) = "Superior", "#6C4CF0", "#A8A3BE")
 
-	measure 'T2 superior' = VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[proporcao]), Uso[segmento] = s, Uso[dimensao] = "GRAU DE INSTRUÇÃO", Uso[grupo] = "Superior")
+	measure 'T2 superior' = VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[proporcao]), REMOVEFILTERS(Uso), Uso[segmento] = s, Uso[dimensao] = "GRAU DE INSTRUÇÃO", Uso[grupo] = "Superior")
 		formatString: 0.0"%"
 
-	measure 'T2 fundamental' = VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[proporcao]), Uso[segmento] = s, Uso[dimensao] = "GRAU DE INSTRUÇÃO", Uso[grupo] = "Fundamental")
+	measure 'T2 fundamental' = VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[proporcao]), REMOVEFILTERS(Uso), Uso[segmento] = s, Uso[dimensao] = "GRAU DE INSTRUÇÃO", Uso[grupo] = "Fundamental")
 		formatString: 0.0"%"
 
-	measure 'T2 AB' = VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[proporcao]), Uso[segmento] = s, Uso[dimensao] = "CLASSE (A+B, C, DE)", Uso[grupo] = "A+B")
+	measure 'T2 AB' = VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[proporcao]), REMOVEFILTERS(Uso), Uso[segmento] = s, Uso[dimensao] = "CLASSE (A+B, C, DE)", Uso[grupo] = "A+B")
 		formatString: 0.0"%"
 
-	measure 'T2 DE' = VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[proporcao]), Uso[segmento] = s, Uso[dimensao] = "CLASSE (A+B, C, DE)", Uso[grupo] = "DE")
+	measure 'T2 DE' = VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[proporcao]), REMOVEFILTERS(Uso), Uso[segmento] = s, Uso[dimensao] = "CLASSE (A+B, C, DE)", Uso[grupo] = "DE")
 		formatString: 0.0"%"
 
-	measure 'T2 16 a 24' = VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[proporcao]), Uso[segmento] = s, Uso[dimensao] = "FAIXA ETÁRIA", Uso[grupo] = "De 16 a 24 anos")
+	measure 'T2 16 a 24' = VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[proporcao]), REMOVEFILTERS(Uso), Uso[segmento] = s, Uso[dimensao] = "FAIXA ETÁRIA", Uso[grupo] = "De 16 a 24 anos")
 		formatString: 0.0"%"
 
-	measure 'T2 60 mais' = VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[proporcao]), Uso[segmento] = s, Uso[dimensao] = "FAIXA ETÁRIA", Uso[grupo] = "De 60 anos ou mais")
+	measure 'T2 60 mais' = VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[proporcao]), REMOVEFILTERS(Uso), Uso[segmento] = s, Uso[dimensao] = "FAIXA ETÁRIA", Uso[grupo] = "De 60 anos ou mais")
 		formatString: 0.0"%"
 
-	measure 'T2 n' = VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[n]), Uso[segmento] = s, Uso[dimensao] = "TOTAL")
+	measure 'T2 n' = VAR s = [Seg T2] RETURN CALCULATE(MAX(Uso[n]), REMOVEFILTERS(Uso), Uso[segmento] = s, Uso[dimensao] = "TOTAL")
 		formatString: #,0
 
 	measure 'T2 diferença' = VAR a = [T2 superior] VAR b = [T2 fundamental] RETURN IF(ISBLANK(a) || ISBLANK(b), "—", "+" & FORMAT(ROUND(a - b, 0), "0") & " pontos")
@@ -63,18 +63,18 @@ table Medidas
 	measure 'IC superior' = IF(NOT ISBLANK(SELECTEDVALUE(Efeitos[rotulo])), MAX(Efeitos[ic_sup]))
 		formatString: +0.0;-0.0;0.0
 
-	measure 'Cor efeito' = IF(MAX(Efeitos[destaque]), "#6C4CF0", "#A8A3BE")
+	measure 'Cor efeito' = IF(MAXX(Efeitos, INT(Efeitos[destaque])) = 1, "#6C4CF0", "#A8A3BE")
 
-	measure 'T4 só treináveis' = VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[proporcao]), Barreiras[segmento] = s, Barreiras[indicador] = "div_so_treinaveis")
+	measure 'T4 só treináveis' = VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[proporcao]), REMOVEFILTERS(Barreiras), Barreiras[segmento] = s, Barreiras[indicador] = "div_so_treinaveis")
 		formatString: 0.0"%"
 
-	measure 'T4 alguma treinável' = VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[proporcao]), Barreiras[segmento] = s, Barreiras[indicador] = "tem_barreira_treinavel")
+	measure 'T4 alguma treinável' = VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[proporcao]), REMOVEFILTERS(Barreiras), Barreiras[segmento] = s, Barreiras[indicador] = "tem_barreira_treinavel")
 		formatString: 0.0"%"
 
-	measure 'T4 privacidade' = VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[proporcao]), Barreiras[segmento] = s, Barreiras[indicador] = "privacidade")
+	measure 'T4 privacidade' = VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[proporcao]), REMOVEFILTERS(Barreiras), Barreiras[segmento] = s, Barreiras[indicador] = "privacidade")
 		formatString: 0.0"%"
 
-	measure 'T4 n' = VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[n]), Barreiras[segmento] = s, Barreiras[indicador] = "div_so_treinaveis")
+	measure 'T4 n' = VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[n]), REMOVEFILTERS(Barreiras), Barreiras[segmento] = s, Barreiras[indicador] = "div_so_treinaveis")
 		formatString: #,0
 
 	measure 'Barreira %' = VAR s = [Seg] VAR c = SELECTEDVALUE(Barreiras[categoria]) RETURN IF(NOT ISBLANK(c), CALCULATE(MAX(Barreiras[proporcao]), Barreiras[segmento] = s))
@@ -97,7 +97,7 @@ table Medidas
 
 	measure 'T4 subtítulo' = VAR s = [Seg] VAR n = [T4 n] RETURN "Usuários de internet" & SWITCH(s, "Ocupados", " ocupados", "Formais", " ocupados formais", "Informais", " ocupados informais", "") & " que não usaram IA nos últimos 3 meses, Brasil, 2025" & IF(ISBLANK(n), "", " (n = " & FORMAT(n, "#,0") & ")") & ". Motivos de múltipla escolha: os números dizem quantos citaram."
 
-	measure 'T4 fato idade' = VAR a = CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[grupo] = "De 60 anos ou mais", Barreiras[indicador] = "div_so_treinaveis") VAR b = CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[grupo] = "De 25 a 34 anos", Barreiras[indicador] = "div_so_treinaveis") RETURN IF(ISBLANK(a) || ISBLANK(b), "—", FORMAT(a, "0") & "% × " & FORMAT(b, "0") & "%")
+	measure 'T4 fato idade' = VAR a = CALCULATE(MAX(Barreiras[proporcao]), REMOVEFILTERS(Barreiras), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[grupo] = "De 60 anos ou mais", Barreiras[indicador] = "div_so_treinaveis") VAR b = CALCULATE(MAX(Barreiras[proporcao]), REMOVEFILTERS(Barreiras), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[grupo] = "De 25 a 34 anos", Barreiras[indicador] = "div_so_treinaveis") RETURN IF(ISBLANK(a) || ISBLANK(b), "—", FORMAT(a, "0") & "% × " & FORMAT(b, "0") & "%")
 
 	measure 'Só barreiras treináveis' = VAR f = SELECTEDVALUE(Barreiras[faixa]) VAR v = CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_treinaveis") VAR ok = CALCULATE(COUNTROWS(Barreiras), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_treinaveis", Barreiras[passa_regra] = TRUE()) > 0 RETURN IF(ISBLANK(f) || ISBLANK(v), BLANK(), IF(ok, v, 0))
 		formatStringDefinition = IF(CALCULATE(COUNTROWS(Barreiras), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_treinaveis", Barreiras[passa_regra] = TRUE()) > 0, "0.0""%""", """amostra insuficiente""")

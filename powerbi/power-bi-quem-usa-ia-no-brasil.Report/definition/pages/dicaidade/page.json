@@ -10,5 +10,22 @@
     "type": "Tooltip",
     "parameters": []
   },
-  "visibility": "HiddenInViewMode"
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "di_barras",
+      "target": "di_tit",
+      "type": "NoFilter"
+    },
+    {
+      "source": "di_barras",
+      "target": "di_chave",
+      "type": "NoFilter"
+    },
+    {
+      "source": "di_barras",
+      "target": "di_nota",
+      "type": "NoFilter"
+    }
+  ]
 }
