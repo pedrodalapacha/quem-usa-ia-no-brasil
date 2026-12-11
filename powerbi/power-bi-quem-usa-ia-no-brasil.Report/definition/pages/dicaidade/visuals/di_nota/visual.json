@@ -3,10 +3,10 @@
   "name": "di_nota",
   "position": {
     "x": 12,
-    "y": 378,
+    "y": 448,
     "z": 300,
     "width": 536,
-    "height": 36,
+    "height": 40,
     "tabOrder": 300
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Amostra insuficiente: o grupo não passa na regra (n ≥ 300 e margem ≤ ±7,5 pontos).",
+                    "value": "* Uma das barras tem amostra insuficiente: o grupo não passa na regra (n ≥ 300 e margem ≤ ±7,5 pontos).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

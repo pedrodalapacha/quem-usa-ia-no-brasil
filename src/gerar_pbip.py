@@ -111,7 +111,9 @@ bar_m = [
     "    // faixa curta só para 16 anos ou mais (o público do RH é adulto; 10 a 15 fica de fora da dica por idade)",
     '    Faixas = [#"De 16 a 24 anos" = {"16 a 24", 1}, #"De 25 a 34 anos" = {"25 a 34", 2}, #"De 35 a 44 anos" = {"35 a 44", 3},',
     '              #"De 45 a 59 anos" = {"45 a 59", 4}, #"De 60 anos ou mais" = {"60 ou mais", 5}],',
-    '    C4 = Table.AddColumn(C3, "faixa", each if [dimensao] = "FAIXA ETÁRIA" and Record.HasFields(Faixas, [grupo]) then Record.Field(Faixas, [grupo]){0} else null, type text),',
+    "    // faixas em que alguma barra da dica não passa na regra ganham \" *\" (explicado na nota da dica)",
+    '    Falha = List.Distinct(Table.SelectRows(C3, each [dimensao] = "FAIXA ETÁRIA" and List.Contains({"div_so_treinaveis", "div_so_falta_interesse"}, [indicador]) and [passa_regra] <> true)[grupo]),',
+    '    C4 = Table.AddColumn(C3, "faixa", each if [dimensao] = "FAIXA ETÁRIA" and Record.HasFields(Faixas, [grupo]) then Record.Field(Faixas, [grupo]){0} & (if List.Contains(Falha, [grupo]) then " *" else "") else null, type text),',
     '    C5 = Table.AddColumn(C4, "ordem_faixa", each if [faixa] <> null then Record.Field(Faixas, [grupo]){1} else 99, Int64.Type),',
     '    Sel = Table.SelectColumns(C5, {"segmento", "indicador", "dimensao", "grupo", "categoria", "ordem_categoria", "definicao", "n", "proporcao", "margem", "passa_regra", "faixa", "ordem_faixa"}),',
     '    Tipos = Table.TransformColumnTypes(Sel, {{"indicador", type text}, {"dimensao", type text}, {"grupo", type text}, {"n", Int64.Type}, {"proporcao", type number}, {"margem", type number}, {"passa_regra", type logical}})',
@@ -184,6 +186,10 @@ MEDIDAS += [
 for nome, ind in [("T4 só treináveis", "div_so_treinaveis"), ("T4 alguma treinável", "tem_barreira_treinavel"), ("T4 privacidade", "privacidade")]:
     MEDIDAS.append((nome, f'VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[proporcao]), REMOVEFILTERS(Barreiras), Barreiras[segmento] = s, Barreiras[indicador] = "{ind}")', P))
 MEDIDAS += [
+    # fatos da tela 4 como texto: no cartão, FORMAT saiu com ponto decimal (o visual consulta com outra
+    # configuração regional); SUBSTITUTE garante a vírgula em qualquer configuração
+    ("T4 alguma texto",'VAR v = [T4 alguma treinável] RETURN IF(ISBLANK(v), "—", SUBSTITUTE(FORMAT(v, "0.0"), ".", ",") & "%")', None),
+    ("T4 privacidade texto", 'VAR v = [T4 privacidade] RETURN IF(ISBLANK(v), "—", SUBSTITUTE(FORMAT(v, "0.0"), ".", ",") & "%")', None),
     ("T4 n", 'VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[n]), REMOVEFILTERS(Barreiras), Barreiras[segmento] = s, Barreiras[indicador] = "div_so_treinaveis")', "#,0"),
     ("Barreira %", "VAR s = [Seg] VAR c = SELECTEDVALUE(Barreiras[categoria]) RETURN IF(NOT ISBLANK(c), CALCULATE(MAX(Barreiras[proporcao]), Barreiras[segmento] = s))", P),
     ("Barreira margem", "VAR s = [Seg] VAR c = SELECTEDVALUE(Barreiras[categoria]) RETURN IF(NOT ISBLANK(c), CALCULATE(MAX(Barreiras[margem]), Barreiras[segmento] = s))", '"±"0.0'),
@@ -430,7 +436,7 @@ moldura(p, 2, "O uso de IA sobe com a escolaridade e cai com a idade.", "T2 tít
 segmentador(p, "t2_seg", 57, 208, 300, 50, "Segmento T2")
 texto(p, "t2_seg_txt", 365, 215, 600, 36, [("← segmentador: muda o título e todos os números", 11, TINTA2, False)])
 texto(p, "t2_rot", 57, 315, 520, 32, [("SUPERIOR × FUNDAMENTAL", 12, TINTA2, True)])
-cartao(p, "t2_num", 45, 350, 420, 120, "T2 diferença", 54, DESTAQUE)
+cartao(p, "t2_num", 45, 350, 555, 120, "T2 diferença", 54, DESTAQUE)
 titulo_dinamico(p, "t2_num_txt", 45, 480, 560, 100, "T2 texto diferença", 13, TINTA, neg=False)
 filete(p, "t2_f1", 57, 616, 519)
 texto(p, "t2_fatos_rot", 57, 640, 520, 32, [("FATOS DE APOIO", 12, TINTA2, True)])
@@ -485,10 +491,10 @@ cartao(p, "t4_num", 45, 350, 400, 120, "T4 só treináveis", 60, DESTAQUE)
 texto(p, "t4_num_txt", 57, 480, 540, 80, [("dos que não usam citaram apenas não conhecer ou não saber usar, sem falta de interesse.", 13, TINTA, False)])
 filete(p, "t4_f1", 57, 590, 519)
 texto(p, "t4_fatos_rot", 57, 605, 520, 30, [("FATOS DE APOIO", 12, TINTA2, True)])
-cartao(p, "t4_fato1", 45, 640, 210, 56, "T4 alguma treinável", 26, TINTA)
+titulo_dinamico(p, "t4_fato1", 45, 640, 210, 56, "T4 alguma texto", 26, TINTA)  # cartão mostrava ponto decimal
 texto(p, "t4_fato1_txt", 262, 640, 330, 56, [("citaram alguma barreira treinável (não conhecia ou não sabia usar)", 11, TINTA, False)])
 filete(p, "t4_f2", 57, 708, 519)
-cartao(p, "t4_fato2", 45, 718, 210, 56, "T4 privacidade", 26, TINTA)
+titulo_dinamico(p, "t4_fato2", 45, 718, 210, 56, "T4 privacidade texto", 26, TINTA)
 texto(p, "t4_fato2_txt", 262, 718, 330, 56, [("citaram preocupação com segurança ou privacidade", 11, TINTA, False)])
 filete(p, "t4_f3", 57, 786, 519)
 cartao(p, "t4_fato3", 45, 796, 260, 56, "T4 fato idade", 24, TINTA, dica_pagina="dicaidade")
@@ -534,7 +540,7 @@ texto(p, "di_tit", 12, 8, 536, 34, [("Por idade, entre todos que não usam (16 a
 # rótulos das séries: quadrado na cor da barra e nome em tinta (a Neblina não tem contraste para texto)
 texto(p, "di_chave", 12, 42, 536, 30, [("■ ", 13, DESTAQUE, True), ("Só barreiras treináveis", 11, TINTA, True),
                                        ("      ■ ", 13, NEBLINA, True), ("Só falta de interesse", 11, TINTA, True)])
-add(p, "di_barras", 12, 74, 536, 300,
+add(p, "di_barras", 12, 74, 536, 370,
     {"visualType": "clusteredBarChart",
      "query": {"queryState": {"Category": {"projections": [proj(coluna("Barreiras", "faixa"))]},
                               "Y": {"projections": [proj(medida("Só barreiras treináveis")), proj(medida("Só falta de interesse"))]}},
@@ -545,13 +551,13 @@ add(p, "di_barras", 12, 74, 536, 300,
                  "categoryAxis": [{"properties": {"show": L("true"), "labelColor": cor(TINTA), "fontSize": L("10D"), "showAxisTitle": L("false")}}],
                  "valueAxis": [{"properties": {"show": L("false"), "gridlineShow": L("false")}}],
                  "legend": [{"properties": {"show": L("false")}}]}})
-texto(p, "di_nota", 12, 378, 536, 36, [("Amostra insuficiente: o grupo não passa na regra (n ≥ 300 e margem ≤ ±7,5 pontos).", 9, TINTA2, False)])
+texto(p, "di_nota", 12, 448, 536, 40, [("* Uma das barras tem amostra insuficiente: o grupo não passa na regra (n ≥ 300 e margem ≤ ±7,5 pontos).", 9, TINTA2, False)])
 
 # =====================================================================
 # Gravação do relatório
 # =====================================================================
 paginas_def = {"tela1": ("1 · Introdução", 1920, 1080), "tela2": ("2 · Quem usa", 1920, 1080), "tela3": ("3 · O que pesa mais", 1920, 1080),
-               "tela4": ("4 · O que falta", 1920, 1080), "tela5": ("5 · Conclusão", 1920, 1080), "dicaidade": ("Dica: barreiras por idade", 560, 420)}
+               "tela4": ("4 · O que falta", 1920, 1080), "tela5": ("5 · Conclusão", 1920, 1080), "dicaidade": ("Dica: barreiras por idade", 560, 500)}
 pg = DEF / "pages"
 if pg.exists():
     shutil.rmtree(pg)

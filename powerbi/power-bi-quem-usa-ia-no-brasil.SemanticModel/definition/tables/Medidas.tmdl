@@ -74,6 +74,10 @@ table Medidas
 	measure 'T4 privacidade' = VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[proporcao]), REMOVEFILTERS(Barreiras), Barreiras[segmento] = s, Barreiras[indicador] = "privacidade")
 		formatString: 0.0"%"
 
+	measure 'T4 alguma texto' = VAR v = [T4 alguma treinável] RETURN IF(ISBLANK(v), "—", SUBSTITUTE(FORMAT(v, "0.0"), ".", ",") & "%")
+
+	measure 'T4 privacidade texto' = VAR v = [T4 privacidade] RETURN IF(ISBLANK(v), "—", SUBSTITUTE(FORMAT(v, "0.0"), ".", ",") & "%")
+
 	measure 'T4 n' = VAR s = [Seg] RETURN CALCULATE(MAX(Barreiras[n]), REMOVEFILTERS(Barreiras), Barreiras[segmento] = s, Barreiras[indicador] = "div_so_treinaveis")
 		formatString: #,0
 
