@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Ipe.json",
+      "name": "Ipe-05588925.json",
       "reportVersionAtImport": {
         "visual": "2.11.0",
         "report": "3.4.0",
@@ -65,8 +65,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "Ipe.json",
-          "path": "Ipe.json",
+          "name": "Ipe-05588925.json",
+          "path": "Ipe-05588925.json",
           "type": "CustomTheme"
         }
       ]

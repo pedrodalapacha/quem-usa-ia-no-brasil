@@ -192,3 +192,16 @@
   - clicar num gráfico de barras não filtra mais os outros visuais da página;
   - os segmentadores abrem com "Todos" selecionado.
 - Regra de trabalho: fechar o Desktop antes de regerar o PBIP e abrir de novo depois. Salvar numa sessão antiga sobrescreve tudo.
+
+### 11/12/2026 — Ferramentas da Microsoft para Power BI
+
+- Instaladas fora do repositório:
+  - as skills `semantic-model-authoring` e `powerbi-report-cli` e o `common` do repositório microsoft/skills-for-fabric, em `~/.claude/`;
+  - o conector `powerbi-modeling` (MCP) no escopo do usuário;
+  - o CLI `@microsoft/powerbi-report-authoring-cli` 0.5.0.
+- `powerbi-report-author validate` achou 4 erros e 35 avisos. Correções no gerador:
+  - `$schema` no `.pbip` e no `definition.pbir`;
+  - dica de ferramenta de página com tipo `Canvas` em vez de `ReportPage`;
+  - caixas de texto com altura mínima para a fonte;
+  - tema com nome igual ao arquivo, `Ipe-<código>.json`. O código vem do conteúdo: o Desktop guarda o tema em cache pelo nome, e o código evita que ele use um tema antigo (provável causa da fonte que não mudava).
+- Resultado: 0 erros e 0 avisos. Faltam o teste das medidas com o modelo aberto e os prints das páginas.

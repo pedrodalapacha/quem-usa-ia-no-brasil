@@ -289,6 +289,8 @@ def texto(pagina, nome, x, y, w, h, runs, alinhar="left"):
         if neg:
             estilo["fontWeight"] = "bold"
         atual.append({"value": t, "textStyle": estilo})
+    maior = max(r[1] for r in runs if r is not None)
+    h = max(h, int(16 + maior * 1.58) + 2)  # evita barra de rolagem (aviso do validador)
     add(pagina, nome, x, y, w, h, {"visualType": "textbox", "objects": {"general": [{"properties": {"paragraphs": pars}}]}})
 
 
@@ -311,7 +313,7 @@ def filete(pagina, nome, x, y, w, h=2):
 def cartao(pagina, nome, x, y, w, h, nome_medida, tam, c, dica_pagina=None):
     extra = None
     if dica_pagina:
-        extra = {"visualTooltip": [{"properties": {"show": L("true"), "type": L("'ReportPage'"), "section": L(f"'{dica_pagina}'")}}]}
+        extra = {"visualTooltip": [{"properties": {"show": L("true"), "type": L("'Canvas'"), "section": L(f"'{dica_pagina}'")}}]}
     add(pagina, nome, x, y, w, h,
         {"visualType": "card",
          "query": {"queryState": {"Values": {"projections": [proj(medida(nome_medida))]}}},
@@ -578,7 +580,7 @@ for pid, (nome, w, h) in paginas_def.items():
 
 # Tema Ipê
 tema = {
-    "name": "Ipê",
+    "name": "",  # preenchido abaixo: igual ao nome do arquivo
     "dataColors": [DESTAQUE, NEBLINA, TINTA2, "#C9C5DA", TINTA],
     "background": PLANO, "foreground": TINTA, "tableAccent": DESTAQUE,
     "textClasses": {
@@ -594,13 +596,25 @@ tema = {
 }
 rr = RP / "StaticResources" / "RegisteredResources"
 rr.mkdir(parents=True, exist_ok=True)
-(rr / "Ipe.json").write_text(json.dumps(tema, ensure_ascii=False, indent=2), encoding="utf-8")
+# nome do arquivo = "name" do tema = referência no report.json; o sufixo vem do conteúdo,
+# então muda a cada edição e o Desktop não usa um tema antigo do cache
+import hashlib
+ARQ_TEMA = "Ipe-" + hashlib.sha1(json.dumps(tema, sort_keys=True).encode()).hexdigest()[:8] + ".json"
+tema["name"] = ARQ_TEMA
+for antigo in rr.glob("Ipe*.json"):
+    antigo.unlink()
+(rr / ARQ_TEMA).write_text(json.dumps(tema, ensure_ascii=False, indent=2), encoding="utf-8")
 rep = json.loads((DEF / "report.json").read_text(encoding="utf-8"))
 base = rep["themeCollection"]["baseTheme"]
-rep["themeCollection"]["customTheme"] = {"name": "Ipe.json", "reportVersionAtImport": base.get("reportVersionAtImport"),
+rep["themeCollection"]["customTheme"] = {"name": ARQ_TEMA, "reportVersionAtImport": base.get("reportVersionAtImport"),
                                          "type": "RegisteredResources"}
 rep["resourcePackages"] = [r for r in rep.get("resourcePackages", []) if r["name"] != "RegisteredResources"] + [
-    {"name": "RegisteredResources", "type": "RegisteredResources", "items": [{"name": "Ipe.json", "path": "Ipe.json", "type": "CustomTheme"}]}]
+    {"name": "RegisteredResources", "type": "RegisteredResources", "items": [{"name": ARQ_TEMA, "path": ARQ_TEMA, "type": "CustomTheme"}]}]
 (DEF / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
+
+for arq, esquema in [(BASE / f"{NOME}.pbip", "https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json"),
+                     (RP / "definition.pbir", "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json")]:
+    conteudo = json.loads(arq.read_text(encoding="utf-8"))
+    arq.write_text(json.dumps({"$schema": esquema, **{k: v for k, v in conteudo.items() if k != "$schema"}}, ensure_ascii=False, indent=2), encoding="utf-8")
 
 print("páginas:", {k: len(v) for k, v in paginas.items()}, "| medidas:", len(MEDIDAS))
