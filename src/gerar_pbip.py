@@ -491,10 +491,10 @@ cartao(p, "t4_num", 45, 350, 400, 120, "T4 só treináveis", 60, DESTAQUE)
 texto(p, "t4_num_txt", 57, 480, 540, 80, [("dos que não usam citaram apenas não conhecer ou não saber usar, sem falta de interesse.", 13, TINTA, False)])
 filete(p, "t4_f1", 57, 590, 519)
 texto(p, "t4_fatos_rot", 57, 605, 520, 30, [("FATOS DE APOIO", 12, TINTA2, True)])
-titulo_dinamico(p, "t4_fato1", 45, 640, 210, 56, "T4 alguma texto", 26, TINTA)  # cartão mostrava ponto decimal
+titulo_dinamico(p, "t4_fato1", 57, 640, 200, 56, "T4 alguma texto", 26, TINTA)  # cartão mostrava ponto decimal
 texto(p, "t4_fato1_txt", 262, 640, 330, 56, [("citaram alguma barreira treinável (não conhecia ou não sabia usar)", 11, TINTA, False)])
 filete(p, "t4_f2", 57, 708, 519)
-titulo_dinamico(p, "t4_fato2", 45, 718, 210, 56, "T4 privacidade texto", 26, TINTA)
+titulo_dinamico(p, "t4_fato2", 57, 718, 200, 56, "T4 privacidade texto", 26, TINTA)
 texto(p, "t4_fato2_txt", 262, 718, 330, 56, [("citaram preocupação com segurança ou privacidade", 11, TINTA, False)])
 filete(p, "t4_f3", 57, 786, 519)
 cartao(p, "t4_fato3", 45, 796, 260, 56, "T4 fato idade", 24, TINTA, dica_pagina="dicaidade")

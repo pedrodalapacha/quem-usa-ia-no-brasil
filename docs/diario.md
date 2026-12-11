@@ -256,3 +256,9 @@
     - "*" na faixa que não passa na regra, vindo dos dados.
   - A validação deu 0 erros, e o recarregamento com modelo funcionou.
   - A atualização dos dados pelo conector MCP ficou presa no Desktop por 30 minutos, e uma consulta DAX também. Pendente: Pedro atualizar no Desktop para tirar os prints finais.
+- **Prints finais** (Pedro reiniciou o Desktop, atualizou os dados e salvou):
+  - A dica por idade mostra "16 a 24 *", a nota de amostra insuficiente e todos os rótulos. A tela 2 mostra "+42 pontos" inteiro.
+  - O cartão com texto formatado por `FORMAT` continuou com ponto decimal ("66.3%"). Os dois fatos da tela 4 passaram a ser título dinâmico, que mostra "66,3%" e "63,3%".
+  - Os fatos foram alinhados à coluna (x=57). O último print confirmou o alinhamento.
+  - Lição: depois de cada salvamento no Desktop, rodar o gerador de novo, porque o Desktop regrava o PBIP com a versão que tem na memória.
+  - O conector MCP não foi mais usado para atualizar dados. Quem atualiza é Pedro, no Desktop.
