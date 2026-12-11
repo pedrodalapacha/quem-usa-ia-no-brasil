@@ -3,11 +3,11 @@
   "name": "t1_f1",
   "position": {
     "x": 57,
-    "y": 616,
-    "z": 1100,
-    "width": 519,
+    "y": 650,
+    "z": 1700,
+    "width": 1140,
     "height": 2,
-    "tabOrder": 1100
+    "tabOrder": 1700
   },
   "visual": {
     "visualType": "shape",

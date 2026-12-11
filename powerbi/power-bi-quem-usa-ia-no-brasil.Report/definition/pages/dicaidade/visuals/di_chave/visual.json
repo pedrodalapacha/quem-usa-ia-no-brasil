@@ -28,7 +28,7 @@
                     }
                   },
                   {
-                    "value": "Só barreiras treináveis",
+                    "value": "Só não conhecer ou não saber usar",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
@@ -37,7 +37,7 @@
                     }
                   },
                   {
-                    "value": "      ■ ",
+                    "value": "    ■ ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",

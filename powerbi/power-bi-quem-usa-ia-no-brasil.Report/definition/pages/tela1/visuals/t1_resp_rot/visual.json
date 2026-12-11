@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t1_resp_rot",
   "position": {
-    "x": 710,
-    "y": 490,
-    "z": 1900,
-    "width": 1150,
+    "x": 1290,
+    "y": 315,
+    "z": 2200,
+    "width": 570,
     "height": 43,
-    "tabOrder": 1900
+    "tabOrder": 2200
   },
   "visual": {
     "visualType": "textbox",

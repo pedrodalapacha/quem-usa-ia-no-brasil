@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Só barreiras treináveis"
+                  "Property": "Só não conhecer ou não saber usar"
                 }
               },
-              "queryRef": "Medidas.Só barreiras treináveis",
-              "nativeQueryRef": "Só barreiras treináveis"
+              "queryRef": "Medidas.Só não conhecer ou não saber usar",
+              "nativeQueryRef": "Só não conhecer ou não saber usar"
             },
             {
               "field": {
@@ -100,7 +100,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Só barreiras treináveis"
+            "metadata": "Medidas.Só não conhecer ou não saber usar"
           }
         },
         {

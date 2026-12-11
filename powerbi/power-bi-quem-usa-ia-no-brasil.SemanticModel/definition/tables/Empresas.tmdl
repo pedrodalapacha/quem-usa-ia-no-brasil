@@ -1,0 +1,89 @@
+table Empresas
+
+	column recorte_tipo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: recorte_tipo
+
+	column rotulo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: rotulo
+
+	column Setor
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Setor
+
+	column Porte
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Porte
+
+	column 'Região'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Região
+
+	column p_2024
+		dataType: double
+		summarizeBy: none
+		sourceColumn: p_2024
+
+	column m_2024
+		dataType: double
+		summarizeBy: none
+		sourceColumn: m_2024
+
+	column p_2025
+		dataType: double
+		summarizeBy: none
+		sourceColumn: p_2025
+
+	column m_2025
+		dataType: double
+		summarizeBy: none
+		sourceColumn: m_2025
+
+	column n_2025
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: n_2025
+
+	column dif
+		dataType: double
+		summarizeBy: none
+		sourceColumn: dif
+
+	column m_dif
+		dataType: double
+		summarizeBy: none
+		sourceColumn: m_dif
+
+	column status_variacao
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status_variacao
+
+	column variacao_texto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: variacao_texto
+
+	partition Empresas = m
+		mode: import
+		source =
+				let
+				    Pasta = if Text.EndsWith(PastaDados, "\") then PastaDados else PastaDados & "\",
+				    Fonte = Parquet.Document(File.Contents(Pasta & "empresas_uso_ia.parquet")),
+				    // só a base por empresa entra no gráfico; os setores agrupados em Serviços ficam na nota
+				    Base = Table.SelectRows(Fonte, each [fonte] = "base_por_empresa" and [recorte_tipo] <> "Total"),
+				    // uma coluna por recorte, para o parâmetro de campo trocar o eixo do gráfico
+				    S = Table.AddColumn(Base, "Setor", each if [recorte_tipo] = "Setor" then [rotulo] else null, type text),
+				    P = Table.AddColumn(S, "Porte", each if [recorte_tipo] = "Porte" then [rotulo] else null, type text),
+				    R = Table.AddColumn(P, "Região", each if [recorte_tipo] = "Região" then [rotulo] else null, type text),
+				    Cols = Table.SelectColumns(R, {"recorte_tipo", "rotulo", "Setor", "Porte", "Região", "p_2024", "m_2024", "p_2025", "m_2025", "n_2025", "dif", "m_dif", "status_variacao", "variacao_texto"}),
+				    Tipos = Table.TransformColumnTypes(Cols, {{"recorte_tipo", type text}, {"rotulo", type text}, {"p_2024", type number}, {"m_2024", type number}, {"p_2025", type number}, {"m_2025", type number}, {"n_2025", Int64.Type}, {"dif", type number}, {"m_dif", type number}, {"status_variacao", type text}, {"variacao_texto", type text}})
+				in
+				    Tipos
+

@@ -3,11 +3,11 @@
   "name": "t2_nota",
   "position": {
     "x": 710,
-    "y": 905,
-    "z": 2800,
+    "y": 890,
+    "z": 2100,
     "width": 1150,
-    "height": 80,
-    "tabOrder": 2800
+    "height": 100,
+    "tabOrder": 2100
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Todos os grupos mostrados passam na regra (n ≥ 300 e margem ≤ ±7,5 pontos); margens na dica de cada barra. Fora do gráfico: 10 a 15 anos (o público do RH é adulto) e analfabeto/educação infantil.",
+                    "value": "Mundo (barra escura): valor do relatório, ponderado pela população de 15 a 64 anos; a média simples dos 147 países seria 19,9%. América Latina: os 19 países de língua espanhola ou portuguesa do arquivo. A telemetria mede o uso dos produtos da Microsoft e não se compara com pesquisas como a TIC.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fonte: dados de TIC Domicílios 2025, Cetic.br/NIC.br (CC BY 4.0). Cálculos de Pedro Christo Reis. Margens com 200 pesos de réplica.",
+                    "value": "Fonte: Microsoft AI Diffusion Report, atualização do 2º trimestre de 2026 (licença MIT). Cálculos de Pedro Christo Reis.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

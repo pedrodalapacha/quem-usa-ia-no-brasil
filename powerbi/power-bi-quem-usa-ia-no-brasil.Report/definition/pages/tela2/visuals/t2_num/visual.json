@@ -2,79 +2,35 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t2_num",
   "position": {
-    "x": 45,
-    "y": 350,
-    "z": 1100,
-    "width": 555,
-    "height": 120,
-    "tabOrder": 1100
+    "x": 57,
+    "y": 360,
+    "z": 900,
+    "width": 560,
+    "height": 122,
+    "tabOrder": 900
   },
   "visual": {
-    "visualType": "card",
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "T2 diferença"
-                }
-              },
-              "queryRef": "Medidas.T2 diferença",
-              "nativeQueryRef": "T2 diferença"
-            }
-          ]
-        }
-      }
-    },
+    "visualType": "textbox",
     "objects": {
-      "labels": [
+      "general": [
         {
           "properties": {
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6C4CF0'"
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "20,2%",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "66pt",
+                      "color": "#6C4CF0",
+                      "fontWeight": "bold"
                     }
                   }
-                }
+                ],
+                "horizontalTextAlignment": "left"
               }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "54D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
+            ]
           }
         }
       ]

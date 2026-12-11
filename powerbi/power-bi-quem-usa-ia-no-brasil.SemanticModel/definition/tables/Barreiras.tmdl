@@ -1,10 +1,5 @@
 table Barreiras
 
-	column segmento
-		dataType: string
-		summarizeBy: none
-		sourceColumn: segmento
-
 	column indicador
 		dataType: string
 		summarizeBy: none
@@ -75,26 +70,21 @@ table Barreiras
 				let
 				    Pasta = if Text.EndsWith(PastaDados, "\") then PastaDados else PastaDados & "\",
 				    Fonte = Parquet.Document(File.Contents(Pasta & "barreiras_por_grupo.parquet")),
-				    // segmento do segmentador da tela 4; linhas de outros recortes (idade etc.) ficam sem segmento
-				    Seg = Table.AddColumn(Fonte, "segmento", each if [dimensao] = "TOTAL" then "Todos"
-				        else if [dimensao] = "OCUPAÇÃO" and [grupo] = "Ocupado" then "Ocupados"
-				        else if [dimensao] = "TIPO DE OCUPAÇÃO" and [grupo] = "Formal" then "Formais"
-				        else if [dimensao] = "TIPO DE OCUPAÇÃO" and [grupo] = "Informal" then "Informais" else null, type text),
-				    Cats = [div_so_treinaveis = {"Só barreiras treináveis", 1, "Citaram não conhecer ou não saber usar, e não citaram falta de interesse."},
-				            div_mistas = {"Treináveis e falta de interesse", 2, "Citaram não conhecer ou não saber usar, e também falta de interesse."},
-				            div_so_falta_interesse = {"Só falta de interesse", 3, "Citaram falta de interesse ou necessidade, sem barreira treinável."},
+				    Cats = [div_so_treinaveis = {"Só não conhecer ou não saber usar", 1, "Citaram não conhecer ou não saber usar, e não citaram falta de interesse."},
+				            div_mistas = {"Isso e falta de interesse", 2, "Citaram não conhecer ou não saber usar, e também falta de interesse."},
+				            div_so_falta_interesse = {"Só falta de interesse", 3, "Citaram falta de interesse ou necessidade, sem citar não conhecer nem não saber usar."},
 				            div_nenhuma_de_a_b_c = {"Só privacidade ou outro motivo", 4, "Não citaram falta de interesse, desconhecimento nem falta de habilidade. A grande maioria citou privacidade; inclui 18 entrevistados (0,1%) que não citaram nenhum motivo."}],
-				    C1 = Table.AddColumn(Seg, "categoria", each if Record.HasFields(Cats, [indicador]) then Record.Field(Cats, [indicador]){0} else null, type text),
+				    C1 = Table.AddColumn(Fonte, "categoria", each if Record.HasFields(Cats, [indicador]) then Record.Field(Cats, [indicador]){0} else null, type text),
 				    C2 = Table.AddColumn(C1, "ordem_categoria", each if [categoria] <> null then Record.Field(Cats, [indicador]){1} else 99, Int64.Type),
 				    C3 = Table.AddColumn(C2, "definicao", each if [categoria] <> null then Record.Field(Cats, [indicador]){2} else null, type text),
-				    // faixa curta só para 16 anos ou mais (o público do RH é adulto; 10 a 15 fica de fora da dica por idade)
+				    // faixa curta só para 16 anos ou mais (a mesma idade do modelo da tela 3; 10 a 15 fica de fora da dica por idade)
 				    Faixas = [#"De 16 a 24 anos" = {"16 a 24", 1}, #"De 25 a 34 anos" = {"25 a 34", 2}, #"De 35 a 44 anos" = {"35 a 44", 3},
 				              #"De 45 a 59 anos" = {"45 a 59", 4}, #"De 60 anos ou mais" = {"60 ou mais", 5}],
 				    // faixas em que alguma barra da dica não passa na regra ganham " *" (explicado na nota da dica)
 				    Falha = List.Distinct(Table.SelectRows(C3, each [dimensao] = "FAIXA ETÁRIA" and List.Contains({"div_so_treinaveis", "div_so_falta_interesse"}, [indicador]) and [passa_regra] <> true)[grupo]),
 				    C4 = Table.AddColumn(C3, "faixa", each if [dimensao] = "FAIXA ETÁRIA" and Record.HasFields(Faixas, [grupo]) then Record.Field(Faixas, [grupo]){0} & (if List.Contains(Falha, [grupo]) then " *" else "") else null, type text),
 				    C5 = Table.AddColumn(C4, "ordem_faixa", each if [faixa] <> null then Record.Field(Faixas, [grupo]){1} else 99, Int64.Type),
-				    Sel = Table.SelectColumns(C5, {"segmento", "indicador", "dimensao", "grupo", "categoria", "ordem_categoria", "definicao", "n", "proporcao", "margem", "passa_regra", "faixa", "ordem_faixa"}),
+				    Sel = Table.SelectColumns(C5, {"indicador", "dimensao", "grupo", "categoria", "ordem_categoria", "definicao", "n", "proporcao", "margem", "passa_regra", "faixa", "ordem_faixa"}),
 				    Tipos = Table.TransformColumnTypes(Sel, {{"indicador", type text}, {"dimensao", type text}, {"grupo", type text}, {"n", Int64.Type}, {"proporcao", type number}, {"margem", type number}, {"passa_regra", type logical}})
 				in
 				    Tipos

@@ -18,10 +18,13 @@ Termos usados no projeto, em linguagem para quem não é especialista.
 | **Diferença não conclusiva** | Quando os intervalos de dois grupos se sobrepõem, não se pode afirmar que um é maior que o outro. |
 | **Classe econômica (Critério Brasil 2015)** | Classificação A, B, C, DE pela posse de bens, escolaridade do chefe e acesso a serviços, não pela renda declarada. |
 | **Força de trabalho** | Quem trabalha ou procurou trabalho nos últimos 30 dias (`PEA` 1 a 4). |
-| **Ocupados** | Quem trabalha, com ou sem remuneração, inclusive afastados (`PEA` 1 a 3). Exclui quem só está procurando. |
+| **Ocupados (no painel, "quem trabalha")** | Quem trabalha, com ou sem remuneração, inclusive afastados (`PEA` 1 a 3). Inclui autônomos e empregadores, por isso o painel não diz "empregados". Exclui quem só está procurando. |
 | **Formal / informal** | Agrupamento do Cetic (`TIPO_OCUP`) baseado em carteira assinada e contribuição ao INSS. |
 | **Regressão logística ponderada** | Modelo que estima a chance de alguém usar IA considerando vários fatores ao mesmo tempo (classe, escolaridade, idade…), usando os pesos amostrais. |
 | **Efeito marginal** | Quantos pontos percentuais a probabilidade de usar IA muda ao trocar um fator, mantendo os outros iguais. Ex.: "ter ensino superior, comparado a ter ensino médio, está associado a +X pontos". Mais fácil de ler que a razão de chances. |
 | **Razão de chances** | Outra forma de apresentar o resultado da regressão logística ("chance 2,3 vezes maior"). Não usada nas telas por ser fácil de confundir com "probabilidade 2,3 vezes maior". |
 | **Associação × causa** | Os dados mostram que grupos diferentes usam IA em níveis diferentes. Não provam que a escolaridade *causa* o uso. |
-| **Barreira treinável** | Motivo de não uso que um programa de capacitação pode resolver (não conhecer a ferramenta, não saber usar), em oposição a motivos que não resolve (falta de interesse, preocupação com privacidade). |
+| **Não conhecer ou não saber usar** | Motivos de não uso ligados a conhecimento (não conhecer a ferramenta, não saber usar), separados da falta de interesse e da preocupação com privacidade. Nos notebooks antigos aparece como "barreira treinável". |
+| **Telemetria (Microsoft)** | Estimativa feita a partir do uso dos produtos da Microsoft, não de entrevistas. Não tem margem de erro e mede outra coisa que a TIC; por isso os números não se comparam. |
+| **Indicador H9 (TIC Empresas)** | Empresas com 10 ou mais pessoas ocupadas que usaram IA. A pergunta só é feita a empresas com área ou especialista de TI, e o percentual é sobre todas as empresas. |
+| **Variação conclusiva** | Diferença entre dois anos maior que a sua margem, √(m₂₀₂₄² + m₂₀₂₅²). |

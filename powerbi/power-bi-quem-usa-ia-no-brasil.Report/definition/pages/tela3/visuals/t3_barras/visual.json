@@ -4,10 +4,10 @@
   "position": {
     "x": 710,
     "y": 395,
-    "z": 1700,
+    "z": 1800,
     "width": 1110,
     "height": 480,
-    "tabOrder": 1700
+    "tabOrder": 1800
   },
   "visual": {
     "visualType": "barChart",
@@ -78,6 +78,20 @@
               },
               "queryRef": "Medidas.IC superior",
               "nativeQueryRef": "IC superior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Sem ajuste"
+                }
+              },
+              "queryRef": "Medidas.Sem ajuste",
+              "nativeQueryRef": "Sem ajuste"
             }
           ]
         }

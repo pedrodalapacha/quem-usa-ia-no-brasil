@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t1_fonte",
   "position": {
-    "x": 710,
+    "x": 57,
     "y": 905,
-    "z": 2400,
-    "width": 1150,
+    "z": 2000,
+    "width": 1140,
     "height": 70,
-    "tabOrder": 2400
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Microsoft AI Diffusion Report citado só como contexto, sem nenhum cálculo com ele.",
+                    "value": "Fonte: Microsoft AI Diffusion Report, atualização do 2º trimestre de 2026 (licença MIT). Cálculos de Pedro Christo Reis.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fonte: dados de TIC Domicílios 2025, Cetic.br/NIC.br (CC BY 4.0). Cálculos de Pedro Christo Reis. Margens com 200 pesos de réplica.",
+                    "value": "Fonte: dados de TIC Empresas 2024 e 2025, Cetic.br/NIC.br (CC BY 4.0), arquivo tic_empresas_{ano}_pós_cec_base_de_microdados.zip. Cálculos de Pedro Christo Reis. Margens com 200 pesos de réplica.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

@@ -272,3 +272,22 @@
   - Conferidos: Brasil 20,2% (58º de 147); Argentina 23,4; Chile 24,0; Colômbia 25,9; Uruguai 25,7; México 21,4.
   - Achado: entre os 19 países de língua espanhola ou portuguesa do arquivo, o Brasil é o 10º. Fica atrás dos cinco citados, mas à frente de Peru, Bolívia, Paraguai e Venezuela, que também fazem fronteira. "Atrás dos vizinhos" não vale para todos os vizinhos; a prévia usa "no meio da América Latina" e a decisão fica com Pedro.
 - **Prévias** das telas 1, 2, 3, 5 (três estados do seletor) e 6 feitas em matplotlib, no rascunho, para aprovação. Nada foi montado no Power BI.
+
+### 11/12/2026 — Painel v7 montado no Power BI (6 telas)
+
+- **Decisões de Pedro aplicadas:**
+  - Sem segmentador nas telas 3 e 4: os números são sempre de todos os usuários de internet. O recorte de quem trabalha ficou só na dica das barras da tela 4, com o rótulo "Entre quem trabalha" (inclui autônomos e empregadores).
+  - Nenhuma menção ao RH, a programa, treinamento ou capacitação nos títulos, rodapés, notas, README e glossário. "Barreira treinável" virou "não conhecer ou não saber usar".
+  - Tela 2: "O Brasil está acima da média mundial, mas no meio da América Latina", com o empate com Equador (20,3) e El Salvador (20,1) nos fatos.
+  - Tela 5: só a barra de Informação e comunicação em roxo; a variação conclusiva aparece em roxo no rótulo. Ressalva da H9 no subtítulo e junto do número grande; asterisco nos fatos. "Serviços*" virou "Serviços (3 setores)" para o asterisco ter um só sentido.
+  - Tela 6: síntese "A IA se espalha rápido, mas alcança mais quem já tem mais escolaridade e as empresas maiores".
+- **Código:**
+  - `src/marts_panorama.py` grava `microsoft_ai_diffusion.parquet` (147 economias e o mundo) e `empresas_uso_ia.parquet` (setor, porte e região, 2024 e 2025).
+  - `src/gerar_pbip.py` reescrito para as 6 telas. Tabelas novas: Mundo, Empresas e Recorte (parâmetro de campo Setor | Porte | Região). Saíram Uso, Segmento e Segmento T2.
+  - O rótulo das barras da tela 5 usa formato dinâmico (% de 2025 e a variação com a margem, texto já em português no mart).
+  - Nota da tela 5: Construção é "a variação conclusiva mais perto da margem". Somando as margens, Comércio e Informação e comunicação também deixariam de ser conclusivas; por isso a nota não diz que só Construção mudaria.
+- **Verificação:** validação com 0 erros; recarga do modelo; Pedro atualizou os dados no Desktop e salvou; prints das 6 telas e da dica conferidos.
+- **Pendente:**
+  - Porte e Região do seletor não foram conferidos por print. Gerei o painel com outro padrão, mas a recarga não mudou a seleção.
+  - Um encadeamento de comandos recarregou o Desktop com `hasUnsavedChanges: true` (o filtro por texto não parou a sequência). Não havia edição de Pedro pendente. Daqui em diante, a recarga só segue com o status conferido num passo separado.
+  - A faixa "tabelas calculadas precisam ser atualizadas" continua no Desktop: Pedro clica em "Atualizar agora" e salva.

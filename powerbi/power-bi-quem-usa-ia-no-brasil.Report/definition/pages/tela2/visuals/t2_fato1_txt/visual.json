@@ -3,11 +3,11 @@
   "name": "t2_fato1_txt",
   "position": {
     "x": 57,
-    "y": 740,
-    "z": 1600,
+    "y": 700,
+    "z": 1400,
     "width": 520,
     "height": 36,
-    "tabOrder": 1600
+    "tabOrder": 1400
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "na classe A+B × na classe DE",
+                    "value": "economias no ranking mundial",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

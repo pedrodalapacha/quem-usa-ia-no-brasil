@@ -47,11 +47,12 @@
         {
           "location": {
             "x": 852,
-            "y": 86
+            "y": 0
           },
-          "nodeIndex": "Segmento",
+          "nodeIndex": "Empresas",
+          "nodeLineageTag": "95d366ea-3a67-4d86-8a65-b9807b96371b",
           "size": {
-            "height": 128,
+            "height": 300,
             "width": 234
           },
           "zIndex": 0
@@ -59,11 +60,12 @@
         {
           "location": {
             "x": 1136,
-            "y": 86
+            "y": 50
           },
-          "nodeIndex": "Segmento T2",
+          "nodeIndex": "Mundo",
+          "nodeLineageTag": "93fa60e3-09b0-4113-b414-6c86b2f723d6",
           "size": {
-            "height": 128,
+            "height": 200,
             "width": 234
           },
           "zIndex": 0
@@ -71,11 +73,12 @@
         {
           "location": {
             "x": 1420,
-            "y": 2
+            "y": 74
           },
-          "nodeIndex": "Uso",
+          "nodeIndex": "Recorte",
+          "nodeLineageTag": "e4da82c8-12fe-4ad7-8531-296af2f080a8",
           "size": {
-            "height": 296,
+            "height": 152,
             "width": 234
           },
           "zIndex": 0

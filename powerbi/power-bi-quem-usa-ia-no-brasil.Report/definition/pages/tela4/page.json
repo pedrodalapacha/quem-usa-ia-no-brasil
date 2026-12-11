@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "tela4",
-  "displayName": "4 · O que falta",
+  "displayName": "4 · Quem não usa",
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
@@ -44,16 +44,6 @@
     {
       "source": "t4_barras",
       "target": "tela4_proxima",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t4_barras",
-      "target": "t4_seg",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t4_barras",
-      "target": "t4_seg_txt",
       "type": "NoFilter"
     },
     {

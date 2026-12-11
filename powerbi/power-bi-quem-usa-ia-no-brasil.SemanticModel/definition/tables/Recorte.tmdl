@@ -1,0 +1,36 @@
+table Recorte
+
+	column Recorte
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Recorte Ordem'
+
+		relatedColumnDetails
+			groupByColumn: 'Recorte Campos'
+
+	column 'Recorte Campos'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Recorte Ordem'
+
+		extendedProperty ParameterMetadata = {"version":3,"kind":2}
+
+	column 'Recorte Ordem'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	partition Recorte = calculated
+		mode: import
+		source =
+				{
+				    ("Setor", NAMEOF('Empresas'[Setor]), 0),
+				    ("Porte", NAMEOF('Empresas'[Porte]), 1),
+				    ("Região", NAMEOF('Empresas'[Região]), 2)
+				}
+

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t1_item3",
   "position": {
-    "x": 710,
-    "y": 636,
-    "z": 2100,
-    "width": 1150,
-    "height": 50,
-    "tabOrder": 2100
+    "x": 1290,
+    "y": 475,
+    "z": 2500,
+    "width": 570,
+    "height": 49,
+    "tabOrder": 2500
   },
   "visual": {
     "visualType": "textbox",
@@ -28,20 +28,12 @@
                     }
                   },
                   {
-                    "value": "O que pesa mais   ",
+                    "value": "Quem usa",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
                       "color": "#1E1E2E",
                       "fontWeight": "bold"
-                    }
-                  },
-                  {
-                    "value": "o que continua importando ao comparar pessoas de perfil parecido",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "14pt",
-                      "color": "#1E1E2E"
                     }
                   }
                 ],

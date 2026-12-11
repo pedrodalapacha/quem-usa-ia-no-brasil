@@ -8,15 +8,15 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["PastaDados", "Uso", "Barreiras", "Efeitos", "Segmento", "Segmento T2", "Medidas"]
+annotation PBI_QueryOrder = ["PastaDados", "Mundo", "Efeitos", "Barreiras", "Empresas", "Medidas"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref table Uso
-ref table Barreiras
+ref table Mundo
 ref table Efeitos
-ref table Segmento
-ref table 'Segmento T2'
+ref table Barreiras
+ref table Empresas
+ref table Recorte
 ref table Medidas
 
 ref cultureInfo pt-BR

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t1_item4",
   "position": {
-    "x": 710,
-    "y": 712,
-    "z": 2200,
-    "width": 1150,
-    "height": 50,
-    "tabOrder": 2200
+    "x": 1290,
+    "y": 575,
+    "z": 2700,
+    "width": 570,
+    "height": 49,
+    "tabOrder": 2700
   },
   "visual": {
     "visualType": "textbox",
@@ -28,20 +28,12 @@
                     }
                   },
                   {
-                    "value": "O que falta   ",
+                    "value": "Quem não usa",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
                       "color": "#1E1E2E",
                       "fontWeight": "bold"
-                    }
-                  },
-                  {
-                    "value": "o que quem não usa citou, e quanto disso um treinamento resolve",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "14pt",
-                      "color": "#1E1E2E"
                     }
                   }
                 ],

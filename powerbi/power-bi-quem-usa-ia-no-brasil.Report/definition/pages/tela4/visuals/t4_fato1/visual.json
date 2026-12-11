@@ -4,10 +4,10 @@
   "position": {
     "x": 57,
     "y": 640,
-    "z": 1500,
+    "z": 1300,
     "width": 200,
     "height": 56,
-    "tabOrder": 1500
+    "tabOrder": 1300
   },
   "visual": {
     "visualType": "shape",
@@ -97,7 +97,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "T4 alguma texto"
+                  "Property": "T4 algum texto"
                 }
               }
             },

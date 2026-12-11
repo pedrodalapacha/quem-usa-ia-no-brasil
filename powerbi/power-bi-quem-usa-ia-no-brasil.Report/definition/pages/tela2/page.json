@@ -1,428 +1,113 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "tela2",
-  "displayName": "2 · Quem usa",
+  "displayName": "2 · Mundo",
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
   "visualInteractions": [
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "tela2_titulo1",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "tela2_titulo2",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "tela2_subtitulo",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "tela2_nav",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "tela2_filete_topo",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "tela2_filete_rodape",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "tela2_rodape",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "tela2_proxima",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
-      "target": "t2_seg",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras0",
-      "target": "t2_seg_txt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "t2_rot",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "t2_num",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "t2_num_txt",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "t2_f1",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "t2_fatos_rot",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "t2_fato1",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "t2_fato1_txt",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "t2_f2",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "t2_fato2",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "t2_fato2_txt",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "t2_vert",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
+      "source": "t2_barras",
       "target": "t2_graf_rot",
       "type": "NoFilter"
     },
     {
-      "source": "t2_barras0",
-      "target": "t2_bloco0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras0",
-      "target": "t2_bloco1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras0",
-      "target": "t2_barras1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras0",
-      "target": "t2_bloco2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras0",
-      "target": "t2_barras2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras0",
-      "target": "t2_nota",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "tela2_titulo1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "tela2_titulo2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "tela2_subtitulo",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "tela2_nav",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "tela2_filete_topo",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "tela2_filete_rodape",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "tela2_rodape",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "tela2_proxima",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_seg",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_seg_txt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_rot",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_num",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_num_txt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_f1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_fatos_rot",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_fato1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_fato1_txt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_f2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_fato2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_fato2_txt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_vert",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_graf_rot",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_bloco0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_barras0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_bloco1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_bloco2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_barras2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras1",
-      "target": "t2_nota",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "tela2_titulo1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "tela2_titulo2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "tela2_subtitulo",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "tela2_nav",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "tela2_filete_topo",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "tela2_filete_rodape",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "tela2_rodape",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "tela2_proxima",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_seg",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_seg_txt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_rot",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_num",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_num_txt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_f1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_fatos_rot",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_fato1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_fato1_txt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_f2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_fato2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_fato2_txt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_vert",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_graf_rot",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_bloco0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_barras0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_bloco1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_barras1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
-      "target": "t2_bloco2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras2",
+      "source": "t2_barras",
       "target": "t2_nota",
       "type": "NoFilter"
     }

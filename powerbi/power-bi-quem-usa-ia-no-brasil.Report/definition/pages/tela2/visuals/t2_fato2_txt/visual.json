@@ -3,11 +3,11 @@
   "name": "t2_fato2_txt",
   "position": {
     "x": 57,
-    "y": 867,
-    "z": 1900,
-    "width": 520,
-    "height": 36,
-    "tabOrder": 1900
+    "y": 815,
+    "z": 1700,
+    "width": 540,
+    "height": 50,
+    "tabOrder": 1700
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "entre 16 e 24 anos × com 60 anos ou mais",
+                    "value": "Equador e El Salvador: o Brasil está praticamente empatado com os dois.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

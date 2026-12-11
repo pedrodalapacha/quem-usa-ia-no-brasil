@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t1_item5",
   "position": {
-    "x": 710,
-    "y": 788,
-    "z": 2300,
-    "width": 1150,
-    "height": 50,
-    "tabOrder": 2300
+    "x": 1290,
+    "y": 675,
+    "z": 2900,
+    "width": 570,
+    "height": 49,
+    "tabOrder": 2900
   },
   "visual": {
     "visualType": "textbox",
@@ -28,20 +28,12 @@
                     }
                   },
                   {
-                    "value": "Conclusão   ",
+                    "value": "Empresas",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
                       "color": "#1E1E2E",
                       "fontWeight": "bold"
-                    }
-                  },
-                  {
-                    "value": "três recomendações ao RH, cada uma ligada a um número",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "14pt",
-                      "color": "#1E1E2E"
                     }
                   }
                 ],

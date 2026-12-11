@@ -1,8 +1,135 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "tela5",
-  "displayName": "5 · Conclusão",
+  "displayName": "5 · Empresas",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "t5_barras",
+      "target": "tela5_titulo1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "tela5_titulo2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "tela5_subtitulo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "tela5_nav",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "tela5_filete_topo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "tela5_filete_rodape",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "tela5_rodape",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "tela5_proxima",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_seg",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_seg_txt",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_num",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_num_txt",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_f1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_fatos_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_fato1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_fato1_txt",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_f2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_fato2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_fato2_txt",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_ast",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_vert",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_graf_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_leg",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
+      "target": "t5_nota",
+      "type": "NoFilter"
+    }
+  ]
 }

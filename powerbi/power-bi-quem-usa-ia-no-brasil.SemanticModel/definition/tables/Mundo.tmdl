@@ -1,0 +1,40 @@
+table Mundo
+
+	column economia_pt
+		dataType: string
+		summarizeBy: none
+		sourceColumn: economia_pt
+
+	column tipo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tipo
+
+	column posicao_mundo
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: posicao_mundo
+
+	column h1_2025
+		dataType: double
+		summarizeBy: none
+		sourceColumn: h1_2025
+
+	column q2_2026
+		dataType: double
+		summarizeBy: none
+		sourceColumn: q2_2026
+
+	partition Mundo = m
+		mode: import
+		source =
+				let
+				    Pasta = if Text.EndsWith(PastaDados, "\") then PastaDados else PastaDados & "\",
+				    Fonte = Parquet.Document(File.Contents(Pasta & "microsoft_ai_diffusion.parquet")),
+				    // tela 2: os 19 países da América Latina e a linha do mundo (valor do relatório)
+				    Sel = Table.SelectRows(Fonte, each [america_latina] = true or [tipo] = "Mundo"),
+				    Cols = Table.SelectColumns(Sel, {"economia_pt", "tipo", "posicao_mundo", "h1_2025", "q2_2026"}),
+				    Tipos = Table.TransformColumnTypes(Cols, {{"economia_pt", type text}, {"tipo", type text}, {"posicao_mundo", Int64.Type}, {"h1_2025", type number}, {"q2_2026", type number}})
+				in
+				    Tipos
+

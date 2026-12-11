@@ -4,10 +4,10 @@
   "position": {
     "x": 710,
     "y": 370,
-    "z": 2500,
+    "z": 2300,
     "width": 1110,
     "height": 500,
-    "tabOrder": 2500
+    "tabOrder": 2300
   },
   "visual": {
     "visualType": "barChart",
@@ -59,11 +59,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Barreira margem"
+                  "Property": "Margem de erro"
                 }
               },
-              "queryRef": "Medidas.Barreira margem",
-              "nativeQueryRef": "Barreira margem"
+              "queryRef": "Medidas.Margem de erro",
+              "nativeQueryRef": "Margem de erro"
             },
             {
               "field": {
@@ -73,11 +73,25 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Barreira definição"
+                  "Property": "Entre quem trabalha"
                 }
               },
-              "queryRef": "Medidas.Barreira definição",
-              "nativeQueryRef": "Barreira definição"
+              "queryRef": "Medidas.Entre quem trabalha",
+              "nativeQueryRef": "Entre quem trabalha"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Definição"
+                }
+              },
+              "queryRef": "Medidas.Definição",
+              "nativeQueryRef": "Definição"
             }
           ]
         }

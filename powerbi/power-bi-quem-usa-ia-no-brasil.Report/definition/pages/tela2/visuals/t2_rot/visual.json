@@ -4,10 +4,10 @@
   "position": {
     "x": 57,
     "y": 315,
-    "z": 1000,
+    "z": 800,
     "width": 520,
     "height": 36,
-    "tabOrder": 1000
+    "tabOrder": 800
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "SUPERIOR × FUNDAMENTAL",
+                    "value": "BRASIL, 2º TRI. DE 2026",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

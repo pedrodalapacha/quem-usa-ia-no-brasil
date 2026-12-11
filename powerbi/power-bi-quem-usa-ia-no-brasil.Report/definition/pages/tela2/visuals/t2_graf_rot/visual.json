@@ -4,10 +4,10 @@
   "position": {
     "x": 710,
     "y": 315,
-    "z": 2100,
+    "z": 1900,
     "width": 1150,
     "height": 43,
-    "tabOrder": 2100
+    "tabOrder": 1900
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Quanto cada grupo usa IA",
+                    "value": "América Latina e mundo, 2º trimestre de 2026 (%)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "16pt",
