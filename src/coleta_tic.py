@@ -1,5 +1,6 @@
 """
-Coleta da TIC Domicílios 2025 (indivíduos v1.1) e da TIC Empresas 2024 e 2025 — Cetic.br/NIC.br
+Coleta da TIC Domicílios 2025 (indivíduos v1.1), da TIC Empresas 2024 e 2025 — Cetic.br/NIC.br —
+e do Microsoft AI Diffusion Report (atualização do 2º trimestre de 2026)
 
 Pergunta que este script responde:
     Como obter, sem intervenção manual, exatamente os mesmos arquivos usados no projeto?
@@ -10,6 +11,9 @@ Fontes (licença CC BY 4.0):
     - TIC Empresas 2024 e 2025, tabelas v1.0 e base por empresa v1.0
       (arquivo tic_empresas_{ano}_pós_cec_base_de_microdados.zip).
       Página: https://cetic.br/pt/arquivos/empresas/
+    - Microsoft AI Diffusion Report, licença MIT: CSV por país e relatório do 2º trimestre de 2026
+      (PDF, de onde vem o valor do mundo, 18,8%, que não está no CSV).
+      Repositório: https://github.com/microsoft/ai-diffusion-report (endereços fixos no commit 507c316).
 
 O que faz, em passos:
     TIC Domicílios (data/raw/tic_domicilios_2025/):
@@ -21,8 +25,10 @@ O que faz, em passos:
        metodológico (PDF), e confere o SHA-256 de CADA arquivo (todos são v1.0, fixos).
     5. Extrai as tabelas para tabelas/ e, da base por empresa, só o CSV, o dicionário e as
        tabelas XLSX para pos_cec/, com nomes sem acento.
-    Nas duas pesquisas:
-    6. Grava manifesto.json com a data de download ("dados de"), o tamanho
+    Microsoft (data/raw/microsoft_ai_diffusion/):
+    6. Baixa o CSV por país e o relatório do 2º trimestre de 2026, e confere o SHA-256 de cada um.
+    Em todas as fontes:
+    7. Grava manifesto.json com a data de download ("dados de"), o tamanho
        e o hash SHA-256 de cada arquivo, para provar que a base não mudou.
 
 Premissas e limitações:
@@ -37,6 +43,7 @@ Premissas e limitações:
 Uso:
     python src/coleta_tic.py                    # baixa só o que falta, das duas pesquisas
     python src/coleta_tic.py --base empresas    # só a TIC Empresas
+    python src/coleta_tic.py --base microsoft   # só o Microsoft AI Diffusion
     python src/coleta_tic.py --forcar           # baixa tudo de novo
 """
 
@@ -106,6 +113,20 @@ EMPRESAS = {
             f"{BASE_URL}/1084/tic_empresas_2025_relatorio_metodologico_v1.0.pdf",
             "16c4f31cd24b9780ec957b11a4343ba2116842505754bfe28f50e33b7bd8ac2d"),
     },
+}
+
+# --- Microsoft AI Diffusion Report ---------------------------------------------------
+# Endereços presos ao commit 507c316 (21/09/2026, "Add Q2 report and data"): o arquivo não muda
+# mesmo se a Microsoft atualizar o repositório. SHA-256 conferido em 11/12/2026.
+MS_COMMIT = "507c31611c2af77abf44de43036f3ea1d599c248"
+MS_URL = f"https://raw.githubusercontent.com/microsoft/ai-diffusion-report/{MS_COMMIT}"
+MICROSOFT = {
+    "AI_Diffusion_Q22026_Update.csv": (
+        f"{MS_URL}/data/AI_Diffusion_Q22026_Update.csv",
+        "4a076d6aded6d8c9e60ddfff8a28476a72bb94e5293ae8feaa40c6bda06bd92a"),
+    "Microsoft-AI-Diffusion-Report-2026-Q2.pdf": (
+        f"{MS_URL}/reports/Microsoft-AI-Diffusion-Report-2026-Q2.pdf",
+        "d9397e9ae9cced6d589ea9616ea34a7ad5d80744bd6d00f728914ca3577a9209"),
 }
 
 # Identificação genérica do cliente HTTP (sem dados pessoais)
@@ -249,11 +270,31 @@ def coletar_empresas(forcar: bool) -> int:
     return 1 if erros else 0
 
 
+def coletar_microsoft(forcar: bool) -> int:
+    pasta = RAIZ / "data" / "raw" / "microsoft_ai_diffusion"
+    pasta.mkdir(parents=True, exist_ok=True)
+    manifesto_path, manifesto = carregar_manifesto(pasta)
+    erros = 0
+    for nome, (url, hash_esperado) in MICROSOFT.items():
+        caminho = pasta / nome
+        registrar(manifesto, nome, url, caminho, obter(url, caminho, forcar))
+        if manifesto[nome]["sha256"] != hash_esperado:
+            print(f"ERRO: {nome} tem sha256 {manifesto[nome]['sha256'][:12]}…, diferente do usado "
+                  f"no projeto ({hash_esperado[:12]}…). Confira antes de seguir.", file=sys.stderr)
+            erros += 1
+    if erros:
+        return 1
+    print(f"[conferido] Microsoft AI Diffusion: os {len(MICROSOFT)} arquivos são idênticos aos usados (SHA-256)")
+    manifesto_path.write_text(json.dumps(manifesto, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[ok] manifesto gravado em {manifesto_path.relative_to(RAIZ)}")
+    return 0
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Baixa a TIC Domicílios 2025 e a TIC Empresas 2024/2025.")
+    parser = argparse.ArgumentParser(description="Baixa a TIC Domicílios 2025, a TIC Empresas 2024/2025 e o Microsoft AI Diffusion.")
     parser.add_argument("--forcar", action="store_true", help="baixa de novo mesmo se o arquivo existir")
-    parser.add_argument("--base", choices=["todas", "domicilios", "empresas"], default="todas",
-                        help="qual pesquisa baixar (padrão: as duas)")
+    parser.add_argument("--base", choices=["todas", "domicilios", "empresas", "microsoft"], default="todas",
+                        help="qual fonte baixar (padrão: todas)")
     args = parser.parse_args()
 
     status = 0
@@ -261,6 +302,8 @@ def main() -> int:
         status |= coletar_domicilios(args.forcar)
     if args.base in ("todas", "empresas"):
         status |= coletar_empresas(args.forcar)
+    if args.base in ("todas", "microsoft"):
+        status |= coletar_microsoft(args.forcar)
     return status
 
 

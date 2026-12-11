@@ -262,3 +262,13 @@
   - Os fatos foram alinhados à coluna (x=57). O último print confirmou o alinhamento.
   - Lição: depois de cada salvamento no Desktop, rodar o gerador de novo, porque o Desktop regrava o PBIP com a versão que tem na memória.
   - O conector MCP não foi mais usado para atualizar dados. Quem atualiza é Pedro, no Desktop.
+
+### 11/12/2026 — Backup, roteiro v7 aprovado com ajustes, coleta da Microsoft e prévias
+
+- **Backup:** os 11 commits locais foram para o branch `wip-panorama` no GitHub; o `main` remoto não mudou. Antes, `git ls-files` e varredura sem caminho local do usuário nem dado bruto.
+- **Roteiro v7 aprovado por Pedro, com ajustes:** 6 telas (Introdução, Mundo, Quem usa, Quem não usa, Empresas, Conclusão).
+- **Microsoft AI Diffusion:** `src/coleta_tic.py --base microsoft` baixa o CSV por país e o relatório do 2º trimestre de 2026, com endereços presos ao commit 507c316 e SHA-256.
+  - O CSV não tem linha do mundo. O valor "World 18,8%" vem da tabela por região do relatório (ponderado pela população de 15 a 64 anos). A média simples dos 147 países seria 19,9%; a mediana, 15,4%.
+  - Conferidos: Brasil 20,2% (58º de 147); Argentina 23,4; Chile 24,0; Colômbia 25,9; Uruguai 25,7; México 21,4.
+  - Achado: entre os 19 países de língua espanhola ou portuguesa do arquivo, o Brasil é o 10º. Fica atrás dos cinco citados, mas à frente de Peru, Bolívia, Paraguai e Venezuela, que também fazem fronteira. "Atrás dos vizinhos" não vale para todos os vizinhos; a prévia usa "no meio da América Latina" e a decisão fica com Pedro.
+- **Prévias** das telas 1, 2, 3, 5 (três estados do seletor) e 6 feitas em matplotlib, no rascunho, para aprovação. Nada foi montado no Power BI.
