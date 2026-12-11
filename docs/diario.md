@@ -205,3 +205,18 @@
   - caixas de texto com altura mínima para a fonte;
   - tema com nome igual ao arquivo, `Ipe-<código>.json`. O código vem do conteúdo: o Desktop guarda o tema em cache pelo nome, e o código evita que ele use um tema antigo (provável causa da fonte que não mudava).
 - Resultado: 0 erros e 0 avisos. Faltam o teste das medidas com o modelo aberto e os prints das páginas.
+
+### 11/12/2026 — Teste das medidas; escopo v7; go/no-go da TIC Empresas
+
+- **Teste das medidas** com o modelo aberto no Desktop, via conector `powerbi-modeling`, só leitura:
+  - as 41 medidas estão sem erro;
+  - as telas 2, 3 e 4 e a dica por idade conferem com os números das análises em todos os cortes do segmentador;
+  - clicar numa barra não apaga mais os fatos nem o título.
+- **Prints das páginas:** pendentes. O Desktop está com alterações não salvas, e a ferramenta de prévia não recarrega nesse estado.
+- **Escopo v7:** panorama em 3 capítulos. Mundo (Microsoft), Brasil pessoas (TIC Domicílios, sem o enquadramento de RH) e Brasil empresas (TIC Empresas). Detalhes em `go_no_go.md`.
+- **Go/no-go da TIC Empresas:** GO com condições.
+  - Não há microdados por empresa, só tabelas.
+  - A pergunta H9 é a mesma em 2024 e 2025.
+  - Os 16 recortes têm margem de até ±6,6 pp.
+  - O n por setor não é publicado, e a regra n ≥ 300 depende de decisão de Pedro.
+  - O uso de IA passou de 12,9% para 17,5%, além da margem. Cresceram também 10–49 pessoas, 250+, Norte, Sudeste, Construção, Comércio e Informação e comunicação.

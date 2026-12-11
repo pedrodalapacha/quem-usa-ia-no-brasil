@@ -2,6 +2,65 @@
 
 *O projeto se chamava "IA no mundo: onde o Brasil está" até a decisão de escopo v6. Repositório: `pedrodalapacha/quem-usa-ia-no-brasil`.*
 
+## Decisão: escopo v7 — panorama em 3 capítulos (11/12/2026) — **vigente**
+Substitui a v6 abaixo, que fica como histórico.
+
+- **Título:** "A IA se espalha rápido, mas de forma desigual: onde o Brasil está?"
+- **Capítulo 1, Mundo:** ranking e crescimento por país (Microsoft AI Diffusion, 4 períodos, Brasil destacado).
+- **Capítulo 2, Brasil (pessoas):** a análise da TIC Domicílios 2025 já feita, **sem o enquadramento de RH**.
+- **Capítulo 3, Brasil (empresas):** uso de IA por setor, porte e região, com o crescimento 2024–2025 (TIC Empresas). PINTEC só como nota de contexto.
+- **Saem:** Europa. "Modelos mais usados" vai para "próximos passos" no README.
+- **Condição:** nenhuma tela nova antes do go/no-go da TIC Empresas (abaixo).
+
+## Go/no-go: TIC Empresas 2024 e 2025 (11/12/2026)
+
+**Resultado: GO com três condições** (a 1 depende de decisão de Pedro).
+
+| Checagem | Resultado |
+|---|---|
+| Microdados por empresa | ❌ **Não existem.** O pacote "microdados" do Cetic traz só documentação e tabelas (provável sigilo estatístico). |
+| Tabelas por setor nas duas edições | ✅ Indicador H9 em proporção, margem de erro e total expandido: 3 portes, 5 regiões, 8 mercados de atuação, iguais em 2024 e 2025. |
+| Mesma definição de uso de IA | ✅ Mesma pergunta H9, os mesmos 7 itens (A–G), o mesmo filtro e o mesmo universo. Só mudaram instruções ao entrevistador em 2025: repetir o enunciado a cada três itens e o guia de pronúncia de "machine learning". |
+| Regra de grupos pequenos | ⚠️ **Margem ≤ ±7,5 pp: 16 de 16 recortes passam nas duas edições** (maior: Informação e comunicação 2025, ±6,6). **n ≥ 300: não verificável**, porque o Cetic não publica o n por setor, só a amostra total (4.453 em 2024; 4.174 em 2025). |
+| Fórmula de margem | ✅ Padrão do Cetic: margem = 1,96 × erro padrão, 95%, considerando o plano estratificado. Texto idêntico nos relatórios metodológicos das duas edições. O relatório não detalha o estimador de variância; usaremos as margens publicadas, sem recalcular. Não se aplica o fator 1,3009 (é da TIC Domicílios). |
+
+**Fatos que mudam a leitura (vão para a nota do capítulo 3)**
+- **Universo:** empresas com 10 ou mais pessoas ocupadas (≈ 506 mil em 2024; 535 mil em 2025).
+- **Quem respondeu a H9:** só as empresas com área ou especialista de TI. As tabelas dividem pelo total de empresas, ou seja, quem não tem TI conta como "não usa". Isso provavelmente subestima o uso de IA (estimativa nossa, não do Cetic).
+- **O Cetic avisa** que não é possível tirar conclusões de cruzamentos (porte × setor, por exemplo). Só recortes simples.
+
+**H9 — empresas que usaram IA (%)** · margens publicadas; "variação" = diferença maior que √(m₂₀₂₄² + m₂₀₂₅²)
+
+| Recorte | 2024 | 2025 | Diferença | Margem da diferença | Variação? | n efetivo implícito 2024 / 2025 |
+|---|---|---|---|---|---|---|
+| **Total** | 12,9 ±1,3 | 17,5 ±1,7 | +4,5 | 2,2 | **sim** | 2.396 / 1.871 |
+| 10 a 49 pessoas | 10,3 ±1,4 | 14,9 ±1,8 | +4,6 | 2,3 | **sim** | 1.790 / 1.492 |
+| 50 a 249 | 29,3 ±5,0 | 32,2 ±5,3 | +3,0 | 7,2 | não | 322 / 302 |
+| 250 ou mais | 38,2 ±4,0 | 49,6 ±3,9 | +11,4 | 5,6 | **sim** | 554 / 642 |
+| Norte | 12,9 ±3,6 | 21,9 ±5,0 | +9,1 | 6,2 | **sim** | 328 / 261 |
+| Nordeste | 12,3 ±2,8 | 15,6 ±3,2 | +3,2 | 4,3 | não | 532 / 484 |
+| Sudeste | 12,7 ±2,0 | 18,9 ±2,8 | +6,1 | 3,5 | **sim** | 1.041 / 730 |
+| Sul | 13,1 ±2,9 | 15,6 ±3,2 | +2,4 | 4,4 | não | 508 / 485 |
+| Centro-Oeste | 14,9 ±4,1 | 14,8 ±4,4 | 0,0 | 6,0 | não | 295 / 251 |
+| Indústria de transformação | 12,2 ±2,5 | 14,2 ±2,9 | +2,1 | 3,8 | não | 661 / 550 |
+| Construção | 9,1 ±2,6 | 14,3 ±3,6 | +5,2 | 4,4 | **sim** | 481 / 361 |
+| Comércio e reparação de veículos | 10,3 ±2,4 | 16,6 ±3,5 | +6,3 | 4,2 | **sim** | 604 / 438 |
+| Transporte, armazenagem e correio | 13,5 ±4,7 | 16,5 ±3,9 | +2,9 | 6,1 | não | 207 / 345 |
+| Alojamento e alimentação | 8,7 ±3,3 | 9,8 ±4,0 | +1,1 | 5,2 | não | 281 / 212 |
+| Informação e comunicação | 38,2 ±5,4 | 48,9 ±6,6 | +10,6 | 8,5 | **sim** | 309 / 223 |
+| Imobiliárias, profissionais, científicas, administrativas | 20,0 ±4,5 | 24,3 ±4,5 | +4,3 | 6,4 | não | 308 / 346 |
+| Artes, cultura, esporte e outros serviços | 14,1 ±4,1 | 18,7 ±5,4 | +4,6 | 6,8 | não | 272 / 199 |
+
+- **Margem da diferença:** trata as duas edições como amostras independentes. O relatório não diz se há sobreposição de empresas entre os anos; se houver, a margem real da diferença é menor e o teste fica conservador.
+- **n efetivo implícito** = p(1−p)·1,96²/m². É uma **estimativa nossa**, já descontado o efeito do plano amostral; não é o número de entrevistas. Ele fica abaixo de 300 em vários setores, mas não equivale ao n da regra.
+
+**Condições do GO**
+1. **Decisão de Pedro — regra de grupos pequenos para tabelas publicadas:** sem microdados, o critério n ≥ 300 não pode ser checado. Proposta: para tabelas do Cetic, valer só o critério de margem (≤ ±7,5 pp), mostrar o n efetivo implícito como informação e registrar a adaptação.
+2. **Crescimento:** chamar de "cresceu" só o total e os 7 recortes com variação maior que a margem; nos outros, "dentro da margem de erro". Nunca ranquear setores pela variação.
+3. **Texto obrigatório no capítulo 3:** universo (10+ pessoas ocupadas), H9 perguntada só a empresas com TI, sem cruzamentos.
+
+**Arquivos de origem** (fora do repositório): `tic_empresas_{2024,2025}_microdados.zip` de cetic.br/pt/arquivos/empresas/, com as tabelas de proporção, de margem de erro e de total (aba H9), o questionário e os relatórios metodológico e de coleta.
+
 ## Fechamento da Fase 1 (10/12/2026) — aprovada por Pedro
 | Checagem | Resultado |
 |---|---|
@@ -15,7 +74,7 @@
 
 **Fórmula de variância usada em todo o projeto:** `var = 1,3009 × Σ(θᵣ − θ̄)² / (R − 1)`, R = 200, θ̄ = média das 200 réplicas. A fórmula da "versão original" mais abaixo (média de (réplica − estimativa)², dividindo por 200) foi só uma das variantes testadas; com ela, o fator equivalente seria ≈ 1,299.
 
-## Decisão: escopo v6 — só TIC Domicílios 2025 (10/12/2026, Fase 1) — **vigente**
+## Decisão: escopo v6 — só TIC Domicílios 2025 (10/12/2026, Fase 1) — *substituída pela v7 (11/12/2026)*
 Substitui a decisão "escopo enxuto" abaixo, que fica como histórico.
 
 - **Novo título:** "Quem usa IA no Brasil, e o que falta para o resto usar".
