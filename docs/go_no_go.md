@@ -18,10 +18,10 @@ Substitui a v6 abaixo, que fica como histórico.
 
 | Checagem | Resultado |
 |---|---|
-| Microdados por empresa | ❌ **Não existem.** O pacote "microdados" do Cetic traz só documentação e tabelas (provável sigilo estatístico). |
+| Microdados por empresa | ~~❌ Não existem.~~ **Corrigido em 11/12/2026 (ver "Revisão" abaixo):** existem, na base "pós-CEC", com 6 mercados em vez de 8. O pacote chamado "microdados" é que traz só documentação e tabelas. |
 | Tabelas por setor nas duas edições | ✅ Indicador H9 em proporção, margem de erro e total expandido: 3 portes, 5 regiões, 8 mercados de atuação, iguais em 2024 e 2025. |
 | Mesma definição de uso de IA | ✅ Mesma pergunta H9, os mesmos 7 itens (A–G), o mesmo filtro e o mesmo universo. Só mudaram instruções ao entrevistador em 2025: repetir o enunciado a cada três itens e o guia de pronúncia de "machine learning". |
-| Regra de grupos pequenos | ⚠️ **Margem ≤ ±7,5 pp: 16 de 16 recortes passam nas duas edições** (maior: Informação e comunicação 2025, ±6,6). **n ≥ 300: não verificável**, porque o Cetic não publica o n por setor, só a amostra total (4.453 em 2024; 4.174 em 2025). |
+| Regra de grupos pequenos | ⚠️ **Margem ≤ ±7,5 pp: 16 de 16 recortes passam nas duas edições** (maior: Informação e comunicação 2025, ±6,6). **n ≥ 300: não verificável nas tabelas**, porque o Cetic não publica o n por setor, só a amostra total (4.453 em 2024; 4.174 em 2025). Na base pós-CEC, passa em todos os recortes (ver "Revisão"). |
 | Fórmula de margem | ✅ Padrão do Cetic: margem = 1,96 × erro padrão, 95%, considerando o plano estratificado. Texto idêntico nos relatórios metodológicos das duas edições. O relatório não detalha o estimador de variância; usaremos as margens publicadas, sem recalcular. Não se aplica o fator 1,3009 (é da TIC Domicílios). |
 
 **Fatos que mudam a leitura (vão para a nota do capítulo 3)**
@@ -55,11 +55,63 @@ Substitui a v6 abaixo, que fica como histórico.
 - **n efetivo implícito** = p(1−p)·1,96²/m². É uma **estimativa nossa**, já descontado o efeito do plano amostral; não é o número de entrevistas. Ele fica abaixo de 300 em vários setores, mas não equivale ao n da regra.
 
 **Condições do GO**
-1. **Decisão de Pedro — regra de grupos pequenos para tabelas publicadas:** sem microdados, o critério n ≥ 300 não pode ser checado. Proposta: para tabelas do Cetic, valer só o critério de margem (≤ ±7,5 pp), mostrar o n efetivo implícito como informação e registrar a adaptação.
+1. ~~**Decisão de Pedro — regra de grupos pequenos para tabelas publicadas:** proposta de valer só o critério de margem.~~ **Decidida em 11/12/2026** (margem ≤ ±7,5 pp **e** ≤ metade do valor; ver "Revisão" abaixo).
 2. **Crescimento:** chamar de "cresceu" só o total e os 7 recortes com variação maior que a margem; nos outros, "dentro da margem de erro". Nunca ranquear setores pela variação.
 3. **Texto obrigatório no capítulo 3:** universo (10+ pessoas ocupadas), H9 perguntada só a empresas com TI, sem cruzamentos.
 
 **Arquivos de origem** (fora do repositório): `tic_empresas_{2024,2025}_microdados.zip` de cetic.br/pt/arquivos/empresas/, com as tabelas de proporção, de margem de erro e de total (aba H9), o questionário e os relatórios metodológico e de coleta.
+
+### Revisão do go/no-go e decisões de Pedro (11/12/2026)
+
+**Decisão de Pedro: regra de grupos pequenos para tabelas publicadas pelo Cetic**
+- Um recorte só aparece sozinho se tiver **margem ≤ ±7,5 pp** e **margem ≤ metade do valor**.
+- O **n efetivo implícito** fica só no notebook e no `src/emp_gonogo.py`, fora das telas.
+- Onde houver microdados, vale também **n ≥ 300**.
+- **Resultado:**
+  - nas tabelas publicadas (8 mercados), os 17 recortes passam nas duas regras, em 2024 e em 2025;
+  - na base pós-CEC (6 mercados), os 15 recortes passam também no n ≥ 300. O menor n é Informação e comunicação em 2025, com 343;
+  - o recorte mais perto do limite de "metade do valor" é Alojamento e alimentação: margem de cerca de 0,4 vez o valor.
+
+**Margem do crescimento: confirmada como √(m₂₀₂₄² + m₂₀₂₅²)**
+- É a margem de p₂₀₂₅ − p₂₀₂₄ quando as amostras são independentes, porque as variâncias se somam. Não é a soma das margens, e não é a sobreposição de intervalos (que equivale à soma).
+- Nada a refazer: a tabela acima já usava a raiz.
+- **Sensibilidade:** com a soma das margens, Construção e Informação e comunicação deixariam de "crescer" nas tabelas publicadas; na pós-CEC, Comércio também. A soma é conservadora demais para amostras independentes.
+- Se houver empresas repetidas entre os anos (o relatório não informa), a margem real é menor, e o teste com a raiz já é conservador.
+
+**Achado: existe base por empresa, a "pós-CEC"**
+- Página de arquivos da TIC Empresas: `tic_empresas_{ano}_pós_cec_base_de_microdados.zip`, nas duas edições.
+- **Conteúdo:**
+  - CSV com 4.449 empresas (2024) e 4.171 (2025);
+  - variáveis `H9_A`…`H9_G` e `H9_AGREG`, `PESO`, `rep1`–`rep200`;
+  - porte, região e mercado **do cadastro**;
+  - dicionário e tabelas próprias.
+- A sigla "CEC" não é explicada nos documentos baixados.
+- **Diferença para as tabelas principais:** são **6 mercados**. Transporte, Imobiliárias/profissionais/administrativas e Artes/outros serviços estão juntos em "Serviços". O porte é o do cadastro, por isso "250 ou mais" dá 37,7% em vez de 38,2% em 2024.
+- **Reprodução:**
+  - as proporções da base batem com as tabelas pós-CEC até 0,005 pp nos 15 recortes de cada ano;
+  - as margens saem dos 200 pesos de réplica, com Σ(θᵣ − θ̄)²/199 e um **fator constante na variância: 1,1534 (2024) e 1,1745 (2025)**, reproduzindo as tabelas até 0,001 pp. É a mesma lógica do 1,3009 da TIC Domicílios, e a origem do fator também não é explicada.
+- **Consequência:** o critério n ≥ 300 passa a ser verificável, e passa em todos os recortes da base pós-CEC.
+
+| Recorte (pós-CEC) | n 2024 | n 2025 |
+|---|---|---|
+| 10–49 / 50–249 / 250+ | 3.108 / 564 / 777 | 2.809 / 524 / 838 |
+| Norte / Nordeste / Sudeste / Sul / Centro-Oeste | 452 / 679 / 1.865 / 872 / 581 | 374 / 645 / 1.809 / 853 / 490 |
+| Indústria / Construção / Comércio / Alojamento / Inf. e comunicação / Serviços | 847 / 616 / 969 / 383 / 397 / 1.237 | 807 / 507 / 865 / 387 / 343 / 1.262 |
+
+**Decisão pendente de Pedro: qual fonte usar no capítulo 3**
+- **A. Tabelas publicadas.**
+  - Prós: 8 mercados e os números que o Cetic divulga.
+  - Contras: margens não reproduzíveis com dados públicos; n por setor desconhecido.
+- **B. Base pós-CEC.**
+  - Prós: tudo reproduzível; n real; regra completa (n ≥ 300).
+  - Contras: 6 mercados; números diferem um pouco dos divulgados.
+- **Recomendação:** B, pela mesma exigência de reprodução aplicada à TIC Domicílios. Os números das tabelas principais entram no notebook como conferência, e a nota diz que "Serviços" agrupa três mercados.
+
+**Decisão de Pedro: a ressalva da H9 vai junto de cada número do capítulo 3, não só na nota**
+- Todo número de uso de IA em empresas, em título, cartão, rótulo, dica ou texto, leva junto a base: "empresas com 10+ pessoas ocupadas; pergunta feita só a quem tem área ou especialista de TI".
+- Forma curta, para rótulos: "% das empresas (10+ pessoas); pergunta só a empresas com TI".
+
+**Código:** `src/coleta_tic.py --base empresas` baixa as tabelas, a base pós-CEC, o questionário e o relatório de 2024 e 2025, e confere o SHA-256 de cada arquivo. `src/emp_gonogo.py` refaz tudo desta seção a partir de `data/raw/` e grava `data/processed/tic_empresas_h9.csv`.
 
 ## Fechamento da Fase 1 (10/12/2026) — aprovada por Pedro
 | Checagem | Resultado |

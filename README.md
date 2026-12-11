@@ -18,8 +18,10 @@ python -m venv .venv
 .\.venv\Scripts\python.exe src\coleta_tic.py
 .\.venv\Scripts\python.exe src\tratamento_tic.py
 .\.venv\Scripts\python.exe src\rodar_sql.py
+.\.venv\Scripts\python.exe src\emp_gonogo.py
 ```
-- `coleta_tic.py` baixa os microdados, o dicionário, as tabelas publicadas e o relatório metodológico para `data/raw/tic_domicilios_2025/` e confere se o CSV é idêntico (tamanho e hash SHA-256) à versão usada no projeto. Se a base tiver mudado no site do Cetic, ele para com erro.
+- `coleta_tic.py` baixa os microdados, o dicionário, as tabelas publicadas e o relatório metodológico da TIC Domicílios 2025 para `data/raw/tic_domicilios_2025/`, e as tabelas, a base pós-CEC, o questionário e o relatório da TIC Empresas 2024 e 2025 para `data/raw/tic_empresas_{ano}/`. Confere o hash SHA-256 de cada base contra a versão usada no projeto; se algo tiver mudado no site do Cetic, ele para com erro (`--base domicilios` ou `--base empresas` baixa só uma pesquisa).
+- `emp_gonogo.py` refaz o go/no-go da TIC Empresas (indicador H9, uso de IA): regra de grupos pequenos, variação 2024–2025 e reprodução da base pós-CEC. Grava `data/processed/tic_empresas_h9.csv`.
 - `tratamento_tic.py` rotula as variáveis pelo dicionário oficial, cria as variáveis do projeto, grava `data/processed/tic_individuos.parquet` e gera [docs/perfil_dos_dados.md](docs/perfil_dos_dados.md). Ele para com erro se não reproduzir a proporção e a margem publicadas na tabela M1.
 - `rodar_sql.py` executa as consultas de [sql/](sql/) no DuckDB, grava as tabelas analíticas em `data/marts/` e gera [excel/conferencia.xlsx](excel/conferencia.xlsx), que compara 340 células das tabelas M1, M2 e M3 publicadas com os números recalculados (nenhuma divergente; diferenças só de arredondamento).
 - [notebooks/03_quem_usa_no_brasil.ipynb](notebooks/03_quem_usa_no_brasil.ipynb) responde às 5 perguntas a partir dos marts e da regressão logística (`src/modelo_logit.py`). Rodar todas as células leva cerca de 2 minutos (3 modelos × 201 ajustes) e grava `data/marts/efeitos_marginais.parquet` e o gráfico em `docs/img/`.
