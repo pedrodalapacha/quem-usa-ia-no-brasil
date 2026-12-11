@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "di_nota",
   "position": {
-    "x": 10,
-    "y": 282,
-    "z": 200,
-    "width": 460,
-    "height": 34,
-    "tabOrder": 200
+    "x": 12,
+    "y": 378,
+    "z": 300,
+    "width": 536,
+    "height": 36,
+    "tabOrder": 300
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Barra ausente = valor fora da regra (n ≥ 300 e margem ≤ ±7,5).",
+                    "value": "Amostra insuficiente: o grupo não passa na regra (n ≥ 300 e margem ≤ ±7,5 pontos).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
+                      "fontSize": "9pt",
                       "color": "#5F5A78"
                     }
                   }

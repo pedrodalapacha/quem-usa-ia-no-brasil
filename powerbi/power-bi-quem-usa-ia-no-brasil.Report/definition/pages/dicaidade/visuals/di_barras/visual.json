@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "di_barras",
   "position": {
-    "x": 10,
-    "y": 60,
-    "z": 100,
-    "width": 460,
-    "height": 220,
-    "tabOrder": 100
+    "x": 12,
+    "y": 74,
+    "z": 200,
+    "width": 536,
+    "height": 300,
+    "tabOrder": 200
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -23,11 +23,11 @@
                       "Entity": "Barreiras"
                     }
                   },
-                  "Property": "grupo"
+                  "Property": "faixa"
                 }
               },
-              "queryRef": "Barreiras.grupo",
-              "nativeQueryRef": "grupo"
+              "queryRef": "Barreiras.faixa",
+              "nativeQueryRef": "faixa"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Idade só treináveis %"
+                  "Property": "Só barreiras treináveis"
                 }
               },
-              "queryRef": "Medidas.Idade só treináveis %",
-              "nativeQueryRef": "Idade só treináveis %"
+              "queryRef": "Medidas.Só barreiras treináveis",
+              "nativeQueryRef": "Só barreiras treináveis"
             },
             {
               "field": {
@@ -55,11 +55,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Idade só falta de interesse %"
+                  "Property": "Só falta de interesse"
                 }
               },
-              "queryRef": "Medidas.Idade só falta de interesse %",
-              "nativeQueryRef": "Idade só falta de interesse %"
+              "queryRef": "Medidas.Só falta de interesse",
+              "nativeQueryRef": "Só falta de interesse"
             }
           ]
         }
@@ -74,7 +74,7 @@
                     "Entity": "Barreiras"
                   }
                 },
-                "Property": "grupo"
+                "Property": "faixa"
               }
             },
             "direction": "Ascending"
@@ -84,6 +84,44 @@
       }
     },
     "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6C4CF0'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Só barreiras treináveis"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#A8A3BE'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Só falta de interesse"
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {
@@ -108,7 +146,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10D"
                 }
               }
             }
@@ -139,7 +177,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10D"
                 }
               }
             },
@@ -179,32 +217,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "labelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#5F5A78'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             }

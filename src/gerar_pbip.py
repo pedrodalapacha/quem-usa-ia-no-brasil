@@ -30,10 +30,13 @@ def tmdl_tabela(nome, colunas, m, medidas=(), oculta=False):
     if oculta:
         out.append("\tisHidden")
     out.append("")
-    for (mnome, expr, fmt) in medidas:
+    for med in medidas:
+        mnome, expr, fmt = med[:3]
         out.append(f"\tmeasure {q(mnome)} = {expr}")
         if fmt:
             out.append(f"\t\tformatString: {fmt}")
+        if len(med) > 3:  # formato dinâmico (expressão DAX que devolve o formato)
+            out.append(f"\t\tformatStringDefinition = {med[3]}")
         out.append("")
     for (c, tipo, sort, esc) in colunas:
         out.append(f"\tcolumn {q(c)}")
@@ -87,7 +90,8 @@ uso_m = [
 bar_cols = [("segmento", T, None, False), ("indicador", T, None, False), ("dimensao", T, None, False),
             ("grupo", T, None, False), ("categoria", T, "ordem_categoria", False), ("ordem_categoria", I, None, True),
             ("definicao", T, None, False), ("n", I, None, False), ("proporcao", D, None, False),
-            ("margem", D, None, False), ("passa_regra", B, None, False)]
+            ("margem", D, None, False), ("passa_regra", B, None, False),
+            ("faixa", T, "ordem_faixa", False), ("ordem_faixa", I, None, True)]
 bar_m = [
     "let",
     PASTA,
@@ -104,7 +108,12 @@ bar_m = [
     '    C1 = Table.AddColumn(Seg, "categoria", each if Record.HasFields(Cats, [indicador]) then Record.Field(Cats, [indicador]){0} else null, type text),',
     '    C2 = Table.AddColumn(C1, "ordem_categoria", each if [categoria] <> null then Record.Field(Cats, [indicador]){1} else 99, Int64.Type),',
     '    C3 = Table.AddColumn(C2, "definicao", each if [categoria] <> null then Record.Field(Cats, [indicador]){2} else null, type text),',
-    '    Sel = Table.SelectColumns(C3, {"segmento", "indicador", "dimensao", "grupo", "categoria", "ordem_categoria", "definicao", "n", "proporcao", "margem", "passa_regra"}),',
+    "    // faixa curta só para 16 anos ou mais (o público do RH é adulto; 10 a 15 fica de fora da dica por idade)",
+    '    Faixas = [#"De 16 a 24 anos" = {"16 a 24", 1}, #"De 25 a 34 anos" = {"25 a 34", 2}, #"De 35 a 44 anos" = {"35 a 44", 3},',
+    '              #"De 45 a 59 anos" = {"45 a 59", 4}, #"De 60 anos ou mais" = {"60 ou mais", 5}],',
+    '    C4 = Table.AddColumn(C3, "faixa", each if [dimensao] = "FAIXA ETÁRIA" and Record.HasFields(Faixas, [grupo]) then Record.Field(Faixas, [grupo]){0} else null, type text),',
+    '    C5 = Table.AddColumn(C4, "ordem_faixa", each if [faixa] <> null then Record.Field(Faixas, [grupo]){1} else 99, Int64.Type),',
+    '    Sel = Table.SelectColumns(C5, {"segmento", "indicador", "dimensao", "grupo", "categoria", "ordem_categoria", "definicao", "n", "proporcao", "margem", "passa_regra", "faixa", "ordem_faixa"}),',
     '    Tipos = Table.TransformColumnTypes(Sel, {{"indicador", type text}, {"dimensao", type text}, {"grupo", type text}, {"n", Int64.Type}, {"proporcao", type number}, {"margem", type number}, {"passa_regra", type logical}})',
     "in",
     "    Tipos",
@@ -187,8 +196,9 @@ MEDIDAS += [
     ("T4 subtítulo", 'VAR s = [Seg] VAR n = [T4 n] RETURN "Usuários de internet" & SWITCH(s, "Ocupados", " ocupados", "Formais", " ocupados formais", "Informais", " ocupados informais", "") & " que não usaram IA nos últimos 3 meses, Brasil, 2025" & IF(ISBLANK(n), "", " (n = " & FORMAT(n, "#,0") & ")") & ". Motivos de múltipla escolha: os números dizem quantos citaram."', None),
     # fato da recomendação 1: todos que não usam, não muda com o segmentador
     ("T4 fato idade", 'VAR a = CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[grupo] = "De 60 anos ou mais", Barreiras[indicador] = "div_so_treinaveis") VAR b = CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[grupo] = "De 25 a 34 anos", Barreiras[indicador] = "div_so_treinaveis") RETURN IF(ISBLANK(a) || ISBLANK(b), "—", FORMAT(a, "0") & "% × " & FORMAT(b, "0") & "%")', None),
-    ("Idade só treináveis %", 'CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_treinaveis", Barreiras[passa_regra] = TRUE())', P),
-    ("Idade só falta de interesse %", 'CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_falta_interesse", Barreiras[passa_regra] = TRUE())', P),
+    # dica por idade: fora da regra devolve 0 e o formato dinâmico escreve "amostra insuficiente" no lugar da barra
+    ("Só barreiras treináveis", 'VAR f = SELECTEDVALUE(Barreiras[faixa]) VAR v = CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_treinaveis") VAR ok = CALCULATE(COUNTROWS(Barreiras), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_treinaveis", Barreiras[passa_regra] = TRUE()) > 0 RETURN IF(ISBLANK(f) || ISBLANK(v), BLANK(), IF(ok, v, 0))', None, 'IF(CALCULATE(COUNTROWS(Barreiras), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_treinaveis", Barreiras[passa_regra] = TRUE()) > 0, "0.0""%""", """amostra insuficiente""")'),
+    ("Só falta de interesse", 'VAR f = SELECTEDVALUE(Barreiras[faixa]) VAR v = CALCULATE(MAX(Barreiras[proporcao]), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_falta_interesse") VAR ok = CALCULATE(COUNTROWS(Barreiras), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_falta_interesse", Barreiras[passa_regra] = TRUE()) > 0 RETURN IF(ISBLANK(f) || ISBLANK(v), BLANK(), IF(ok, v, 0))', None, 'IF(CALCULATE(COUNTROWS(Barreiras), Barreiras[dimensao] = "FAIXA ETÁRIA", Barreiras[indicador] = "div_so_falta_interesse", Barreiras[passa_regra] = TRUE()) > 0, "0.0""%""", """amostra insuficiente""")'),
 ]
 
 SM.joinpath("tables").mkdir(parents=True, exist_ok=True)
@@ -514,23 +524,28 @@ texto(p, "t5_nota", 57, 900, 1800, 70, [
 
 # ---------------------------------------------------------------- dica de ferramenta: barreiras por idade
 p = "dicaidade"
-texto(p, "di_tit", 10, 8, 460, 50, [("Por idade, entre todos que não usam", 12, TINTA, True)])
-add(p, "di_barras", 10, 60, 460, 220,
+texto(p, "di_tit", 12, 8, 536, 34, [("Por idade, entre todos que não usam (16 anos ou mais)", 12, TINTA, True)])
+# rótulos das séries: quadrado na cor da barra e nome em tinta (a Neblina não tem contraste para texto)
+texto(p, "di_chave", 12, 42, 536, 30, [("■ ", 13, DESTAQUE, True), ("Só barreiras treináveis", 11, TINTA, True),
+                                       ("      ■ ", 13, NEBLINA, True), ("Só falta de interesse", 11, TINTA, True)])
+add(p, "di_barras", 12, 74, 536, 300,
     {"visualType": "clusteredBarChart",
-     "query": {"queryState": {"Category": {"projections": [proj(coluna("Barreiras", "grupo"))]},
-                              "Y": {"projections": [proj(medida("Idade só treináveis %")), proj(medida("Idade só falta de interesse %"))]}},
-               "sortDefinition": {"sort": [{"field": coluna("Barreiras", "grupo"), "direction": "Ascending"}], "isDefaultSort": True}},
-     "objects": {"labels": [{"properties": {"show": L("true"), "color": cor(TINTA), "fontSize": L("9D")}}],
-                 "categoryAxis": [{"properties": {"show": L("true"), "labelColor": cor(TINTA), "fontSize": L("9D"), "showAxisTitle": L("false")}}],
+     "query": {"queryState": {"Category": {"projections": [proj(coluna("Barreiras", "faixa"))]},
+                              "Y": {"projections": [proj(medida("Só barreiras treináveis")), proj(medida("Só falta de interesse"))]}},
+               "sortDefinition": {"sort": [{"field": coluna("Barreiras", "faixa"), "direction": "Ascending"}], "isDefaultSort": True}},
+     "objects": {"dataPoint": [{"properties": {"fill": cor(DESTAQUE)}, "selector": {"metadata": "Medidas.Só barreiras treináveis"}},
+                               {"properties": {"fill": cor(NEBLINA)}, "selector": {"metadata": "Medidas.Só falta de interesse"}}],
+                 "labels": [{"properties": {"show": L("true"), "color": cor(TINTA), "fontSize": L("10D")}}],
+                 "categoryAxis": [{"properties": {"show": L("true"), "labelColor": cor(TINTA), "fontSize": L("10D"), "showAxisTitle": L("false")}}],
                  "valueAxis": [{"properties": {"show": L("false"), "gridlineShow": L("false")}}],
-                 "legend": [{"properties": {"show": L("true"), "position": L("'Top'"), "fontSize": L("9D"), "labelColor": cor(TINTA2)}}]}})
-texto(p, "di_nota", 10, 282, 460, 34, [("Barra ausente = valor fora da regra (n ≥ 300 e margem ≤ ±7,5).", 8, TINTA2, False)])
+                 "legend": [{"properties": {"show": L("false")}}]}})
+texto(p, "di_nota", 12, 378, 536, 36, [("Amostra insuficiente: o grupo não passa na regra (n ≥ 300 e margem ≤ ±7,5 pontos).", 9, TINTA2, False)])
 
 # =====================================================================
 # Gravação do relatório
 # =====================================================================
 paginas_def = {"tela1": ("1 · Introdução", 1920, 1080), "tela2": ("2 · Quem usa", 1920, 1080), "tela3": ("3 · O que pesa mais", 1920, 1080),
-               "tela4": ("4 · O que falta", 1920, 1080), "tela5": ("5 · Conclusão", 1920, 1080), "dicaidade": ("Dica: barreiras por idade", 480, 320)}
+               "tela4": ("4 · O que falta", 1920, 1080), "tela5": ("5 · Conclusão", 1920, 1080), "dicaidade": ("Dica: barreiras por idade", 560, 420)}
 pg = DEF / "pages"
 if pg.exists():
     shutil.rmtree(pg)

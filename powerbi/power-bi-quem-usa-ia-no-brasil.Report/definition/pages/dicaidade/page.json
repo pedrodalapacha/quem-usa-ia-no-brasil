@@ -3,8 +3,8 @@
   "name": "dicaidade",
   "displayName": "Dica: barreiras por idade",
   "displayOption": "FitToPage",
-  "height": 320,
-  "width": 480,
+  "height": 420,
+  "width": 560,
   "pageBinding": {
     "name": "dicaidade_binding",
     "type": "Tooltip",

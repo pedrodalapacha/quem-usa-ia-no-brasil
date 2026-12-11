@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "di_tit",
   "position": {
-    "x": 10,
+    "x": 12,
     "y": 8,
     "z": 0,
-    "width": 460,
-    "height": 50,
+    "width": 536,
+    "height": 34,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Por idade, entre todos que não usam",
+                    "value": "Por idade, entre todos que não usam (16 anos ou mais)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

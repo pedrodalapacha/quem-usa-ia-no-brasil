@@ -173,3 +173,12 @@
   - As consultas aceitam `PastaDados` com ou sem a barra final.
 - O gerador não sobrescreve mais o `expressions.tmdl`, que fica com o caminho local protegido por `--skip-worktree`.
 - Números grandes em fonte serifada: cartões e títulos dinâmicos usam Segoe UI no formato com fontes de reserva, e o tema usa Segoe UI.
+
+### 11/12/2026 — Dica "barreiras por idade"
+
+- Pedro confirmou que os números da dica batem no Desktop.
+- Ajustes:
+  - Sem a faixa de 10 a 15 anos: nova coluna `faixa`, só 16+.
+  - Medidas renomeadas para "Só barreiras treináveis" (roxo) e "Só falta de interesse" (Neblina). A legenda técnica saiu e entrou uma chave com o quadrado na cor da série e o nome em tinta, porque a Neblina não tem contraste para texto.
+  - Onde a faixa não passa na regra (16 a 24, só falta de interesse), a medida devolve 0 e um formato dinâmico escreve "amostra insuficiente" no rótulo.
+  - Página de 480×320 para 560×420, com barras mais altas.
