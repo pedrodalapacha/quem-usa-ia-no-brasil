@@ -221,16 +221,38 @@
   - O n por setor não é publicado, e a regra n ≥ 300 depende de decisão de Pedro.
   - O uso de IA passou de 12,9% para 17,5%, além da margem. Cresceram também 10–49 pessoas, 250+, Norte, Sudeste, Construção, Comércio e Informação e comunicação.
 
-### 11/12/2026 — Regra para tabelas publicadas; base pós-CEC da TIC Empresas
+### 11/12/2026 — Regra para tabelas publicadas; base por empresa da TIC Empresas
 
 - **Decisão de Pedro:** nas tabelas do Cetic, um recorte só aparece sozinho com margem ≤ ±7,5 pp e margem ≤ metade do valor. O n efetivo fica fora das telas. Todos os recortes do H9 passam.
 - **Margem do crescimento:** confirmada como √(m₂₀₂₄² + m₂₀₂₅²), nada a refazer. Com a soma das margens, Construção e Informação e comunicação deixariam de "crescer".
 - **Achado: existe base por empresa** (`pós_cec_base_de_microdados`), com H9, peso e 200 réplicas, em 6 mercados.
-  - Reproduz as tabelas pós-CEC: proporção até 0,005 pp; margem com fator constante de 1,1534 (2024) e 1,1745 (2025).
+  - Reproduz as tabelas do mesmo arquivo: proporção até 0,005 pp; margem com fator constante de 1,1534 (2024) e 1,1745 (2025).
   - Todos os recortes têm n ≥ 300 (o menor é 343).
   - O go/no-go antigo dizia que não havia microdados; foi corrigido.
 - **Código:**
   - `src/coleta_tic.py` baixa a TIC Empresas 2024 e 2025 com SHA-256 por arquivo (`--base empresas`);
   - `src/emp_gonogo.py` saiu do rascunho para o repositório, lendo de `data/raw/`.
 - **Ressalva da H9 junto de cada número do capítulo 3**, não só na nota (decisão de Pedro).
-- **Pendente:** Pedro escolher a fonte do capítulo 3: tabelas publicadas (8 mercados) ou base pós-CEC (6 mercados, reproduzível).
+- **Pendente:** Pedro escolher a fonte do capítulo 3: tabelas publicadas (8 mercados) ou base por empresa (6 mercados, reproduzível).
+
+### 11/12/2026 — Fonte do capítulo 3; notebook 04; prints do painel
+
+- **Decisão de Pedro:** a base por empresa (arquivo `tic_empresas_{ano}_pós_cec_base_de_microdados.zip`) é a fonte principal do capítulo 3, com 6 mercados.
+  - Os três mercados agrupados em "Serviços" só aparecem em nota ou dica, rotulados "dado publicado pelo Cetic, sem reprodução", sem conclusão.
+  - O arquivo é citado pelo nome exato; o projeto não interpreta a sigla. O texto passou a dizer "base por empresa".
+- **Fatores 1,1534 (2024) e 1,1745 (2025): provisórios.** O notebook `04_ia_nas_empresas.ipynb` mostra o efeito na margem do crescimento.
+  - Sem eles, a margem cai cerca de 7,4%; com 1,3009, sobe cerca de 6%.
+  - Nenhuma conclusão muda. O mais perto do limite é Construção (+5,2 contra ±4,6).
+- **Prints do painel** (Desktop salvo por Pedro):
+  - O salvamento só regravou o formato dos arquivos (lineageTag, ordem dos campos, esquema). Nenhuma correção foi desfeita.
+  - Os 6 prints mostraram três defeitos:
+    - "+42 pont…" cortado na tela 2;
+    - "66.3%" com ponto decimal na tela 4;
+    - rótulos que somem na dica por idade.
+  - Correções no gerador:
+    - cartão mais largo;
+    - fatos como texto com `FORMAT`;
+    - dica mais alta;
+    - "*" na faixa que não passa na regra, vindo dos dados.
+  - A validação deu 0 erros, e o recarregamento com modelo funcionou.
+  - A atualização dos dados pelo conector MCP ficou presa no Desktop por 30 minutos, e uma consulta DAX também. Pendente: Pedro atualizar no Desktop para tirar os prints finais.

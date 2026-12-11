@@ -7,7 +7,8 @@ Pergunta que este script responde:
 Fontes (licença CC BY 4.0):
     - TIC Domicílios 2025, microdados de indivíduos v1.1.
       Página: https://cetic.br/pt/arquivos/domicilios/2025/individuos/
-    - TIC Empresas 2024 e 2025, tabelas v1.0 e base de microdados "pós-CEC" v1.0.
+    - TIC Empresas 2024 e 2025, tabelas v1.0 e base por empresa v1.0
+      (arquivo tic_empresas_{ano}_pós_cec_base_de_microdados.zip).
       Página: https://cetic.br/pt/arquivos/empresas/
 
 O que faz, em passos:
@@ -16,9 +17,9 @@ O que faz, em passos:
     2. Confere o tamanho e o hash SHA-256 do CSV contra os da versão v1.1 usada no projeto.
     3. Extrai as tabelas publicadas para tabelas/.
     TIC Empresas (data/raw/tic_empresas_2024/ e data/raw/tic_empresas_2025/):
-    4. Baixa as tabelas publicadas (ZIP), a base pós-CEC (ZIP), o questionário e o relatório
+    4. Baixa as tabelas publicadas (ZIP), a base por empresa (ZIP), o questionário e o relatório
        metodológico (PDF), e confere o SHA-256 de CADA arquivo (todos são v1.0, fixos).
-    5. Extrai as tabelas para tabelas/ e, da base pós-CEC, só o CSV, o dicionário e as
+    5. Extrai as tabelas para tabelas/ e, da base por empresa, só o CSV, o dicionário e as
        tabelas XLSX para pos_cec/, com nomes sem acento.
     Nas duas pesquisas:
     6. Grava manifesto.json com a data de download ("dados de"), o tamanho
@@ -28,8 +29,8 @@ Premissas e limitações:
     - Os endereços são os das versões usadas no projeto. Se o Cetic publicar outra
       versão, o hash muda: o script para com erro em vez de seguir com outra base sem avisar.
     - Arquivos que já existem não são baixados de novo (use --forcar para baixar).
-    - "pós-CEC" é o nome que o Cetic dá à base de microdados da TIC Empresas; a sigla não é
-      explicada nos documentos baixados. Nela, porte e mercado vêm do cadastro, e três
+    - A base por empresa é o arquivo tic_empresas_{ano}_pós_cec_base_de_microdados.zip; o projeto
+      cita o nome exato e não interpreta a sigla. Nela, porte e mercado vêm do cadastro, e três
       mercados (transporte; imobiliárias, profissionais e administrativas; artes e outros
       serviços) estão agrupados em "Serviços".
 
@@ -148,7 +149,7 @@ def extrair_tabelas(zip_path: Path, pasta: Path) -> list[str]:
 
 
 def extrair_pos_cec(zip_path: Path, pasta: Path) -> list[str]:
-    """Extrai da base pós-CEC só o CSV, o dicionário e as tabelas XLSX, com nomes sem acento.
+    """Extrai da base por empresa só o CSV, o dicionário e as tabelas XLSX, com nomes sem acento.
 
     Os nomes dentro do ZIP têm "pós" e pastas com acento gravados numa codificação que o
     Windows mostra quebrada; por isso cada arquivo é gravado com um nome novo, montado a

@@ -7,11 +7,12 @@ Perguntas que este script responde:
     2. Cada recorte passa na regra de grupos pequenos para tabelas publicadas
        (margem ≤ ±7,5 pp E margem ≤ metade do valor)? Onde há microdados, também n ≥ 300?
     3. A proporção mudou de 2024 para 2025 além da margem de erro da diferença?
-    4. A base de microdados "pós-CEC" reproduz as tabelas pós-CEC (proporção e margem)?
+    4. A base por empresa reproduz as tabelas que vêm no mesmo arquivo (proporção e margem)?
 
 Fontes: data/raw/tic_empresas_{2024,2025}/ (gerado por src/coleta_tic.py; dados de 11/12/2026).
     - tabelas/: tabelas publicadas v1.0 (8 mercados de atuação; porte declarado).
-    - pos_cec/: base de microdados e tabelas pós-CEC v1.0 (6 mercados, com transporte,
+    - pos_cec/: base por empresa e suas tabelas, do arquivo
+      tic_empresas_{ano}_pós_cec_base_de_microdados.zip, v1.0 (6 mercados, com transporte,
       imobiliárias/profissionais/administrativas e artes/outros serviços agrupados em
       "Serviços"; porte e mercado do cadastro).
 
@@ -25,8 +26,8 @@ Métodos e premissas:
     - "Cresceu" = diferença maior, em valor absoluto, que a margem da diferença.
     - n efetivo implícito = p(1−p)·1,96²/m²: estimativa nossa, já com o efeito do plano
       amostral; não é o número de entrevistas. Fica só neste script e no notebook, fora das telas.
-    - Variância por réplicas (pós-CEC): Σ(θᵣ − θ̄)²/199 sobre os 200 pesos de réplica. Um fator
-      constante por ano, calibrado aqui contra as margens pós-CEC publicadas, reproduz as tabelas
+    - Variância por réplicas (base por empresa): Σ(θᵣ − θ̄)²/199 sobre os 200 pesos de réplica. Um fator
+      constante por ano, calibrado aqui contra as margens das tabelas do mesmo arquivo, reproduz as tabelas
       (mesma lógica do fator 1,3009 da TIC Domicílios).
     - H9 só foi perguntada a empresas com área ou especialista de TI; as tabelas dividem pelo
       total de empresas (quem não tem TI conta como "não usou").
@@ -59,7 +60,7 @@ def ler_h9(caminho: Path) -> pd.DataFrame:
     A planilha muda de formato entre edições: em 2024 o grupo (PORTE, REGIÃO...) se repete
     em toda linha; em 2025 aparece só na primeira linha do bloco. Por isso o grupo é
     "carregado" para as linhas seguintes. O modo somente-leitura evita um erro de imagens
-    quebradas nas tabelas pós-CEC; reset_dimensions corrige a dimensão declarada errada.
+    quebradas nas tabelas da base por empresa; reset_dimensions corrige a dimensão declarada errada.
     """
     wb = openpyxl.load_workbook(caminho, read_only=True)
     ws = wb["H9"]
@@ -100,7 +101,7 @@ def microdados(ano: int) -> pd.DataFrame:
 
 
 def mascaras(df: pd.DataFrame) -> list:
-    """Na mesma ordem das tabelas pós-CEC: total, 3 portes, 5 regiões, 6 mercados."""
+    """Na mesma ordem das tabelas da base por empresa: total, 3 portes, 5 regiões, 6 mercados."""
     return ([pd.Series(True, index=df.index)]
             + [df.COD_PORTE == k for k in (2, 3, 4)]
             + [df.COD_REGIAO == k for k in (1, 2, 3, 4, 5)]
@@ -112,7 +113,7 @@ def reproduzir_pos_cec(ano: int, pub: pd.DataFrame) -> pd.DataFrame:
     df = microdados(ano)
     msks = mascaras(df)
     if len(msks) != len(pub):
-        raise ValueError(f"{ano}: {len(pub)} recortes na tabela pós-CEC, {len(msks)} na base")
+        raise ValueError(f"{ano}: {len(pub)} recortes na tabela da base por empresa, {len(msks)} na base")
     linhas = []
     for msk in msks:
         s = df[msk]
@@ -124,7 +125,7 @@ def reproduzir_pos_cec(ano: int, pub: pd.DataFrame) -> pd.DataFrame:
     fatores = (out.m / 1.96) ** 2 / out.var_rep
     fator = float(fatores.median())
     out["m_base"] = 1.96 * np.sqrt(fator * out.var_rep)
-    print(f"  {ano} pós-CEC: |p base − p tabela| máx = {np.abs(out.p_base - out.p).max():.4f} pp; "
+    print(f"  {ano} base por empresa: |p base − p tabela| máx = {np.abs(out.p_base - out.p).max():.4f} pp; "
           f"fator na variância {fatores.min():.4f}–{fatores.max():.4f} (usado: {fator:.4f}); "
           f"|m base − m tabela| máx = {np.abs(out.m_base - out.m).max():.4f} pp")
     return out
@@ -159,13 +160,13 @@ def main() -> int:
     pd.set_option("display.width", 220, "display.max_columns", 30, "display.max_colwidth", 38)
     resultados = []
 
-    print("Reprodução da base pós-CEC:")
+    print("Reprodução da base por empresa:")
     por_fonte = {"tabelas": {}, "pos_cec": {}}
     for ano in ANOS:
         por_fonte["tabelas"][ano] = aplicar_regras(tabela_publicada(ano, "tabelas"))
         por_fonte["pos_cec"][ano] = aplicar_regras(reproduzir_pos_cec(ano, tabela_publicada(ano, "pos_cec")))
 
-    for fonte, rotulo in (("tabelas", "TABELAS PUBLICADAS (8 mercados)"), ("pos_cec", "PÓS-CEC (6 mercados, n real)")):
+    for fonte, rotulo in (("tabelas", "TABELAS PUBLICADAS (8 mercados)"), ("pos_cec", "BASE POR EMPRESA (6 mercados, n real)")):
         j = comparar_anos(fonte, por_fonte[fonte][2024], por_fonte[fonte][2025])
         resultados.append(j)
         cols = ["recorte", "p_2024", "m_2024", "p_2025", "m_2025", "dif", "m_dif", "cresceu", "cresceu_se_soma"]
