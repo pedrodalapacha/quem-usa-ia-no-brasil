@@ -393,3 +393,17 @@
 - `validate`: 0 erros e 30 avisos de altura.
 - Print da tela 3: o aviso aparece inteiro, em 4 linhas, começando por "Associação, não causa."
 - `pages.json` com a página ativa na tela 1.
+
+## 12/12/2026 — README da versão final e painel em PDF
+
+**O que foi feito**
+- README reescrito: seção "Ferramentas e o que cada uma fez" (Python, SQL, Power BI, Excel, com os nomes dos scripts); prints das telas 1, 3 e 5 em `docs/img/painel_*.png`, com as prévias antigas numa linha "Antes"; link para o painel em PDF (`docs/painel_quem_usa_ia.pdf`).
+- "O que já foi feito" virou "Como os números foram validados"; a linha do universo diz que todas as estimativas usam usuários de internet de 10 anos ou mais (`C3 = 1`) e que o modelo da tela 3 e a dica por idade da tela 4 usam 16 anos ou mais; entrou a conferência em Excel.
+- Novas seções: Principais resultados, O painel, Limitações (com cor ou raça), Documentação e Autor. Próximos passos: modelos de IA mais usados, Europa, TIC Domicílios 2026, IA e mercado de trabalho (OIT × PNAD) e a resposta do Cetic sobre os fatores.
+- O Desktop salvou de novo antes da exportação: só ruído (seletor da tela 5 e página ativa); o projeto foi gerado de novo pelo script.
+- PDF do painel montado a partir de prints das 6 telas tirados do Desktop (janela maximizada, Ajustar à página, tela 5 em Setor): página recortada pela sombra da borda, redimensionada para 1920×1080 e gravada com Pillow (1,45 MB; título e autor nos metadados, sem caminho nem e-mail). As 8 primeiras linhas, com a sombra da barra do Desktop sobre a margem vazia, foram pintadas com o fundo #FFFAF3.
+- **Pendência:** a exportação nativa para PDF do Desktop encolhe a tela 5. As 6 folhas têm o mesmo tamanho (1476×846 pt), mas o conteúdo da página 5 sai em escala menor (cerca de 45% numa exportação e 88% na outra), encostado no canto superior esquerdo, com uma faixa "Power BI Desktop" por cima na primeira. Nos arquivos, a tela 5 tem 1920×1080 e nenhum visual passa da borda. Suspeita: o seletor (parâmetro de campo). Investigar depois.
+
+**Como verificar**
+- Todos os links relativos do README apontam para arquivos que existem.
+- O PDF tem 6 páginas de 1440×810 pt, cada uma com uma imagem de 1920×1080, sem a página da dica por idade; os filetes do rodapé caem no mesmo lugar nas 6 (y 998–1000, x 58–1863).
