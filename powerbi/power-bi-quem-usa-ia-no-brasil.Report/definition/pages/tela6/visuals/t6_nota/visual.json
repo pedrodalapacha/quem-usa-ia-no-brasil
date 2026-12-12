@@ -22,7 +22,7 @@
                     "value": "Estimativas com margem de 95%, exceto a Microsoft (telemetria). São associações, não causas.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "20pt",
+                      "fontSize": "14pt",
                       "color": "#84618F"
                     }
                   }

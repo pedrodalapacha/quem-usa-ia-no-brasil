@@ -101,9 +101,10 @@ POSICAO_MANUAL.update({
     "t2_barras": {"x": 672.5, "y": 295, "width": 1187.5, "height": 702.5},
     "t2_fato2_txt": {"x": 58, "y": 828, "height": 75},
     "t3_barras": {"height": 602.5},
-    "t3_num": {"x": 140, "width": 374},
-    "t3_ctx_num": {"x": 230, "y": 680, "width": 174, "height": 82},
-    "t3_ctx_txt": {"x": 58, "y": 760, "height": 100},  # 20px acima do ajuste do Pedro, para caber o aviso de 4 linhas
+    # tela 3: números alinhados à esquerda como na tela 5; texto do contexto em 2 linhas e ~12px até o aviso (revisão de 12/12/2026)
+    "t3_num": {"x": 57.5, "width": 560},
+    "t3_ctx_num": {"x": 57.5, "y": 672, "width": 520, "height": 82},
+    "t3_ctx_txt": {"x": 58, "y": 742, "height": 72},
     "t4_barras": {"width": 1142.5, "height": 627.5},
     "t4_fato1": {"x": 58, "y": 636}, "t4_fato2": {"x": 58},
     "t5_barras": {"y": 370, "height": 628},
@@ -681,7 +682,7 @@ texto(p, "t3_num_txt", 57, 490, 540, 90, [("pontos na chance de usar IA, entre p
 filete(p, "t3_f1", 57, 621, 519)
 rotulo(p, "t3_ctx_rot", 57, 645, "CONTEXTO")
 texto(p, "t3_ctx_num", 57, 685, 520, 59, [("32,5%", 44, TINTA, True)], fixo=True)  # 44pt: ajuste do Pedro
-texto(p, "t3_ctx_txt", 57, 740, 540, 80, [("dos usuários de internet usaram IA nos últimos 3 meses, Brasil, 2025 (±2,1 pontos; n = 18.045 entrevistados).", T_MEDIO, TINTA, False)])
+texto(p, "t3_ctx_txt", 57, 740, 540, 80, [("dos usuários de internet usaram IA nos últimos 3 meses (2025, ±2,1; n = 18.045).", T_MEDIO, TINTA, False)])
 filete(p, "t3_vert", 643, 324, 2, 572)
 texto(p, "t3_graf_rot", 710, 315, 1150, 32, [("Efeitos conclusivos, em pontos percentuais", T_GRANDE, TINTA, True)])
 texto(p, "t3_eixo", 710, 360, 1110, 36, [("←  menos uso   |   mais uso  →", T_GRANDE, TINTA2, False)], alinhar="center", fixo=True)
@@ -690,7 +691,8 @@ barras(p, "t3_barras", 710, 395, 1110, 480, coluna("Efeitos", "rotulo"), "Efeito
        destaques=[("Efeitos", "rotulo", "60 anos ou mais × 25 a 34", DESTAQUE)])  # idade também prova o título
 # a nota embaixo do gráfico saiu no ajuste do Pedro (12/12/2026); a explicação foi para o README, seção Método.
 # Ficam na tela, numa linha curta no pé da coluna esquerda, os avisos que não podem sair (aprovados em 12/12/2026).
-aviso(p, "t3_aviso", 57.5, 860, 135, "Associação, não causa. Cor ou raça: sem diferença após o ajuste; sem ajuste, pessoas pretas e "
+# aviso ~12px abaixo do texto do 32,5% (medido no print); as caixas se sobrepõem pela margem interna, sem efeito visível
+aviso(p, "t3_aviso", 57.5, 805, 135, "Associação, não causa. Cor ou raça: sem diferença após o ajuste; sem ajuste, pessoas pretas e "
       "pardas usam menos. Fonte: TIC Domicílios 2025, Cetic.br/NIC.br (CC BY 4.0). Cálculos de Pedro Christo Reis.")
 
 # ---------------------------------------------------------------- tela 4 · Quem não usa
@@ -771,7 +773,7 @@ texto(p, "t6_sint", 57, 840, 1100, 80, [("A IA se espalha rápido, mas alcança 
 rotulo(p, "t6_prox_rot", 1250, 805, "PRÓXIMOS PASSOS", w=610)
 texto(p, "t6_prox", 1250, 840, 610, 90, [("Medir o avanço entre pessoas com a próxima TIC Domicílios; modelos de IA mais usados; "
                                            "resposta do Cetic sobre os fatores de variância.", T_RESSALVA, TINTA, False)])
-texto(p, "t6_nota", 57, 950, 1800, 36, [("Estimativas com margem de 95%, exceto a Microsoft (telemetria). São associações, não causas.", T_GRANDE, TINTA2, False)], fixo=True)
+texto(p, "t6_nota", 57, 950, 1800, 36, [("Estimativas com margem de 95%, exceto a Microsoft (telemetria). São associações, não causas.", T_NOTA, TINTA2, False)], fixo=True)  # 14pt como os avisos
 
 # ---------------------------------------------------------------- dica de ferramenta: quem não usa, por idade
 p = "dicaidade"

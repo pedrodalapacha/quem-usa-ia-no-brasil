@@ -3,10 +3,10 @@
   "name": "t3_ctx_txt",
   "position": {
     "x": 58,
-    "y": 760,
+    "y": 742,
     "z": 1500,
     "width": 540,
-    "height": 100,
+    "height": 72,
     "tabOrder": 1500
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "dos usuários de internet usaram IA nos últimos 3 meses, Brasil, 2025 (±2,1 pontos; n = 18.045 entrevistados).",
+                    "value": "dos usuários de internet usaram IA nos últimos 3 meses (2025, ±2,1; n = 18.045).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "18pt",

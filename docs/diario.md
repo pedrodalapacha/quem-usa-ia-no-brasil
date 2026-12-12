@@ -381,3 +381,15 @@
 - Modelo igual ao salvo, exceto a dica de "Composição"; "Uso de IA no 2º tri. de 2026" com `0.0"%"`.
 - `validate`: 0 erros e 30 avisos de altura (sem barra de rolagem nos prints).
 - Prints das 6 telas depois da recarga no Desktop.
+
+## 12/12/2026 — Revisão final das telas 3 e 6
+
+**O que foi feito**
+- Tela 3: "+28,0" e "32,5%" alinhados à esquerda (x = 57,5), como na tela 5.
+- Tela 3: texto do contexto encurtado para "dos usuários de internet usaram IA nos últimos 3 meses (2025, ±2,1; n = 18.045)."; o bloco do 32,5% subiu 8 px e o aviso ficou a ~11 px do texto (medido no print). As caixas se sobrepõem só pela margem interna.
+- Tela 6: a nota "Estimativas com margem de 95%…" em 14 pt e malva, como os avisos.
+
+**Como verificar**
+- `validate`: 0 erros e 30 avisos de altura.
+- Print da tela 3: o aviso aparece inteiro, em 4 linhas, começando por "Associação, não causa."
+- `pages.json` com a página ativa na tela 1.
