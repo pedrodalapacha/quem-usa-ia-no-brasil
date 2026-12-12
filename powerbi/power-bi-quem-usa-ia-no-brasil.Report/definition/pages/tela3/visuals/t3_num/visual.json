@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t3_num",
   "position": {
-    "x": 57,
+    "x": 140,
     "y": 360,
     "z": 1000,
-    "width": 560,
+    "width": 374,
     "height": 122,
     "tabOrder": 1000
   },

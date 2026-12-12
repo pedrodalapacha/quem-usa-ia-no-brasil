@@ -6,7 +6,7 @@
     "y": 395,
     "z": 1900,
     "width": 1110,
-    "height": 440,
+    "height": 602.5,
     "tabOrder": 1900
   },
   "visual": {
@@ -145,6 +145,47 @@
               }
             ]
           }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6C4CF0'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Efeitos"
+                          }
+                        },
+                        "Property": "rotulo"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'60 anos ou mais × 25 a 34'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
         }
       ],
       "labels": [
@@ -171,7 +212,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "15D"
+                  "Value": "16D"
                 }
               }
             }
@@ -202,7 +243,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "18D"
                 }
               }
             },

@@ -98,7 +98,7 @@
     },
     {
       "source": "t3_barras",
-      "target": "t3_nota",
+      "target": "t3_aviso",
       "type": "NoFilter"
     }
   ]

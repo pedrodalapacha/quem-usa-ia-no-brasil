@@ -6,7 +6,7 @@
     "y": 317,
     "z": 1100,
     "width": 1225,
-    "height": 44,
+    "height": 49,
     "tabOrder": 1100
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Avança, e acima da média mundial.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "17pt",
+                      "fontSize": "20pt",
                       "color": "#3D1C5C",
                       "fontWeight": "bold"
                     }

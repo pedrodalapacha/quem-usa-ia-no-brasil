@@ -6,7 +6,7 @@
     "y": 712,
     "z": 2000,
     "width": 1140,
-    "height": 60,
+    "height": 85,
     "tabOrder": 2000
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Um mede pessoas por telemetria; o outro, empresas por entrevista, com uma pergunta feita só a quem tem área ou especialista de TI. Os dois crescem, mas um número não é \"maior\" que o outro.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "16pt",
+                      "fontSize": "18pt",
                       "color": "#3D1C5C"
                     }
                   }

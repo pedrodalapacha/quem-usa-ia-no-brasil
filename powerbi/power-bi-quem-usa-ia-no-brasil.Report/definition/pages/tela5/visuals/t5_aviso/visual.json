@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-  "name": "t5_leg",
+  "name": "t5_aviso",
   "position": {
-    "x": 710,
-    "y": 352,
-    "z": 2300,
-    "width": 1150,
-    "height": 35,
-    "tabOrder": 2300
+    "x": 57.5,
+    "y": 905,
+    "z": 2400,
+    "width": 545,
+    "height": 90,
+    "tabOrder": 2400
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Variação conclusiva em roxo; dentro da margem em malva. Barra roxa: a maior de cada recorte.",
+                    "value": "Roxo: variação maior que a margem. Fonte: TIC Empresas 2024 e 2025, Cetic.br/NIC.br (CC BY 4.0). Cálculos de Pedro Christo Reis.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",

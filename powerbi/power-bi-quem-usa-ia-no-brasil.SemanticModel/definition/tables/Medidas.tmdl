@@ -72,7 +72,7 @@ table Medidas
 	measure 'Empresas na amostra em 2025' = IF(NOT ISBLANK(SELECTEDVALUE(Empresas[rotulo])), MAX(Empresas[n_2025]))
 		formatString: #,0
 
-	measure 'Composição' = IF(SELECTEDVALUE(Empresas[rotulo]) = "Serviços (3 setores)", "Transporte; imobiliárias, profissionais e administrativas; artes e outros serviços (valores de cada um na nota abaixo do gráfico)")
+	measure 'Composição' = IF(SELECTEDVALUE(Empresas[rotulo]) = "Serviços (3 setores)", "Transporte 16,5%; imobiliárias, profissionais e administrativas 24,3%; artes e outros serviços 18,7% (dado publicado pelo Cetic, 2025).")
 
 	measure 'Cor barra T5' = IF(SELECTEDVALUE(Empresas[rotulo]) IN {"Informação e comunicação", "250 pessoas ou mais", "Norte"}, "#6C4CF0", "#A8A3BE")
 

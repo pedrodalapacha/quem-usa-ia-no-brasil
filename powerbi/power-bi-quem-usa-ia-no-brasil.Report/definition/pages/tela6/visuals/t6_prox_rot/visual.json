@@ -22,8 +22,8 @@
                     "value": "PRÓXIMOS PASSOS",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "14pt",
-                      "color": "#84618F",
+                      "fontSize": "16pt",
+                      "color": "#3D1C5C",
                       "fontWeight": "bold"
                     }
                   }

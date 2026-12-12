@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t6_r1",
   "position": {
-    "x": 57,
-    "y": 543,
+    "x": 57.5,
+    "y": 542.5,
     "z": 1500,
     "width": 560,
-    "height": 35,
+    "height": 50,
     "tabOrder": 1500
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Pessoas · tela 3 · estimativa (2025)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "16pt",
+                      "fontSize": "20pt",
                       "color": "#84618F"
                     }
                   }

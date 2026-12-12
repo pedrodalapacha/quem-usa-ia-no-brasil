@@ -36,6 +36,13 @@ python -m venv .venv
   ```
   Para desfazer (por exemplo, se o parâmetro precisar mudar no repositório), use `--no-skip-worktree`.
 
+## Método
+Notas de método que ficavam embaixo dos gráficos do painel e saíram das telas para deixá-las mais enxutas (12/12/2026). O texto é o mesmo das notas.
+- **Mundo (tela 2).** O valor "Mundo" (barra coral) é o do relatório, ponderado pela população de 15 a 64 anos; a média simples dos 147 países seria 19,9%. "América Latina" são os 19 países de língua espanhola ou portuguesa do arquivo. A telemetria mede o uso dos produtos da Microsoft e não se compara com pesquisas como a TIC.
+- **Quem usa (tela 3).** Com o resto do perfil igual, sem diferença conclusiva: sexo, região e cor ou raça (sem ajuste, pessoas pretas e pardas usam menos; a diferença acompanha classe, escolaridade e área, que também são desigualdades raciais). Só aparecem efeitos significativos após correção de Holm (17 testes); os intervalos de 95% e os percentuais sem ajuste estão na dica de cada barra. Associação, não causa. O modelo usa 16 anos ou mais; o pré-registrado, com 10 a 15 anos, está no [notebook 03](notebooks/03_quem_usa_no_brasil.ipynb).
+- **Quem não usa (tela 4).** Todos os valores da tela passam na regra do projeto (n ≥ 300 e margem ≤ ±7,5 pontos). Na dica de cada barra: margem, definição e o valor entre quem trabalha (inclui autônomos e empregadores). A base não identifica o motivo principal, e pode haver tendência a responder "sim" a vários itens.
+- **Empresas (tela 5).** Nos rótulos, variação conclusiva em roxo e dentro da margem em malva; a barra roxa é a maior de cada recorte. Variação conclusiva: maior que a margem da diferença, √(m₂₀₂₄² + m₂₀₂₅²). Construção (+5,2 contra ±4,6) é a variação conclusiva mais perto da margem. Serviços (3 setores): sem conclusão sobre eles; dado publicado pelo Cetic, sem reprodução (2025): transporte 16,5%; imobiliárias, profissionais e administrativas 24,3%; artes e outros serviços 18,7%.
+
 ## Próximos passos
 - **Modelos de IA mais usados:** fica fora deste painel.
 - **Avanço entre as pessoas:** a TIC Domicílios tem um só ano com a pergunta de IA; a próxima edição permite medir o crescimento.

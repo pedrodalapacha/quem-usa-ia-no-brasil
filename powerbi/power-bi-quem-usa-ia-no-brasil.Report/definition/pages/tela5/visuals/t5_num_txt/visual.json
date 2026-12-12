@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t5_num_txt",
   "position": {
-    "x": 57,
-    "y": 485,
+    "x": 57.5,
+    "y": 500,
     "z": 1300,
     "width": 540,
-    "height": 90,
+    "height": 65,
     "tabOrder": 1300
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "usaram IA em 2025 (±3,8).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "16pt",
+                      "fontSize": "20pt",
                       "color": "#3D1C5C"
                     }
                   }

@@ -6,7 +6,7 @@
     "y": 540,
     "z": 1600,
     "width": 520,
-    "height": 60,
+    "height": 95,
     "tabOrder": 1600
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "% das empresas (10+ pessoas); pergunta só a empresas com TI. Pesquisa amostral (n = 4.171 empresas em 2025).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "14pt",
+                      "fontSize": "16pt",
                       "color": "#84618F"
                     }
                   }

@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t5_fatos_rot",
   "position": {
-    "x": 57,
-    "y": 615,
+    "x": 58,
+    "y": 610,
     "z": 1500,
     "width": 520,
     "height": 36,
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "16pt",
-                      "color": "#84618F",
+                      "color": "#3D1C5C",
                       "fontWeight": "bold"
                     }
                   }

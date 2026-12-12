@@ -6,7 +6,7 @@
     "y": 477,
     "z": 1600,
     "width": 1225,
-    "height": 44,
+    "height": 49,
     "tabOrder": 1600
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Desigual: escolaridade e idade pesam mais.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "17pt",
+                      "fontSize": "20pt",
                       "color": "#3D1C5C",
                       "fontWeight": "bold"
                     }

@@ -1,5 +1,5 @@
 {
-  "name": "Ipe-5b0f3131.json",
+  "name": "Ipe-bf135320.json",
   "dataColors": [
     "#6C4CF0",
     "#A8A3BE",
@@ -90,7 +90,7 @@
         ],
         "labels": [
           {
-            "fontSize": 15,
+            "fontSize": 16,
             "color": {
               "solid": {
                 "color": "#3D1C5C"

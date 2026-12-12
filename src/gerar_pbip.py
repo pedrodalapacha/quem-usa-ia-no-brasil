@@ -17,13 +17,13 @@ RP = BASE / f"{NOME}.Report"
 DEF = RP / "definition"
 
 # Paleta Ipê quente (aprovada em 11/12/2026 a partir da prévia da tela 2)
-TINTA = "#3D1C5C"     # ameixa: título (linha 1), números de apoio e corpo
-TINTA2 = "#84618F"    # malva: subtítulos, rótulos de seção, notas e fontes
+TINTA = "#3D1C5C"     # ameixa: título (linha 1), rótulos de seção (ajuste do Pedro, 12/12/2026), números de apoio e corpo
+TINTA2 = "#84618F"    # malva: subtítulos, notas e fontes
 FILETE = TINTA2       # filetes na mesma malva
 PLANO = "#FFFAF3"     # fundo: tom quase branco derivado de #FFDBAE
 DESTAQUE = "#6C4CF0"  # Ipê-roxo: 2ª linha do título, número grande, barras e rótulos que provam o título, texto dos links
 NEBLINA = "#A8A3BE"   # barras comuns
-CORAL = "#E8694A"     # só marca de referência: a barra "Mundo" da tela 2 (3:1 sobre o fundo)
+CORAL = "#E8694A"     # só marca de referência: a barra "Mundo" da tela 2, pela medida "Cor Mundo" (3:1 sobre o fundo); nunca em texto
 PESSEGO = "#FFC08A"   # só o sublinhado dos links
 SO_MARCA = {NEBLINA, CORAL, PESSEGO}  # cores que nunca vão em texto
 # fontes no formato que o Power BI grava, com a lista de reserva (sem ela o cartão cai numa fonte serifada)
@@ -32,13 +32,17 @@ FONTE_NUMERO = "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-ser
 PASTA_PADRAO = r"C:\quem-usa-ia-no-brasil\data\marts" + "\\"  # exemplo neutro; cada um ajusta o parâmetro
 H9 = "% das empresas (10+ pessoas); pergunta só a empresas com TI"
 
-# Tipografia por tipo de texto (pt), ajustada à mão pelo Pedro no Desktop em 11/12/2026 e vale para todas as telas.
-T_SUB = 16      # subtítulo
+# Tipografia por tipo de texto (pt), ajustada à mão pelo Pedro no Desktop em 11/12 e 12/12/2026.
+T_SUB = 20      # subtítulo (telas 2 a 6; a tela 1 usa T_SUB1)
+T_SUB1 = 18     # subtítulo da tela 1
 T_ROT = 16      # rótulo de seção (BRASIL, 2º TRI. DE 2026; FATOS DE APOIO...)
 T_CORPO = 16    # texto de apoio do número grande, textos dos fatos, itens do índice
-T_NOTA = 14     # notas, fontes, ressalvas, legendas e dicas de uso (sempre em TINTA2)
+T_GRANDE = 20   # títulos dos gráficos, textos dos fatos da tela 5, títulos e rótulos da tela 6
+T_MEDIO = 18    # textos de apoio maiores (tela 1, contexto da tela 3, linhas da tela 6)
+T_NOTA = 14     # fontes e dicas de uso (sempre em TINTA2)
+T_RESSALVA = 16 # ressalvas da tela 1, dica do seletor e próximos passos (eram T_NOTA; o Pedro subiu para 16)
 T_EIXO = 16     # nomes no eixo dos gráficos e itens do seletor
-T_DADOS = 15    # rótulos de dados dos gráficos
+T_DADOS = 16    # rótulos de dados dos gráficos
 
 
 def contraste(c1, c2):
@@ -79,25 +83,41 @@ POSICAO_MANUAL = {
     "t2_rot": {"x": 57.5, "y": 257.5}, "t2_num": {"x": 57.5, "y": 295}, "t2_num_txt": {"x": 57.5, "y": 452.5},
     "t2_f1": {"x": 57.5, "y": 537.5}, "t2_fatos_rot": {"x": 57.5, "y": 570}, "t2_fato1": {"x": 57.5, "y": 610},
     "t2_fato1_txt": {"x": 57.5, "y": 670}, "t2_f2": {"x": 57.5, "y": 735}, "t2_fato2": {"x": 57.5, "y": 767.5},
-    "t2_fato2_txt": {"x": 57.5, "y": 847.5}, "t2_graf_rot": {"y": 252.5}, "t2_barras": {"y": 295, "height": 585},
-    "t2_nota": {"y": 897.5},
-    "t3_ctx_num": {"x": 57.5, "y": 697.5}, "t3_ctx_txt": {"x": 57.5, "y": 785}, "t3_nota": {"y": 865, "height": 132.5},
+    "t2_graf_rot": {"y": 252.5},
     "t4_f1": {"x": 57.5, "y": 560}, "t4_fatos_rot": {"x": 57.5, "y": 585},
     "t4_fato1_txt": {"x": 262.5, "y": 635, "height": 75},
     "t4_fato3": {"x": 42.5, "y": 797.5, "width": 202.5, "height": 57.5},
     "t4_fato3_txt": {"x": 262.5, "y": 797.5, "width": 340, "height": 115},
     "t5_seg": {"x": 45, "y": 207.5, "width": 380, "height": 77.5}, "t5_seg_txt": {"y": 230},
-    "t5_num": {"x": 57.5, "y": 350}, "t5_f2": {"x": 57.5, "y": 740}, "t5_fato2": {"x": 57.5, "y": 755},
-    "t5_nota": {"y": 860},
 }
 # Correções depois do ajuste manual: com notas a 14pt, as caixas abaixo tinham barra de rolagem.
 POSICAO_MANUAL.update({
     "t1_fonte": {"y": 870, "height": 100},
-    "t2_fato2_txt": {"x": 57.5, "y": 847.5, "height": 75},
-    "t2_barras": {"y": 295, "height": 565}, "t2_nota": {"y": 865, "height": 130},
-    "t3_barras": {"height": 440}, "t3_nota": {"y": 840, "height": 157},
-    "t4_barras": {"height": 490}, "t4_nota": {"y": 865, "height": 130},
-    "t5_barras": {"height": 440}, "t5_nota": {"y": 838, "height": 158},
+})
+# Segundo ajuste manual do Pedro no Desktop (12/12/2026): gráficos maiores (as notas embaixo saíram),
+# números e fatos reposicionados.
+POSICAO_MANUAL.update({
+    "t1_rot0": {"x": 57.5, "height": 35},
+    "t2_barras": {"x": 672.5, "y": 295, "width": 1187.5, "height": 702.5},
+    "t2_fato2_txt": {"x": 58, "y": 828, "height": 75},
+    "t3_barras": {"height": 602.5},
+    "t3_num": {"x": 140, "width": 374},
+    "t3_ctx_num": {"x": 230, "y": 680, "width": 174, "height": 82},
+    "t3_ctx_txt": {"x": 58, "y": 760, "height": 100},  # 20px acima do ajuste do Pedro, para caber o aviso de 4 linhas
+    "t4_barras": {"width": 1142.5, "height": 627.5},
+    "t4_fato1": {"x": 58, "y": 636}, "t4_fato2": {"x": 58},
+    "t5_barras": {"y": 370, "height": 628},
+    # tela 5: alturas do ajuste do Pedro, coluna esquerda alinhada à esquerda como nas telas 2 e 4 (pedido de 12/12/2026)
+    "t5_num": {"x": 57.5, "y": 370, "width": 560, "height": 122.5},
+    "t5_num_txt": {"x": 57.5, "y": 500, "width": 540, "height": 65},
+    "t5_f1": {"x": 58, "y": 588}, "t5_fatos_rot": {"x": 58, "y": 610},
+    "t5_fato1": {"x": 57.5, "y": 655, "width": 520, "height": 57.5},
+    "t5_fato1_txt": {"x": 57.5, "y": 712.5, "width": 540, "height": 45},
+    "t5_f2": {"x": 57.5, "y": 767.5},
+    "t5_fato2": {"x": 57.5, "y": 795, "width": 520, "height": 60},
+    "t5_fato2_txt": {"x": 57.5, "y": 850, "width": 540, "height": 48},
+    "t6_r0": {"x": 57.5, "y": 382.5, "height": 50}, "t6_r1": {"x": 57.5, "y": 542.5, "height": 50},
+    "t6_r2": {"x": 57.5, "y": 702.5, "height": 50},
 })
 
 # =====================================================================
@@ -330,7 +350,7 @@ MEDIDAS += [
     ("Em 2024", "IF(NOT ISBLANK(SELECTEDVALUE(Empresas[rotulo])), MAX(Empresas[p_2024]))", P),
     ("Margem em 2025", "IF(NOT ISBLANK(SELECTEDVALUE(Empresas[rotulo])), MAX(Empresas[m_2025]))", '"±"0.0'),
     ("Empresas na amostra em 2025", "IF(NOT ISBLANK(SELECTEDVALUE(Empresas[rotulo])), MAX(Empresas[n_2025]))", "#,0"),
-    ("Composição", 'IF(SELECTEDVALUE(Empresas[rotulo]) = "Serviços (3 setores)", "Transporte; imobiliárias, profissionais e administrativas; artes e outros serviços (valores de cada um na nota abaixo do gráfico)")', None),
+    ("Composição", 'IF(SELECTEDVALUE(Empresas[rotulo]) = "Serviços (3 setores)", "Transporte 16,5%; imobiliárias, profissionais e administrativas 24,3%; artes e outros serviços 18,7% (dado publicado pelo Cetic, 2025).")', None),
     # roxo: a maior barra de cada recorte (setor, porte e região), como o Pedro marcou à mão
     ("Cor barra T5", f'IF(SELECTEDVALUE(Empresas[rotulo]) IN {{"Informação e comunicação", "250 pessoas ou mais", "Norte"}}, "{DESTAQUE}", "{NEBLINA}")', None),
     # variação conclusiva (inclusive Construção, no limite) em roxo; dentro da margem em malva (cores de texto, passam na regra)
@@ -473,9 +493,10 @@ def cartao(pagina, nome, x, y, w, h, nome_medida, tam, c, dica_pagina=None):
 
 
 def barras(pagina, nome, x, y, w, h, cat, valor, cor_medida, dicas=(), ordenar_por=None, desc=False,
-           cor_rotulo=None, parametro=None, tam_eixo=T_EIXO):
+           cor_rotulo=None, parametro=None, tam_eixo=T_EIXO, destaques=()):
     """Gráfico de barras horizontais. cat: um campo, ou a lista de campos de um parâmetro de campo
-    (então `parametro` é a coluna visível do parâmetro). cor_rotulo: medida com a cor de cada rótulo."""
+    (então `parametro` é a coluna visível do parâmetro). cor_rotulo: medida com a cor de cada rótulo.
+    destaques: (entidade, coluna, valor, cor) que pintam uma barra por cima da medida de cor."""
     campos = cat if isinstance(cat, list) else [cat]
     categoria = {"projections": [proj(c) for c in campos]}
     if parametro is not None:
@@ -486,14 +507,21 @@ def barras(pagina, nome, x, y, w, h, cat, valor, cor_medida, dicas=(), ordenar_p
     if ordenar_por is not None:
         qs["sortDefinition"] = {"sort": [{"field": ordenar_por, "direction": "Descending" if desc else "Ascending"}], "isDefaultSort": True}
     rotulos = [{"properties": {"show": L("true"), "color": cor(TINTA), "fontSize": L(f"{T_DADOS}D")}}]
-    if cor_rotulo:
+    if cor_rotulo:  # a cor vem da medida; sem cor fixa no item geral (como o Desktop grava)
+        del rotulos[0]["properties"]["color"]
         rotulos.append({"properties": {"color": {"solid": {"color": {"expr": medida(cor_rotulo)}}}},
                         "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}})
+    pontos = [{"properties": {"fill": {"solid": {"color": {"expr": medida(cor_medida)}}}},
+               "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}]
+    for ent, col, val, c in destaques:
+        assert c.upper() != CORAL, f"coral só na barra Mundo da tela 2 (medida Cor Mundo), não em {nome}"
+        pontos.append({"properties": {"fill": cor(c)},
+                       "selector": {"data": [{"scopeId": {"Comparison": {
+                           "ComparisonKind": 0, "Left": coluna(ent, col), "Right": {"Literal": {"Value": f"'{val}'"}}}}}]}})
     add(pagina, nome, x, y, w, h,
         {"visualType": "barChart", "query": qs,
          "objects": {
-             "dataPoint": [{"properties": {"fill": {"solid": {"color": {"expr": medida(cor_medida)}}}},
-                            "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}],
+             "dataPoint": pontos,
              "labels": rotulos,
              "categoryAxis": [{"properties": {"show": L("true"), "labelColor": cor(TINTA), "fontSize": L(f"{tam_eixo}D"), "showAxisTitle": L("false")}}],
              "valueAxis": [{"properties": {"show": L("false"), "gridlineShow": L("false"), "showAxisTitle": L("false")}}],
@@ -553,11 +581,11 @@ def botao_proxima(pagina, nome, rotulo, destino, url=None, x=1560, w=303):
     filete(pagina, f"{nome}_sub", x + w - FOLGA_BOTAO - larg, 1050, larg, 3, PESSEGO)
 
 
-def moldura(p, n, l1, l2, sub, rodape, proxima, link=None):
+def moldura(p, n, l1, l2, sub, rodape, proxima, link=None, tam_sub=T_SUB):
     """Título em duas linhas, subtítulo, filetes e rodapé-ponte (link: URL do rodapé, se houver)."""
     texto(p, f"{p}_titulo1", 45, 25, 1830, 60, [(l1, 28, TINTA, True)])
     texto(p, f"{p}_titulo2", 45, 87, 1830, 60, [(l2, 28, DESTAQUE, True)])
-    texto(p, f"{p}_subtitulo", 45, 150, 1830, 38, [(sub, T_SUB, TINTA2, False)], fixo=True)
+    texto(p, f"{p}_subtitulo", 45, 150, 1830, 38, [(sub, tam_sub, TINTA2, False)], fixo=True)
     vagas[p] = vagas.get(p, 0) + 1  # camada do antigo indicador "x de 6"
     filete(p, f"{p}_filete_topo", 57, 284, 1806)
     filete(p, f"{p}_filete_rodape", 57, 998, 1806)
@@ -569,7 +597,12 @@ def moldura(p, n, l1, l2, sub, rodape, proxima, link=None):
 
 
 def rotulo(p, nome, x, y, txt, w=520, tam=T_ROT):
-    texto(p, nome, x, y, w, 36, [(txt, tam, TINTA2, True)], fixo=True)
+    texto(p, nome, x, y, w, 36, [(txt, tam, TINTA, True)], fixo=True)
+
+
+def aviso(p, nome, x, y, h, txt):
+    """Linha curta de aviso (fonte, licença, ressalva) no pé da coluna esquerda, em malva."""
+    texto(p, nome, x, y, 545, h, [(txt, T_NOTA, TINTA2, False)], fixo=True)
 
 
 FONTE_TIC = "Fonte: dados de TIC Domicílios 2025, Cetic.br/NIC.br (CC BY 4.0). Cálculos de Pedro Christo Reis. Margens com 200 pesos de réplica."
@@ -581,7 +614,7 @@ FONTE_MS = "Fonte: Microsoft AI Diffusion Report, atualização do 2º trimestre
 p = "tela1"
 moldura(p, 1, "Em um ano, o uso de IA cresceu no Brasil", "entre as pessoas e nas empresas.",
         "Cada número na sua fonte: as duas medem coisas diferentes e não se comparam entre si.",
-        "Primeiro, o Brasil no mundo: onde estamos?", ("Mundo", "tela2"))
+        "Primeiro, o Brasil no mundo: onde estamos?", ("Mundo", "tela2"), tam_sub=T_SUB1)
 for i, (rot, num, txt, ress) in enumerate([
         ("PESSOAS · MICROSOFT", "15,6% → 20,2%", "das pessoas de 15 a 64 anos usaram IA, de meados de 2025 a meados de 2026.",
          "Estimativa da Microsoft a partir do uso dos seus produtos (telemetria), não de pesquisa: não tem margem de erro."),
@@ -591,13 +624,14 @@ for i, (rot, num, txt, ress) in enumerate([
     rotulo(p, f"t1_rot{i}", x, 315, rot)
     texto(p, f"t1_num{i}", x, 360, 560, 90, [(num, 44, DESTAQUE, True)])
     texto(p, f"t1_txt{i}", x, 460, 520, 60, [(txt, T_CORPO, TINTA, False)])
-    texto(p, f"t1_ress{i}", x, 540, 520, 60, [(ress, T_NOTA, TINTA2, False)])
+    # a 16pt a ressalva ocupa 3 linhas: 60px cortavam a última (barra de rolagem no print de 12/12/2026)
+    texto(p, f"t1_ress{i}", x, 540, 520, 95, [(ress, T_RESSALVA, TINTA2, False)], fixo=True)
 filete(p, "t1_vert1", 627, 324, 2, 300)
 filete(p, "t1_f1", 57, 650, 1140)
 rotulo(p, "t1_comp_rot", 57, 672, "POR QUE NÃO COMPARAR OS DOIS", w=1100)
-texto(p, "t1_comp", 57, 712, 1140, 60, [(
+texto(p, "t1_comp", 57, 712, 1140, 85, [(  # 85px: duas linhas a 18pt sem barra de rolagem
     "Um mede pessoas por telemetria; o outro, empresas por entrevista, com uma pergunta feita só a quem tem área ou "
-    "especialista de TI. Os dois crescem, mas um número não é \"maior\" que o outro.", T_CORPO, TINTA, False)])
+    "especialista de TI. Os dois crescem, mas um número não é \"maior\" que o outro.", T_MEDIO, TINTA, False)], fixo=True)
 texto(p, "t1_fonte", 57, 905, 1140, 70, [(FONTE_MS, T_NOTA, TINTA2, False), None, (FONTE_EMP, T_NOTA, TINTA2, False)])
 filete(p, "t1_vert2", 1240, 324, 2, 640)
 texto(p, "t1_resp_rot", 1290, 315, 570, 32, [("O que este painel responde", 16, TINTA, True)])
@@ -630,11 +664,11 @@ filete(p, "t2_vert", 643, 324, 2, 572)
 texto(p, "t2_graf_rot", 710, 315, 1150, 32, [("América Latina e mundo, 2º trimestre de 2026 (%)", 16, TINTA, True)])
 barras(p, "t2_barras", 710, 355, 1110, 525, coluna("Mundo", "economia_pt"), "Uso de IA no 2º tri. de 2026", "Cor Mundo",
        dicas=("Em meados de 2025", "Posição entre 147 economias"), ordenar_por=medida("Uso de IA no 2º tri. de 2026"),
-       desc=True)
-texto(p, "t2_nota", 710, 890, 1150, 100, [
-    ("Mundo (barra coral): valor do relatório, ponderado pela população de 15 a 64 anos; a média simples dos 147 países seria 19,9%. "
-     "América Latina: os 19 países de língua espanhola ou portuguesa do arquivo. A telemetria mede o uso dos produtos da Microsoft "
-     "e não se compara com pesquisas como a TIC.", T_NOTA, TINTA2, False), None, (FONTE_MS, T_NOTA, TINTA2, False)])
+       desc=True, tam_eixo=18)
+# a nota embaixo do gráfico saiu no ajuste do Pedro (12/12/2026); a explicação foi para o README, seção Método.
+# Ficam na tela, numa linha curta no pé da coluna esquerda, os avisos que não podem sair (aprovados em 12/12/2026).
+aviso(p, "t2_aviso", 57.5, 915, 80, "Fonte: Microsoft AI Diffusion Report, 2º tri. de 2026 (licença MIT). "
+      "Telemetria, não pesquisa: não se compara com a TIC.")
 
 # ---------------------------------------------------------------- tela 3 · Quem usa
 p = "tela3"
@@ -646,19 +680,18 @@ texto(p, "t3_num", 57, 360, 560, 120, [("+28,0", 66, DESTAQUE, True)])
 texto(p, "t3_num_txt", 57, 490, 540, 90, [("pontos na chance de usar IA, entre pessoas de mesma idade, classe, área, região, sexo e cor ou raça.", T_CORPO, TINTA, False)])
 filete(p, "t3_f1", 57, 621, 519)
 rotulo(p, "t3_ctx_rot", 57, 645, "CONTEXTO")
-texto(p, "t3_ctx_num", 57, 685, 520, 59, [("32,5%", 32, TINTA, True)], fixo=True)
-texto(p, "t3_ctx_txt", 57, 740, 540, 80, [("dos usuários de internet usaram IA nos últimos 3 meses, Brasil, 2025 (±2,1 pontos; n = 18.045 entrevistados).", T_CORPO, TINTA, False)])
+texto(p, "t3_ctx_num", 57, 685, 520, 59, [("32,5%", 44, TINTA, True)], fixo=True)  # 44pt: ajuste do Pedro
+texto(p, "t3_ctx_txt", 57, 740, 540, 80, [("dos usuários de internet usaram IA nos últimos 3 meses, Brasil, 2025 (±2,1 pontos; n = 18.045 entrevistados).", T_MEDIO, TINTA, False)])
 filete(p, "t3_vert", 643, 324, 2, 572)
-texto(p, "t3_graf_rot", 710, 315, 1150, 32, [("Efeitos conclusivos, em pontos percentuais", 16, TINTA, True)])
-texto(p, "t3_eixo", 710, 360, 1110, 36, [("←  menos uso   |   mais uso  →", T_CORPO, TINTA2, False)], alinhar="center", fixo=True)
+texto(p, "t3_graf_rot", 710, 315, 1150, 32, [("Efeitos conclusivos, em pontos percentuais", T_GRANDE, TINTA, True)])
+texto(p, "t3_eixo", 710, 360, 1110, 36, [("←  menos uso   |   mais uso  →", T_GRANDE, TINTA2, False)], alinhar="center", fixo=True)
 barras(p, "t3_barras", 710, 395, 1110, 480, coluna("Efeitos", "rotulo"), "Efeito", "Cor efeito",
-       dicas=("IC inferior", "IC superior", "Sem ajuste"), ordenar_por=medida("Efeito"), desc=True)
-texto(p, "t3_nota", 710, 880, 1150, 110, [
-    ("Com o resto do perfil igual, sem diferença conclusiva: sexo, região e cor ou raça (sem ajuste, pessoas pretas e pardas usam menos; "
-     "a diferença acompanha classe, escolaridade e área, que também são desigualdades raciais). Só efeitos significativos após correção "
-     "de Holm (17 testes); intervalos de 95% e percentuais sem ajuste na dica de cada barra. Associação, não causa. "
-     "O modelo usa 16 anos ou mais; o pré-registrado, com 10 a 15 anos, está no notebook.", T_NOTA, TINTA2, False), None,
-    (FONTE_TIC, T_NOTA, TINTA2, False)])
+       dicas=("IC inferior", "IC superior", "Sem ajuste"), ordenar_por=medida("Efeito"), desc=True, tam_eixo=18,
+       destaques=[("Efeitos", "rotulo", "60 anos ou mais × 25 a 34", DESTAQUE)])  # idade também prova o título
+# a nota embaixo do gráfico saiu no ajuste do Pedro (12/12/2026); a explicação foi para o README, seção Método.
+# Ficam na tela, numa linha curta no pé da coluna esquerda, os avisos que não podem sair (aprovados em 12/12/2026).
+aviso(p, "t3_aviso", 57.5, 860, 135, "Associação, não causa. Cor ou raça: sem diferença após o ajuste; sem ajuste, pessoas pretas e "
+      "pardas usam menos. Fonte: TIC Domicílios 2025, Cetic.br/NIC.br (CC BY 4.0). Cálculos de Pedro Christo Reis.")
 
 # ---------------------------------------------------------------- tela 4 · Quem não usa
 p = "tela4"
@@ -679,14 +712,11 @@ filete(p, "t4_f3", 57, 786, 519)
 cartao(p, "t4_fato3", 45, 796, 260, 56, "T4 fato idade", 24, TINTA, dica_pagina="dicaidade")
 texto(p, "t4_fato3_txt", 57, 855, 540, 70, [("citaram só isso: 60 anos ou mais × 25 a 34 (todos que não usam; passe o mouse para ver por idade)", T_CORPO, TINTA, False)])
 filete(p, "t4_vert", 643, 324, 2, 572)
-texto(p, "t4_graf_rot", 710, 315, 1150, 32, [("Quem não usa, dividido pelo que citou (cada pessoa em um grupo; soma 100%)", 16, TINTA, True)])
+texto(p, "t4_graf_rot", 710, 315, 1150, 32, [("Quem não usa, dividido pelo que citou (cada pessoa em um grupo; soma 100%)", T_GRANDE, TINTA, True)])
 barras(p, "t4_barras", 710, 370, 1110, 500, coluna("Barreiras", "categoria"), "Barreira %", "Cor barra T4",
-       dicas=("Margem de erro", "Entre quem trabalha", "Definição"), ordenar_por=coluna("Barreiras", "categoria"))
-texto(p, "t4_nota", 710, 885, 1150, 105, [
-    ("Todos os valores da tela passam na regra do projeto (n ≥ 300 e margem ≤ ±7,5 pontos). Na dica de cada barra: margem, definição e o valor "
-     "entre quem trabalha (inclui autônomos e empregadores). A base não identifica o motivo principal, e pode haver tendência a responder "
-     "\"sim\" a vários itens.", T_NOTA, TINTA2, False), None,
-    (FONTE_TIC, T_NOTA, TINTA2, False)])
+       dicas=("Margem de erro", "Entre quem trabalha", "Definição"), ordenar_por=coluna("Barreiras", "categoria"), tam_eixo=20)
+# a nota embaixo do gráfico saiu no ajuste do Pedro (12/12/2026); a explicação foi para o README, seção Método
+aviso(p, "t4_aviso", 57.5, 920, 75, "Fonte: TIC Domicílios 2025, Cetic.br/NIC.br (CC BY 4.0). Cálculos de Pedro Christo Reis.")
 
 # ---------------------------------------------------------------- tela 5 · Empresas
 p = "tela5"
@@ -694,30 +724,27 @@ moldura(p, 5, "Em um ano, o uso de IA nas empresas subiu de 12,9% para 17,5%.", 
         f"{H9}. Brasil, 2024 e 2025 (n = 4.449 e 4.171).",
         "O que tudo isso diz sobre onde o Brasil está?", ("Conclusão", "tela6"))
 segmentador(p, "t5_seg", 57, 208, 360, 50, "Recorte", "Recorte", "Setor")
-texto(p, "t5_seg_txt", 425, 215, 600, 36, [("← seletor: troca o recorte do gráfico", T_NOTA, TINTA2, False)], fixo=True)
+texto(p, "t5_seg_txt", 425, 215, 600, 36, [("← seletor: troca o recorte do gráfico", T_RESSALVA, TINTA2, False)], fixo=True)
 rotulo(p, "t5_rot", 57, 315, "EMPRESAS COM 250 PESSOAS OU MAIS")
 texto(p, "t5_num", 57, 360, 560, 120, [("49,5%", 66, DESTAQUE, True)])
-texto(p, "t5_num_txt", 57, 485, 540, 90, [("usaram IA em 2025 (±3,8).", T_CORPO, TINTA, False)])
+texto(p, "t5_num_txt", 57, 485, 540, 90, [("usaram IA em 2025 (±3,8).", T_GRANDE, TINTA, False)])
 filete(p, "t5_f1", 57, 600, 519)
 rotulo(p, "t5_fatos_rot", 57, 615, "FATOS DE APOIO")
 texto(p, "t5_fato1", 57, 652, 520, 50, [("14,9%", 26, TINTA, True)])
-texto(p, "t5_fato1_txt", 57, 705, 540, 36, [("empresas de 10 a 49 pessoas, 2025 (±1,9)", T_CORPO, TINTA, False)], fixo=True)
+texto(p, "t5_fato1_txt", 57, 705, 540, 36, [("empresas de 10 a 49 pessoas, 2025 (±1,9)", T_GRANDE, TINTA, False)], fixo=True)
 filete(p, "t5_f2", 57, 748, 519)
 texto(p, "t5_fato2", 57, 762, 520, 50, [("+4,5 ±2,3", 26, TINTA, True)])
-texto(p, "t5_fato2_txt", 57, 815, 540, 36, [("pontos no total, de 2024 a 2025", T_CORPO, TINTA, False)], fixo=True)
+texto(p, "t5_fato2_txt", 57, 815, 540, 36, [("pontos no total, de 2024 a 2025", T_GRANDE, TINTA, False)], fixo=True)
 filete(p, "t5_vert", 643, 324, 2, 572)
-texto(p, "t5_graf_rot", 710, 315, 1150, 32, [("Uso de IA em 2025 e variação desde 2024, em pontos (± margem)", 16, TINTA, True)])
-texto(p, "t5_leg", 710, 352, 1150, 35, [("Variação conclusiva em roxo; dentro da margem em malva. Barra roxa: a maior de cada recorte.", T_NOTA, TINTA2, False)], fixo=True)
+texto(p, "t5_graf_rot", 710, 315, 1150, 32, [("Uso de IA em 2025 e variação desde 2024, em pontos (± margem)", T_GRANDE, TINTA, True)])
+# a legenda de cores e a nota embaixo do gráfico saíram no ajuste do Pedro (12/12/2026); a explicação foi para o README
 barras(p, "t5_barras", 710, 390, 1110, 470,
        [coluna("Empresas", "Setor"), coluna("Empresas", "Porte"), coluna("Empresas", "Região")],
        "Uso de IA em 2025", "Cor barra T5", dicas=("Em 2024", "Margem em 2025", "Empresas na amostra em 2025", "Composição"),
        ordenar_por=medida("Uso de IA em 2025"), desc=True, cor_rotulo="Cor rótulo T5",
        parametro=coluna("Recorte", "Recorte"))
-texto(p, "t5_nota", 710, 870, 1150, 120, [
-    ("Variação conclusiva: maior que a margem da diferença, √(m₂₀₂₄² + m₂₀₂₅²). Construção (+5,2 contra ±4,6) é a variação conclusiva mais perto da margem. "
-     "Serviços (3 setores): sem conclusão sobre eles; dado publicado pelo Cetic, sem reprodução (2025): transporte 16,5%; imobiliárias, "
-     "profissionais e administrativas 24,3%; artes e outros serviços 18,7%.", T_NOTA, TINTA2, False), None,
-    (FONTE_EMP, T_NOTA, TINTA2, False)])
+aviso(p, "t5_aviso", 57.5, 905, 90, "Roxo: variação maior que a margem. Fonte: TIC Empresas 2024 e 2025, Cetic.br/NIC.br "
+      "(CC BY 4.0). Cálculos de Pedro Christo Reis.")
 
 # ---------------------------------------------------------------- tela 6 · Conclusão
 p = "tela6"
@@ -735,16 +762,16 @@ linhas = [("15,6% → 20,2%", "Mundo · tela 2 · estimativa (telemetria)", "Ava
 for i, (num, rot, tit, txt) in enumerate(linhas):
     y = 315 + i * 160
     texto(p, f"t6_v{i}", 57, y, 560, 60, [(num, 34, DESTAQUE, True)])
-    texto(p, f"t6_r{i}", 57, y + 68, 560, 35, [(rot, T_CORPO, TINTA2, False)], fixo=True)
-    texto(p, f"t6_t{i}", 640, y + 2, 1225, 40, [(tit, 17, TINTA, True)])
-    texto(p, f"t6_x{i}", 640, y + 48, 1225, 70, [(txt, T_CORPO, TINTA, False)])
+    texto(p, f"t6_r{i}", 57, y + 68, 560, 35, [(rot, T_GRANDE, TINTA2, False)], fixo=True)
+    texto(p, f"t6_t{i}", 640, y + 2, 1225, 40, [(tit, T_GRANDE, TINTA, True)])
+    texto(p, f"t6_x{i}", 640, y + 48, 1225, 70, [(txt, T_MEDIO, TINTA, False)])
     filete(p, f"t6_f{i}", 57, y + 140, 1806)
 rotulo(p, "t6_sint_rot", 57, 805, "SÍNTESE (OPINIÃO)")
 texto(p, "t6_sint", 57, 840, 1100, 80, [("A IA se espalha rápido, mas alcança mais quem já tem mais escolaridade e as empresas maiores.", 17, TINTA, True)])
-rotulo(p, "t6_prox_rot", 1250, 805, "PRÓXIMOS PASSOS", w=610, tam=T_NOTA)
+rotulo(p, "t6_prox_rot", 1250, 805, "PRÓXIMOS PASSOS", w=610)
 texto(p, "t6_prox", 1250, 840, 610, 90, [("Medir o avanço entre pessoas com a próxima TIC Domicílios; modelos de IA mais usados; "
-                                           "resposta do Cetic sobre os fatores de variância.", T_NOTA, TINTA, False)])
-texto(p, "t6_nota", 57, 950, 1800, 36, [("Estimativas com margem de 95%, exceto a Microsoft (telemetria). São associações, não causas.", T_NOTA, TINTA2, False)], fixo=True)
+                                           "resposta do Cetic sobre os fatores de variância.", T_RESSALVA, TINTA, False)])
+texto(p, "t6_nota", 57, 950, 1800, 36, [("Estimativas com margem de 95%, exceto a Microsoft (telemetria). São associações, não causas.", T_GRANDE, TINTA2, False)], fixo=True)
 
 # ---------------------------------------------------------------- dica de ferramenta: quem não usa, por idade
 p = "dicaidade"
@@ -792,7 +819,10 @@ for pid, (nome, w, h) in paginas_def.items():
     for v in paginas[pid]:
         vd = d / "visuals" / v["name"]
         vd.mkdir()
-        (vd / "visual.json").write_text(json.dumps(v, ensure_ascii=False, indent=2), encoding="utf-8")
+        conteudo = json.dumps(v, ensure_ascii=False, indent=2)
+        # regra: coral só na barra "Mundo" da tela 2, e ela vem da medida "Cor Mundo", nunca de um visual
+        assert CORAL.lower() not in conteudo.lower(), f"coral fora da barra Mundo: {pid}/{v['name']}"
+        (vd / "visual.json").write_text(conteudo, encoding="utf-8")
 (pg / "pages.json").write_text(json.dumps({
     "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
     "pageOrder": list(paginas_def), "activePageName": "tela1"}, ensure_ascii=False, indent=2), encoding="utf-8")

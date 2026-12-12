@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-  "name": "t5_nota",
+  "name": "t4_aviso",
   "position": {
-    "x": 710,
-    "y": 838,
+    "x": 57.5,
+    "y": 920,
     "z": 2500,
-    "width": 1150,
-    "height": 158,
+    "width": 545,
+    "height": 75,
     "tabOrder": 2500
   },
   "visual": {
@@ -19,20 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Variação conclusiva: maior que a margem da diferença, √(m₂₀₂₄² + m₂₀₂₅²). Construção (+5,2 contra ±4,6) é a variação conclusiva mais perto da margem. Serviços (3 setores): sem conclusão sobre eles; dado publicado pelo Cetic, sem reprodução (2025): transporte 16,5%; imobiliárias, profissionais e administrativas 24,3%; artes e outros serviços 18,7%.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "14pt",
-                      "color": "#84618F"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Fonte: dados de TIC Empresas 2024 e 2025, Cetic.br/NIC.br (CC BY 4.0), arquivo tic_empresas_{ano}_pós_cec_base_de_microdados.zip. Cálculos de Pedro Christo Reis. Margens com 200 pesos de réplica.",
+                    "value": "Fonte: TIC Domicílios 2025, Cetic.br/NIC.br (CC BY 4.0). Cálculos de Pedro Christo Reis.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",

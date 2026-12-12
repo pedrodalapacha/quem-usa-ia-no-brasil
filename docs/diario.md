@@ -360,3 +360,24 @@
 - A medida "Uso de IA no 2º tri. de 2026" voltou com `formatString: 0.0"%"`, conferida no TMDL e no modelo aberto.
 - "Cor Mundo" devolve #E8694A para "Mundo" no modelo aberto (consulta DAX).
 - `validate`: 0 erros e 35 avisos de altura, como antes.
+
+## 12/12/2026 — Telas mais enxutas (ajuste do Pedro no Desktop) e avisos curtos
+
+**O que foi feito**
+- O Pedro editou no Desktop e salvou: subtítulos maiores (18 pt na tela 1, 20 pt nas outras), títulos de gráfico em 20 pt, gráficos maiores, rótulos de seção em ameixa e as notas embaixo dos gráficos das telas 2 a 5 removidas (com a legenda de cores da tela 5). Tudo foi levado para o `gerar_pbip.py` e para o tema (rótulos de dados em 16 pt).
+- O texto explicativo das notas removidas foi para o README, na nova seção **Método**, com o texto original.
+- Avisos que não podem sair, aprovados pelo Pedro, voltaram como uma linha curta em malva no pé da coluna esquerda:
+  - tela 2: fonte (licença MIT) e "Telemetria, não pesquisa: não se compara com a TIC.";
+  - tela 3: "Associação, não causa.", cor ou raça (sem diferença após o ajuste; sem ajuste, pessoas pretas e pardas usam menos) e fonte (CC BY 4.0);
+  - tela 4: fonte (CC BY 4.0);
+  - tela 5: "Roxo: variação maior que a margem." e fonte (CC BY 4.0).
+- Dica de "Composição" (Serviços, 3 setores): agora traz os valores publicados pelo Cetic (transporte 16,5%; imobiliárias, profissionais e administrativas 24,3%; artes e outros serviços 18,7%).
+- Cores decididas pelo Pedro: barra "60 anos ou mais" da tela 3 em Ipê-roxo; "58º de 147" e "32,5%" em ameixa. Regra restaurada no gerador: o coral só existe na medida "Cor Mundo"; o gerador para com erro se o coral aparecer em algum visual.
+- Tela 5: números e textos da coluna esquerda alinhados à esquerda, como nas telas 2 e 4.
+- Tela 1: as ressalvas a 16 pt e o texto "Um mede pessoas…" ganharam altura; antes cortavam "não tem margem de erro" e "(n = 4.171 empresas em 2025)".
+
+**Como verificar**
+- Comparação da cópia salva pelo Pedro com o gerado (cor em minúsculas e valores padrão do tema desconsiderados): só as diferenças intencionais acima e a regravação do seletor da tela 5 pelo Desktop.
+- Modelo igual ao salvo, exceto a dica de "Composição"; "Uso de IA no 2º tri. de 2026" com `0.0"%"`.
+- `validate`: 0 erros e 30 avisos de altura (sem barra de rolagem nos prints).
+- Prints das 6 telas depois da recarga no Desktop.

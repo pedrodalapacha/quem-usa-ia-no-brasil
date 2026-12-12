@@ -3,11 +3,11 @@
   "name": "t5_barras",
   "position": {
     "x": 710,
-    "y": 390,
-    "z": 2400,
+    "y": 370,
+    "z": 2300,
     "width": 1110,
-    "height": 440,
-    "tabOrder": 2400
+    "height": 628,
+    "tabOrder": 2300
   },
   "visual": {
     "visualType": "barChart",
@@ -215,21 +215,10 @@
                 }
               }
             },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#3D1C5C'"
-                    }
-                  }
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "15D"
+                  "Value": "16D"
                 }
               }
             }

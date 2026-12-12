@@ -6,7 +6,7 @@
     "y": 315,
     "z": 2300,
     "width": 1150,
-    "height": 43,
+    "height": 49,
     "tabOrder": 2300
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Quem não usa, dividido pelo que citou (cada pessoa em um grupo; soma 100%)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "16pt",
+                      "fontSize": "20pt",
                       "color": "#3D1C5C",
                       "fontWeight": "bold"
                     }

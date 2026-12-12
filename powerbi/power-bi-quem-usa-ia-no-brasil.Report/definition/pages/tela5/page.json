@@ -118,12 +118,7 @@
     },
     {
       "source": "t5_barras",
-      "target": "t5_leg",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t5_barras",
-      "target": "t5_nota",
+      "target": "t5_aviso",
       "type": "NoFilter"
     }
   ]

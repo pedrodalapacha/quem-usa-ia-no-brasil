@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-  "name": "t4_nota",
+  "name": "t2_aviso",
   "position": {
-    "x": 710,
-    "y": 865,
-    "z": 2500,
-    "width": 1150,
-    "height": 130,
-    "tabOrder": 2500
+    "x": 57.5,
+    "y": 915,
+    "z": 2200,
+    "width": 545,
+    "height": 80,
+    "tabOrder": 2200
   },
   "visual": {
     "visualType": "textbox",
@@ -19,20 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Todos os valores da tela passam na regra do projeto (n ≥ 300 e margem ≤ ±7,5 pontos). Na dica de cada barra: margem, definição e o valor entre quem trabalha (inclui autônomos e empregadores). A base não identifica o motivo principal, e pode haver tendência a responder \"sim\" a vários itens.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "14pt",
-                      "color": "#84618F"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Fonte: dados de TIC Domicílios 2025, Cetic.br/NIC.br (CC BY 4.0). Cálculos de Pedro Christo Reis. Margens com 200 pesos de réplica.",
+                    "value": "Fonte: Microsoft AI Diffusion Report, 2º tri. de 2026 (licença MIT). Telemetria, não pesquisa: não se compara com a TIC.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",

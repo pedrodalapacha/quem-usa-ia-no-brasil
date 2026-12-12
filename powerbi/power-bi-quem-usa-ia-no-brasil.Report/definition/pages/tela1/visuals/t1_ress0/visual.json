@@ -6,7 +6,7 @@
     "y": 540,
     "z": 1200,
     "width": 520,
-    "height": 60,
+    "height": 95,
     "tabOrder": 1200
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Estimativa da Microsoft a partir do uso dos seus produtos (telemetria), não de pesquisa: não tem margem de erro.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "14pt",
+                      "fontSize": "16pt",
                       "color": "#84618F"
                     }
                   }

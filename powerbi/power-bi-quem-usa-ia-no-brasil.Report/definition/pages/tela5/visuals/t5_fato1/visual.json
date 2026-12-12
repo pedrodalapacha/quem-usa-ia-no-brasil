@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t5_fato1",
   "position": {
-    "x": 57,
-    "y": 652,
+    "x": 57.5,
+    "y": 655,
     "z": 1600,
     "width": 520,
-    "height": 59,
+    "height": 57.5,
     "tabOrder": 1600
   },
   "visual": {

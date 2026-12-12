@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t5_fato1_txt",
   "position": {
-    "x": 57,
-    "y": 705,
+    "x": 57.5,
+    "y": 712.5,
     "z": 1700,
     "width": 540,
-    "height": 36,
+    "height": 45,
     "tabOrder": 1700
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "empresas de 10 a 49 pessoas, 2025 (±1,9)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "16pt",
+                      "fontSize": "20pt",
                       "color": "#3D1C5C"
                     }
                   }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t2_barras",
   "position": {
-    "x": 710,
+    "x": 672.5,
     "y": 295,
     "z": 2100,
-    "width": 1110,
-    "height": 565,
+    "width": 1187.5,
+    "height": 702.5,
     "tabOrder": 2100
   },
   "visual": {
@@ -157,7 +157,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "15D"
+                  "Value": "16D"
                 }
               }
             }
@@ -188,7 +188,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "18D"
                 }
               }
             },

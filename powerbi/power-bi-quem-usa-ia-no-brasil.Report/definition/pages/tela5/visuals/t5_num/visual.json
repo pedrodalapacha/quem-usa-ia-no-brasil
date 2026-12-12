@@ -3,10 +3,10 @@
   "name": "t5_num",
   "position": {
     "x": 57.5,
-    "y": 350,
+    "y": 370,
     "z": 1200,
     "width": 560,
-    "height": 122,
+    "height": 122.5,
     "tabOrder": 1200
   },
   "visual": {

@@ -123,7 +123,7 @@
     },
     {
       "source": "t4_barras",
-      "target": "t4_nota",
+      "target": "t4_aviso",
       "type": "NoFilter"
     }
   ]

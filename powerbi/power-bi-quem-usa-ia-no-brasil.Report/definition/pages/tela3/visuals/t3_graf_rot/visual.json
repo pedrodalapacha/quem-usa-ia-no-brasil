@@ -6,7 +6,7 @@
     "y": 315,
     "z": 1700,
     "width": 1150,
-    "height": 43,
+    "height": 49,
     "tabOrder": 1700
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Efeitos conclusivos, em pontos percentuais",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "16pt",
+                      "fontSize": "20pt",
                       "color": "#3D1C5C",
                       "fontWeight": "bold"
                     }
