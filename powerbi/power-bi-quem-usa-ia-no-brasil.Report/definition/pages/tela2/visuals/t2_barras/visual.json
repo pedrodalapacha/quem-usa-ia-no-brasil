@@ -3,10 +3,10 @@
   "name": "t2_barras",
   "position": {
     "x": 710,
-    "y": 355,
+    "y": 295,
     "z": 2000,
     "width": 1110,
-    "height": 525,
+    "height": 565,
     "tabOrder": 2000
   },
   "visual": {
@@ -157,7 +157,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "15D"
                 }
               }
             }
@@ -188,7 +188,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "16D"
                 }
               }
             },

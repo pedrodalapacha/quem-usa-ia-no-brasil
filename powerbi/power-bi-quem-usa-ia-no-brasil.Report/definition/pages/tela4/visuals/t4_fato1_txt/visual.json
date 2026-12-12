@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t4_fato1_txt",
   "position": {
-    "x": 262,
-    "y": 640,
+    "x": 262.5,
+    "y": 635,
     "z": 1400,
     "width": 330,
-    "height": 56,
+    "height": 75,
     "tabOrder": 1400
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "citaram não conhecer ou não saber usar",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "16pt",
                       "color": "#1E1E2E"
                     }
                   }

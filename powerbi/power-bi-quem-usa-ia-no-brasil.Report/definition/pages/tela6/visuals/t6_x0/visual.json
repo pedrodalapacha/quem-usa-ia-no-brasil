@@ -4,10 +4,10 @@
   "position": {
     "x": 640,
     "y": 363,
-    "z": 1000,
+    "z": 1100,
     "width": 1225,
     "height": 70,
-    "tabOrder": 1000
+    "tabOrder": 1100
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,7 @@
                     "value": "Pessoas de 15 a 64 anos, de meados de 2025 a meados de 2026. Mundo: 18,8%. Na América Latina, o Brasil fica no meio.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
+                      "fontSize": "16pt",
                       "color": "#1E1E2E"
                     }
                   }

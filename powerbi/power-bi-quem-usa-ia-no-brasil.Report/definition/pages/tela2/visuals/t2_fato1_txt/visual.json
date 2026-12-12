@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t2_fato1_txt",
   "position": {
-    "x": 57,
-    "y": 700,
+    "x": 57.5,
+    "y": 670,
     "z": 1400,
     "width": 520,
     "height": 36,
@@ -22,7 +22,7 @@
                     "value": "economias no ranking mundial",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "16pt",
                       "color": "#1E1E2E"
                     }
                   }

@@ -4,10 +4,10 @@
   "position": {
     "x": 57,
     "y": 703,
-    "z": 1800,
+    "z": 1900,
     "width": 560,
     "height": 35,
-    "tabOrder": 1800
+    "tabOrder": 1900
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,7 @@
                     "value": "Empresas · tela 5 · estimativa",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "16pt",
                       "color": "#5F5A78"
                     }
                   }

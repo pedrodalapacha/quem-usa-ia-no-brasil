@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "20pt",
-                      "color": "#A8A3BE",
+                      "color": "#5F5A78",
                       "fontWeight": "bold"
                     }
                   },
@@ -31,7 +31,7 @@
                     "value": "Mundo",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "14pt",
+                      "fontSize": "16pt",
                       "color": "#1E1E2E",
                       "fontWeight": "bold"
                     }

@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t5_fato2",
   "position": {
-    "x": 57,
-    "y": 762,
+    "x": 57.5,
+    "y": 755,
     "z": 1800,
     "width": 520,
     "height": 59,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "+4,5 ±2,3*",
+                    "value": "+4,5 ±2,3",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "26pt",

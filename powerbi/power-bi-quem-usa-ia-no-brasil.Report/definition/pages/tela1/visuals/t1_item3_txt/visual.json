@@ -4,10 +4,10 @@
   "position": {
     "x": 1330,
     "y": 517,
-    "z": 2600,
+    "z": 2700,
     "width": 530,
     "height": 36,
-    "tabOrder": 2600
+    "tabOrder": 2700
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,7 @@
                     "value": "o que mais pesa entre as pessoas",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "16pt",
                       "color": "#1E1E2E"
                     }
                   }

@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "250 OU MAIS PESSOAS OCUPADAS",
+                    "value": "EMPRESAS COM 250 PESSOAS OU MAIS",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "16pt",
                       "color": "#5F5A78",
                       "fontWeight": "bold"
                     }

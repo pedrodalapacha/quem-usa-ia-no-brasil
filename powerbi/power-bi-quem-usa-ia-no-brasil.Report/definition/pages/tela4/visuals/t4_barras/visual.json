@@ -6,7 +6,7 @@
     "y": 370,
     "z": 2300,
     "width": 1110,
-    "height": 500,
+    "height": 490,
     "tabOrder": 2300
   },
   "visual": {
@@ -171,7 +171,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "15D"
                 }
               }
             }
@@ -202,7 +202,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "16D"
                 }
               }
             },

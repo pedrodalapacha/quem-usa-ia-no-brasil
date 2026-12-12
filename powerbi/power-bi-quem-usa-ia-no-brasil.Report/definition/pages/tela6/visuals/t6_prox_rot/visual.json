@@ -4,10 +4,10 @@
   "position": {
     "x": 1250,
     "y": 805,
-    "z": 2400,
+    "z": 2500,
     "width": 610,
     "height": 36,
-    "tabOrder": 2400
+    "tabOrder": 2500
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,7 @@
                     "value": "PRÓXIMOS PASSOS",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "14pt",
                       "color": "#5F5A78",
                       "fontWeight": "bold"
                     }

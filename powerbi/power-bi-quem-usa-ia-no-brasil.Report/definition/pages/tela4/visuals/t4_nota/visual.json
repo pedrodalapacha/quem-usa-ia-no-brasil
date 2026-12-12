@@ -3,10 +3,10 @@
   "name": "t4_nota",
   "position": {
     "x": 710,
-    "y": 885,
+    "y": 865,
     "z": 2400,
     "width": 1150,
-    "height": 105,
+    "height": 130,
     "tabOrder": 2400
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Todos os valores da tela passam na regra do projeto (n ≥ 300 e margem ≤ ±7,5 pontos). Na dica de cada barra: margem, definição e o valor entre quem trabalha (inclui autônomos e empregadores). A base não identifica o motivo principal, e pode haver tendência a responder \"sim\" a vários itens.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
+                      "fontSize": "14pt",
                       "color": "#5F5A78"
                     }
                   }
@@ -35,7 +35,7 @@
                     "value": "Fonte: dados de TIC Domicílios 2025, Cetic.br/NIC.br (CC BY 4.0). Cálculos de Pedro Christo Reis. Margens com 200 pesos de réplica.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
+                      "fontSize": "14pt",
                       "color": "#5F5A78"
                     }
                   }

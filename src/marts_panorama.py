@@ -64,7 +64,7 @@ ROTULOS = {
     "Artes, cultura, esporte e recreação, outras atividades de serviços": "Artes e outros serviços",
     "De 10 a 49 pessoas ocupadas": "10 a 49 pessoas",
     "De 50 a 249 pessoas ocupadas": "50 a 249 pessoas",
-    "De 250 pessoas ocupadas ou mais": "250 ou mais pessoas",
+    "De 250 pessoas ocupadas ou mais": "250 pessoas ou mais",
 }
 SERVICOS_AGRUPADOS = {"Transporte", "Imobiliárias, profissionais e administrativas", "Artes e outros serviços"}
 

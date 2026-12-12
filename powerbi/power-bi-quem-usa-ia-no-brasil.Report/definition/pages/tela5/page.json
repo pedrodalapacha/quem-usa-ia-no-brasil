@@ -23,11 +23,6 @@
     },
     {
       "source": "t5_barras",
-      "target": "tela5_nav",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t5_barras",
       "target": "tela5_filete_topo",
       "type": "NoFilter"
     },
@@ -104,11 +99,6 @@
     {
       "source": "t5_barras",
       "target": "t5_fato2_txt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t5_barras",
-      "target": "t5_ast",
       "type": "NoFilter"
     },
     {

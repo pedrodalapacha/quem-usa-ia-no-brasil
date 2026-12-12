@@ -24,6 +24,56 @@ FONTE_NUMERO = "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-ser
 PASTA_PADRAO = r"C:\quem-usa-ia-no-brasil\data\marts" + "\\"  # exemplo neutro; cada um ajusta o parâmetro
 H9 = "% das empresas (10+ pessoas); pergunta só a empresas com TI"
 
+# Tipografia por tipo de texto (pt), ajustada à mão pelo Pedro no Desktop em 11/12/2026 e vale para todas as telas.
+T_SUB = 16      # subtítulo
+T_ROT = 16      # rótulo de seção (BRASIL, 2º TRI. DE 2026; FATOS DE APOIO...)
+T_CORPO = 16    # texto de apoio do número grande, textos dos fatos, itens do índice
+T_NOTA = 14     # notas, fontes, ressalvas, legendas e dicas de uso (sempre em TINTA2)
+T_EIXO = 16     # nomes no eixo dos gráficos e itens do seletor
+T_DADOS = 15    # rótulos de dados dos gráficos
+
+
+def contraste(c1, c2):
+    """Razão de contraste WCAG entre duas cores hex."""
+    def lum(h):
+        v = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        v = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in v]
+        return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+    a, b = sorted([lum(c1), lum(c2)])
+    return (b + 0.05) / (a + 0.05)
+
+
+# regra: notas e fontes num cinza com contraste de pelo menos 4,5:1 sobre o fundo
+assert contraste(TINTA2, PLANO) >= 4.5, "TINTA2 sem contraste para notas e fontes"
+
+# Posições ajustadas à mão no Desktop (11/12/2026): nome do visual -> campos de position que mudam.
+POSICAO_MANUAL = {
+    "t1_item6_txt": {"y": 817.5, "height": 35},
+    "tela2_filete_topo": {"x": 60, "y": 232.5},
+    "t2_rot": {"x": 57.5, "y": 257.5}, "t2_num": {"x": 57.5, "y": 295}, "t2_num_txt": {"x": 57.5, "y": 452.5},
+    "t2_f1": {"x": 57.5, "y": 537.5}, "t2_fatos_rot": {"x": 57.5, "y": 570}, "t2_fato1": {"x": 57.5, "y": 610},
+    "t2_fato1_txt": {"x": 57.5, "y": 670}, "t2_f2": {"x": 57.5, "y": 735}, "t2_fato2": {"x": 57.5, "y": 767.5},
+    "t2_fato2_txt": {"x": 57.5, "y": 847.5}, "t2_graf_rot": {"y": 252.5}, "t2_barras": {"y": 295, "height": 585},
+    "t2_nota": {"y": 897.5},
+    "t3_ctx_num": {"x": 57.5, "y": 697.5}, "t3_ctx_txt": {"x": 57.5, "y": 785}, "t3_nota": {"y": 865, "height": 132.5},
+    "t4_f1": {"x": 57.5, "y": 560}, "t4_fatos_rot": {"x": 57.5, "y": 585},
+    "t4_fato1_txt": {"x": 262.5, "y": 635, "height": 75},
+    "t4_fato3": {"x": 42.5, "y": 797.5, "width": 202.5, "height": 57.5},
+    "t4_fato3_txt": {"x": 262.5, "y": 797.5, "width": 340, "height": 115},
+    "t5_seg": {"x": 45, "y": 207.5, "width": 380, "height": 77.5}, "t5_seg_txt": {"y": 230},
+    "t5_num": {"x": 57.5, "y": 350}, "t5_f2": {"x": 57.5, "y": 740}, "t5_fato2": {"x": 57.5, "y": 755},
+    "t5_nota": {"y": 860},
+}
+# Correções depois do ajuste manual: com notas a 14pt, as caixas abaixo tinham barra de rolagem.
+POSICAO_MANUAL.update({
+    "t1_fonte": {"y": 870, "height": 100},
+    "t2_fato2_txt": {"x": 57.5, "y": 847.5, "height": 75},
+    "t2_barras": {"y": 295, "height": 565}, "t2_nota": {"y": 865, "height": 130},
+    "t3_barras": {"height": 440}, "t3_nota": {"y": 840, "height": 157},
+    "t4_barras": {"height": 490}, "t4_nota": {"y": 865, "height": 130},
+    "t5_barras": {"height": 440}, "t5_nota": {"y": 838, "height": 158},
+})
+
 # =====================================================================
 # MODELO SEMÂNTICO (TMDL)
 # =====================================================================
@@ -220,9 +270,9 @@ MEDIDAS = [
     ("Posição entre 147 economias", "IF(NOT ISBLANK(SELECTEDVALUE(Mundo[economia_pt])), MAX(Mundo[posicao_mundo]))", '0"º"'),
     ("Cor Mundo", f'SWITCH(SELECTEDVALUE(Mundo[tipo]), "Brasil", "{DESTAQUE}", "Mundo", "{TINTA2}", "{NEBLINA}")', None),
     # ---------- tela 3 (Quem usa)
-    ("Efeito", "VAR r = SELECTEDVALUE(Efeitos[rotulo]) RETURN IF(NOT ISBLANK(r), MAX(Efeitos[efeito_pp]))", '+0.0;-0.0;0.0'),
-    ("IC inferior", "IF(NOT ISBLANK(SELECTEDVALUE(Efeitos[rotulo])), MAX(Efeitos[ic_inf]))", '+0.0;-0.0;0.0'),
-    ("IC superior", "IF(NOT ISBLANK(SELECTEDVALUE(Efeitos[rotulo])), MAX(Efeitos[ic_sup]))", '+0.0;-0.0;0.0'),
+    ("Efeito", "VAR r = SELECTEDVALUE(Efeitos[rotulo]) RETURN IF(NOT ISBLANK(r), MAX(Efeitos[efeito_pp]))", '+0.0;"−"0.0;0.0'),  # menos tipográfico (U+2212)
+    ("IC inferior", "IF(NOT ISBLANK(SELECTEDVALUE(Efeitos[rotulo])), MAX(Efeitos[ic_inf]))", '+0.0;"−"0.0;0.0'),  # menos tipográfico (U+2212)
+    ("IC superior", "IF(NOT ISBLANK(SELECTEDVALUE(Efeitos[rotulo])), MAX(Efeitos[ic_sup]))", '+0.0;"−"0.0;0.0'),  # menos tipográfico (U+2212)
     ("Sem ajuste", "IF(NOT ISBLANK(SELECTEDVALUE(Efeitos[rotulo])), SELECTEDVALUE(Efeitos[sem_ajuste]))", None),
     ("Cor efeito", f'IF(MAXX(Efeitos, INT(Efeitos[destaque])) = 1, "{DESTAQUE}", "{NEBLINA}")', None),
 ]
@@ -233,6 +283,7 @@ MEDIDAS += [
     # fatos como texto: no cartão, FORMAT saiu com ponto decimal (o visual consulta com outra
     # configuração regional); estes textos vão num título dinâmico, que mostra a vírgula
     ("T4 algum texto", 'VAR v = [T4 algum conhecer] RETURN IF(ISBLANK(v), "—", SUBSTITUTE(FORMAT(v, "0.0"), ".", ",") & "%")', None),
+    ("T4 só conhecer texto", 'VAR v = [T4 só conhecer] RETURN IF(ISBLANK(v), "—", SUBSTITUTE(FORMAT(v, "0.0"), ".", ",") & "%")', None),
     ("T4 privacidade texto", 'VAR v = [T4 privacidade] RETURN IF(ISBLANK(v), "—", SUBSTITUTE(FORMAT(v, "0.0"), ".", ",") & "%")', None),
     ("Barreira %", f"VAR c = SELECTEDVALUE(Barreiras[categoria]) RETURN IF(NOT ISBLANK(c), CALCULATE(MAX(Barreiras[proporcao]), {TOT}))", P),
     ("Margem de erro", f"VAR c = SELECTEDVALUE(Barreiras[categoria]) RETURN IF(NOT ISBLANK(c), CALCULATE(MAX(Barreiras[margem]), {TOT}))", '"±"0.0'),
@@ -253,7 +304,9 @@ MEDIDAS += [
     ("Em 2024", "IF(NOT ISBLANK(SELECTEDVALUE(Empresas[rotulo])), MAX(Empresas[p_2024]))", P),
     ("Margem em 2025", "IF(NOT ISBLANK(SELECTEDVALUE(Empresas[rotulo])), MAX(Empresas[m_2025]))", '"±"0.0'),
     ("Empresas na amostra em 2025", "IF(NOT ISBLANK(SELECTEDVALUE(Empresas[rotulo])), MAX(Empresas[n_2025]))", "#,0"),
-    ("Cor barra T5", f'IF(SELECTEDVALUE(Empresas[rotulo]) = "Informação e comunicação", "{DESTAQUE}", "{NEBLINA}")', None),
+    ("Composição", 'IF(SELECTEDVALUE(Empresas[rotulo]) = "Serviços (3 setores)", "Transporte; imobiliárias, profissionais e administrativas; artes e outros serviços (valores de cada um na nota abaixo do gráfico)")', None),
+    # roxo: a maior barra de cada recorte (setor, porte e região), como o Pedro marcou à mão
+    ("Cor barra T5", f'IF(SELECTEDVALUE(Empresas[rotulo]) IN {{"Informação e comunicação", "250 pessoas ou mais", "Norte"}}, "{DESTAQUE}", "{NEBLINA}")', None),
     # variação conclusiva (inclusive Construção, no limite) em roxo; dentro da margem em cinza escuro
     ("Cor rótulo T5", f'IF(SELECTEDVALUE(Empresas[status_variacao]) = "dentro da margem", "{TINTA2}", "{DESTAQUE}")', None),
 ]
@@ -320,6 +373,7 @@ SEM_FUNDO = {"background": [{"properties": {"show": L("false")}}], "border": [{"
              "dropShadow": [{"properties": {"show": L("false")}}], "title": [{"properties": {"show": L("false")}}]}
 
 paginas = {}  # id -> lista de visuais
+vagas = {}  # id -> camadas reservadas (o indicador "x de 6" saiu, mas a numeração de camadas do Desktop ficou)
 
 
 def add(pagina, nome, x, y, w, h, visual, extra_container=None):
@@ -328,13 +382,15 @@ def add(pagina, nome, x, y, w, h, visual, extra_container=None):
     if extra_container:
         vco.update(extra_container)
     visual["visualContainerObjects"] = vco
+    ordem = (len(lista) + vagas.get(pagina, 0)) * 100
+    pos = {"x": x, "y": y, "z": ordem, "width": w, "height": h, "tabOrder": ordem}
+    pos.update(POSICAO_MANUAL.get(nome, {}))
     lista.append({"$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-                  "name": nome, "position": {"x": x, "y": y, "z": len(lista) * 100, "width": w, "height": h, "tabOrder": len(lista) * 100},
-                  "visual": visual})
+                  "name": nome, "position": pos, "visual": visual})
 
 
-def texto(pagina, nome, x, y, w, h, runs, alinhar="left"):
-    """runs: lista de (texto, tamanho_pt, cor, negrito) num parágrafo; use None para quebrar parágrafo."""
+def texto(pagina, nome, x, y, w, h, runs, alinhar="left", fixo=False):
+    """runs: lista de (texto, tamanho_pt, cor, negrito[, url]) num parágrafo; use None para quebrar parágrafo."""
     pars, atual = [], []
     for r in runs + [None]:
         if r is None:
@@ -342,13 +398,19 @@ def texto(pagina, nome, x, y, w, h, runs, alinhar="left"):
                 pars.append({"textRuns": atual, "horizontalTextAlignment": alinhar})
             atual = []
             continue
-        t, tam, c, neg = r
+        t, tam, c, neg = r[:4]
+        # regra: texto nunca em Neblina (2,2:1 sobre o fundo); o quadrado de legenda (■) é marca, não texto
+        assert c.upper() != NEBLINA or not t.replace("■", "").strip(), f"texto em Neblina: {t!r}"
         estilo = {"fontFamily": "Segoe UI", "fontSize": f"{tam}pt", "color": c}
         if neg:
             estilo["fontWeight"] = "bold"
-        atual.append({"value": t, "textStyle": estilo})
+        run = {"value": t, "textStyle": estilo}
+        if len(r) > 4:
+            run["url"] = r[4]
+        atual.append(run)
     maior = max(r[1] for r in runs if r is not None)
-    h = max(h, int(16 + maior * 1.58) + 2)  # evita barra de rolagem (aviso do validador)
+    if not fixo:  # fixo=True: altura conferida à mão no Desktop, sem barra de rolagem
+        h = max(h, int(16 + maior * 1.58) + 2)  # evita barra de rolagem (aviso do validador)
     add(pagina, nome, x, y, w, h, {"visualType": "textbox", "objects": {"general": [{"properties": {"paragraphs": pars}}]}})
 
 
@@ -380,7 +442,7 @@ def cartao(pagina, nome, x, y, w, h, nome_medida, tam, c, dica_pagina=None):
 
 
 def barras(pagina, nome, x, y, w, h, cat, valor, cor_medida, dicas=(), ordenar_por=None, desc=False,
-           cor_rotulo=None, parametro=None, tam_eixo=13):
+           cor_rotulo=None, parametro=None, tam_eixo=T_EIXO):
     """Gráfico de barras horizontais. cat: um campo, ou a lista de campos de um parâmetro de campo
     (então `parametro` é a coluna visível do parâmetro). cor_rotulo: medida com a cor de cada rótulo."""
     campos = cat if isinstance(cat, list) else [cat]
@@ -392,7 +454,7 @@ def barras(pagina, nome, x, y, w, h, cat, valor, cor_medida, dicas=(), ordenar_p
         qs["queryState"]["Tooltips"] = {"projections": [proj(medida(d)) for d in dicas]}
     if ordenar_por is not None:
         qs["sortDefinition"] = {"sort": [{"field": ordenar_por, "direction": "Descending" if desc else "Ascending"}], "isDefaultSort": True}
-    rotulos = [{"properties": {"show": L("true"), "color": cor(TINTA), "fontSize": L("12D")}}]
+    rotulos = [{"properties": {"show": L("true"), "color": cor(TINTA), "fontSize": L(f"{T_DADOS}D")}}]
     if cor_rotulo:
         rotulos.append({"properties": {"color": {"solid": {"color": {"expr": medida(cor_rotulo)}}}},
                         "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}})
@@ -420,39 +482,57 @@ def segmentador(pagina, nome, x, y, w, h, tabela, col, padrao):
                              "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "s"}}, "Property": col}}],
                              "Values": [[{"Literal": {"Value": f"'{padrao}'"}}]]}}}]}}}}],
                      "header": [{"properties": {"show": L("false")}}],
-                     "items": [{"properties": {"fontColor": cor(TINTA), "textSize": L("12D")}}]}})
+                     "items": [{"properties": {"fontColor": cor(TINTA), "textSize": L(f"{T_EIXO}D")}}]}})
 
 
-def botao_proxima(pagina, nome, rotulo, destino):
-    add(pagina, nome, 1560, 1008, 303, 54,
+def link_pagina(pagina, nome, x, y, w, h, destino, dica):
+    """Botão transparente sobre uma área: um clique leva à página `destino`."""
+    add(pagina, nome, x, y, w, h,
         {"visualType": "actionButton",
          "objects": {"icon": [{"properties": {"show": L("false")}}],
-                     "text": [{"properties": {"show": L("true"), "text": L(f"'{rotulo}'"), "fontColor": cor(DESTAQUE),
-                                              "fontSize": L("16D"), "bold": L("true"), "horizontalAlignment": L("'right'")},
-                               "selector": {"id": "default"}}],
+                     "text": [{"properties": {"show": L("false")}}],
+                     "shape": [{"properties": {"tileShape": L("'rectangle'")}, "selector": {"id": "default"}}],
                      "fill": [{"properties": {"show": L("false")}}],
                      "outline": [{"properties": {"show": L("false")}}]}},
-        {"visualLink": [{"properties": {"show": L("true"), "type": L("'PageNavigation'"), "navigationSection": L(f"'{destino}'")}}]})
+        {"visualLink": [{"properties": {"show": L("true"), "type": L("'PageNavigation'"), "navigationSection": L(f"'{destino}'"),
+                                        "tooltip": L(f"'{dica}'")}}]})
 
 
-ETAPAS = ["Introdução", "Mundo", "Quem usa", "Quem não usa", "Empresas", "Conclusão"]
+def botao_proxima(pagina, nome, rotulo, destino, url=None, x=1560, w=303):
+    """Link "→" do rodapé: vai para a página `destino` ou, com `url`, abre o endereço."""
+    acao = {"show": L("true"), "type": L("'WebUrl'"), "webUrl": L(f"'{url}'")} if url else \
+           {"show": L("true"), "type": L("'PageNavigation'"), "navigationSection": L(f"'{destino}'")}
+    add(pagina, nome, x, 1008, w, 54,
+        {"visualType": "actionButton",
+         "objects": {"icon": [{"properties": {"show": L("false")}}],
+                     # duas entradas: "show" sem seletor e o estilo com seletor; numa só, o texto não aparece
+                     "text": [{"properties": {"show": L("true")}},
+                              {"properties": {"text": L(f"'{rotulo}'"), "fontColor": cor(DESTAQUE),
+                                              "fontSize": L("16D"), "bold": L("true"), "horizontalAlignment": L("'right'")},
+                               "selector": {"id": "default"}}],
+                     "shape": [{"properties": {"tileShape": L("'rectangle'")}, "selector": {"id": "default"}}],
+                     "fill": [{"properties": {"show": L("false")}}],
+                     "outline": [{"properties": {"show": L("false")}}]}},
+        {"visualLink": [{"properties": acao}]})
 
 
-def moldura(p, n, l1, l2, sub, rodape, proxima):
-    """Título em duas linhas, subtítulo, navegação, filetes e rodapé-ponte."""
+def moldura(p, n, l1, l2, sub, rodape, proxima, link=None):
+    """Título em duas linhas, subtítulo, filetes e rodapé-ponte (link: URL do rodapé, se houver)."""
     texto(p, f"{p}_titulo1", 45, 25, 1830, 60, [(l1, 28, TINTA, True)])
     texto(p, f"{p}_titulo2", 45, 87, 1830, 60, [(l2, 28, DESTAQUE, True)])
-    texto(p, f"{p}_subtitulo", 45, 150, 1830, 36, [(sub, 13, TINTA2, False)])
-    texto(p, f"{p}_nav", 1460, 212, 405, 40, [(f"{n} de 6 · {ETAPAS[n - 1]}", 12, TINTA2, False)], alinhar="right")
+    texto(p, f"{p}_subtitulo", 45, 150, 1830, 38, [(sub, T_SUB, TINTA2, False)], fixo=True)
+    vagas[p] = vagas.get(p, 0) + 1  # camada do antigo indicador "x de 6"
     filete(p, f"{p}_filete_topo", 57, 284, 1806)
     filete(p, f"{p}_filete_rodape", 57, 998, 1806)
-    texto(p, f"{p}_rodape", 45, 1012, 1450, 50, [(rodape, 16, TINTA, True)])
+    texto(p, f"{p}_rodape", 45, 1012, 1450 if not link else 700, 50, [(rodape, 16, TINTA, True)])
     if proxima:
         botao_proxima(p, f"{p}_proxima", f"{proxima[0]}  →", proxima[1])
+    if link:  # link externo no mesmo estilo dos links "→"
+        botao_proxima(p, f"{p}_link", f"{link[0]}  →", None, url=link[1], x=1163, w=700)
 
 
-def rotulo(p, nome, x, y, txt, w=520):
-    texto(p, nome, x, y, w, 32, [(txt, 12, TINTA2, True)])
+def rotulo(p, nome, x, y, txt, w=520, tam=T_ROT):
+    texto(p, nome, x, y, w, 36, [(txt, tam, TINTA2, True)], fixo=True)
 
 
 FONTE_TIC = "Fonte: dados de TIC Domicílios 2025, Cetic.br/NIC.br (CC BY 4.0). Cálculos de Pedro Christo Reis. Margens com 200 pesos de réplica."
@@ -473,15 +553,15 @@ for i, (rot, num, txt, ress) in enumerate([
     x = 57 + i * 600
     rotulo(p, f"t1_rot{i}", x, 315, rot)
     texto(p, f"t1_num{i}", x, 360, 560, 90, [(num, 44, DESTAQUE, True)])
-    texto(p, f"t1_txt{i}", x, 460, 520, 60, [(txt, 13, TINTA, False)])
-    texto(p, f"t1_ress{i}", x, 540, 520, 60, [(ress, 11, TINTA2, False)])
+    texto(p, f"t1_txt{i}", x, 460, 520, 60, [(txt, T_CORPO, TINTA, False)])
+    texto(p, f"t1_ress{i}", x, 540, 520, 60, [(ress, T_NOTA, TINTA2, False)])
 filete(p, "t1_vert1", 627, 324, 2, 300)
 filete(p, "t1_f1", 57, 650, 1140)
 rotulo(p, "t1_comp_rot", 57, 672, "POR QUE NÃO COMPARAR OS DOIS", w=1100)
 texto(p, "t1_comp", 57, 712, 1140, 60, [(
     "Um mede pessoas por telemetria; o outro, empresas por entrevista, com uma pergunta feita só a quem tem área ou "
-    "especialista de TI. Os dois crescem, mas um número não é \"maior\" que o outro.", 13, TINTA, False)])
-texto(p, "t1_fonte", 57, 905, 1140, 70, [(FONTE_MS, 10, TINTA2, False), None, (FONTE_EMP, 10, TINTA2, False)])
+    "especialista de TI. Os dois crescem, mas um número não é \"maior\" que o outro.", T_CORPO, TINTA, False)])
+texto(p, "t1_fonte", 57, 905, 1140, 70, [(FONTE_MS, T_NOTA, TINTA2, False), None, (FONTE_EMP, T_NOTA, TINTA2, False)])
 filete(p, "t1_vert2", 1240, 324, 2, 640)
 texto(p, "t1_resp_rot", 1290, 315, 570, 32, [("O que este painel responde", 16, TINTA, True)])
 for i, (num, tit, txt) in enumerate([("2", "Mundo", "o Brasil diante do mundo e da América Latina"),
@@ -490,8 +570,9 @@ for i, (num, tit, txt) in enumerate([("2", "Mundo", "o Brasil diante do mundo e 
                                      ("5", "Empresas", "por setor, porte e região, de 2024 a 2025"),
                                      ("6", "Conclusão", "o que avança e para quem")]):
     y = 375 + i * 100
-    texto(p, f"t1_item{num}", 1290, y, 570, 40, [(f"{num}   ", 20, NEBLINA, True), (tit, 14, TINTA, True)])
-    texto(p, f"t1_item{num}_txt", 1330, y + 42, 530, 34, [(txt, 12, TINTA, False)])
+    texto(p, f"t1_item{num}", 1290, y, 570, 40, [(f"{num}   ", 20, TINTA2, True), (tit, T_CORPO, TINTA, True)])
+    texto(p, f"t1_item{num}_txt", 1330, y + 42, 530, 36, [(txt, T_CORPO, TINTA, False)], fixo=True)
+    link_pagina(p, f"t1_link{num}", 1285, y - 5, 580, 90, f"tela{num}", f"Ir para a tela {num}: {tit}")
 
 # ---------------------------------------------------------------- tela 2 · Mundo
 p = "tela2"
@@ -500,23 +581,23 @@ moldura(p, 2, "O Brasil está acima da média mundial,", "mas no meio da Améric
         "E dentro do Brasil: quem usa IA?", ("Quem usa", "tela3"))
 rotulo(p, "t2_rot", 57, 315, "BRASIL, 2º TRI. DE 2026")
 texto(p, "t2_num", 57, 360, 560, 120, [("20,2%", 66, DESTAQUE, True)])
-texto(p, "t2_num_txt", 57, 490, 540, 60, [("contra 18,8% no mundo. Era 15,6% em meados de 2025.", 13, TINTA, False)])
+texto(p, "t2_num_txt", 57, 490, 540, 60, [("contra 18,8% no mundo. Era 15,6% em meados de 2025.", T_CORPO, TINTA, False)])
 filete(p, "t2_f1", 57, 590, 519)
 rotulo(p, "t2_fatos_rot", 57, 605, "FATOS DE APOIO")
 texto(p, "t2_fato1", 57, 645, 520, 50, [("58º de 147", 26, TINTA, True)])
-texto(p, "t2_fato1_txt", 57, 700, 520, 32, [("economias no ranking mundial", 12, TINTA, False)])
+texto(p, "t2_fato1_txt", 57, 700, 520, 36, [("economias no ranking mundial", T_CORPO, TINTA, False)], fixo=True)
 filete(p, "t2_f2", 57, 745, 519)
 texto(p, "t2_fato2", 57, 760, 520, 50, [("20,3% · 20,1%", 26, TINTA, True)])
-texto(p, "t2_fato2_txt", 57, 815, 540, 50, [("Equador e El Salvador: o Brasil está praticamente empatado com os dois.", 12, TINTA, False)])
+texto(p, "t2_fato2_txt", 57, 815, 540, 50, [("Equador e El Salvador: o Brasil está praticamente empatado com os dois.", T_CORPO, TINTA, False)])
 filete(p, "t2_vert", 643, 324, 2, 572)
 texto(p, "t2_graf_rot", 710, 315, 1150, 32, [("América Latina e mundo, 2º trimestre de 2026 (%)", 16, TINTA, True)])
 barras(p, "t2_barras", 710, 355, 1110, 525, coluna("Mundo", "economia_pt"), "Uso de IA no 2º tri. de 2026", "Cor Mundo",
        dicas=("Em meados de 2025", "Posição entre 147 economias"), ordenar_por=medida("Uso de IA no 2º tri. de 2026"),
-       desc=True, tam_eixo=11)
+       desc=True)
 texto(p, "t2_nota", 710, 890, 1150, 100, [
     ("Mundo (barra escura): valor do relatório, ponderado pela população de 15 a 64 anos; a média simples dos 147 países seria 19,9%. "
      "América Latina: os 19 países de língua espanhola ou portuguesa do arquivo. A telemetria mede o uso dos produtos da Microsoft "
-     "e não se compara com pesquisas como a TIC.", 10, TINTA2, False), None, (FONTE_MS, 10, TINTA2, False)])
+     "e não se compara com pesquisas como a TIC.", T_NOTA, TINTA2, False), None, (FONTE_MS, T_NOTA, TINTA2, False)])
 
 # ---------------------------------------------------------------- tela 3 · Quem usa
 p = "tela3"
@@ -525,22 +606,22 @@ moldura(p, 3, "Entre pessoas de perfil parecido,", "escolaridade e idade são o 
         "E quem não usa: o que citou?", ("Quem não usa", "tela4"))
 rotulo(p, "t3_rot", 57, 315, "CURSO SUPERIOR × MÉDIO")
 texto(p, "t3_num", 57, 360, 560, 120, [("+28,0", 66, DESTAQUE, True)])
-texto(p, "t3_num_txt", 57, 490, 540, 90, [("pontos na chance de usar IA, entre pessoas de mesma idade, classe, área, região, sexo e cor ou raça.", 13, TINTA, False)])
+texto(p, "t3_num_txt", 57, 490, 540, 90, [("pontos na chance de usar IA, entre pessoas de mesma idade, classe, área, região, sexo e cor ou raça.", T_CORPO, TINTA, False)])
 filete(p, "t3_f1", 57, 621, 519)
 rotulo(p, "t3_ctx_rot", 57, 645, "CONTEXTO")
-texto(p, "t3_ctx_num", 57, 685, 520, 50, [("32,5%", 26, TINTA, True)])
-texto(p, "t3_ctx_txt", 57, 740, 540, 80, [("dos usuários de internet usaram IA nos últimos 3 meses, Brasil, 2025 (±2,1 pontos; n = 18.045 entrevistados).", 12, TINTA, False)])
+texto(p, "t3_ctx_num", 57, 685, 520, 59, [("32,5%", 32, TINTA, True)], fixo=True)
+texto(p, "t3_ctx_txt", 57, 740, 540, 80, [("dos usuários de internet usaram IA nos últimos 3 meses, Brasil, 2025 (±2,1 pontos; n = 18.045 entrevistados).", T_CORPO, TINTA, False)])
 filete(p, "t3_vert", 643, 324, 2, 572)
 texto(p, "t3_graf_rot", 710, 315, 1150, 32, [("Efeitos conclusivos, em pontos percentuais", 16, TINTA, True)])
-texto(p, "t3_eixo", 710, 360, 1110, 30, [("←  menos uso   |   mais uso  →", 12, TINTA2, False)], alinhar="center")
+texto(p, "t3_eixo", 710, 360, 1110, 36, [("←  menos uso   |   mais uso  →", T_CORPO, TINTA2, False)], alinhar="center", fixo=True)
 barras(p, "t3_barras", 710, 395, 1110, 480, coluna("Efeitos", "rotulo"), "Efeito", "Cor efeito",
        dicas=("IC inferior", "IC superior", "Sem ajuste"), ordenar_por=medida("Efeito"), desc=True)
 texto(p, "t3_nota", 710, 880, 1150, 110, [
     ("Com o resto do perfil igual, sem diferença conclusiva: sexo, região e cor ou raça (sem ajuste, pessoas pretas e pardas usam menos; "
      "a diferença acompanha classe, escolaridade e área, que também são desigualdades raciais). Só efeitos significativos após correção "
      "de Holm (17 testes); intervalos de 95% e percentuais sem ajuste na dica de cada barra. Associação, não causa. "
-     "O modelo usa 16 anos ou mais; o pré-registrado, com 10 a 15 anos, está no notebook.", 10, TINTA2, False), None,
-    (FONTE_TIC, 10, TINTA2, False)])
+     "O modelo usa 16 anos ou mais; o pré-registrado, com 10 a 15 anos, está no notebook.", T_NOTA, TINTA2, False), None,
+    (FONTE_TIC, T_NOTA, TINTA2, False)])
 
 # ---------------------------------------------------------------- tela 4 · Quem não usa
 p = "tela4"
@@ -548,18 +629,18 @@ moldura(p, 4, "Dois em cada três que não usam citaram não conhecer ou não sa
         "Usuários de internet que não usaram IA nos últimos 3 meses, Brasil, 2025 (n = 13.279). Motivos de múltipla escolha: os números dizem quantos citaram.",
         "E nas empresas, a IA também chega de forma desigual?", ("Empresas", "tela5"))
 rotulo(p, "t4_rot", 57, 315, "SÓ NÃO CONHECER OU NÃO SABER USAR")
-cartao(p, "t4_num", 45, 350, 400, 120, "T4 só conhecer", 60, DESTAQUE)
-texto(p, "t4_num_txt", 57, 480, 540, 80, [("dos que não usam citaram apenas não conhecer ou não saber usar, sem falta de interesse.", 13, TINTA, False)])
+titulo_dinamico(p, "t4_num", 57, 360, 560, 120, "T4 só conhecer texto", 66, DESTAQUE)  # cartão centralizava o número
+texto(p, "t4_num_txt", 57, 480, 540, 80, [("dos que não usam citaram apenas não conhecer ou não saber usar, sem falta de interesse.", T_CORPO, TINTA, False)])
 filete(p, "t4_f1", 57, 590, 519)
 rotulo(p, "t4_fatos_rot", 57, 605, "FATOS DE APOIO")
 titulo_dinamico(p, "t4_fato1", 57, 640, 200, 56, "T4 algum texto", 26, TINTA)  # cartão mostrava ponto decimal
-texto(p, "t4_fato1_txt", 262, 640, 330, 56, [("citaram não conhecer ou não saber usar", 11, TINTA, False)])
+texto(p, "t4_fato1_txt", 262, 640, 330, 56, [("citaram não conhecer ou não saber usar", T_CORPO, TINTA, False)])
 filete(p, "t4_f2", 57, 708, 519)
 titulo_dinamico(p, "t4_fato2", 57, 718, 200, 56, "T4 privacidade texto", 26, TINTA)
-texto(p, "t4_fato2_txt", 262, 718, 330, 56, [("citaram preocupação com segurança ou privacidade", 11, TINTA, False)])
+texto(p, "t4_fato2_txt", 262, 718, 330, 56, [("citaram preocupação com segurança ou privacidade", T_CORPO, TINTA, False)])
 filete(p, "t4_f3", 57, 786, 519)
 cartao(p, "t4_fato3", 45, 796, 260, 56, "T4 fato idade", 24, TINTA, dica_pagina="dicaidade")
-texto(p, "t4_fato3_txt", 57, 855, 540, 70, [("citaram só isso: 60 anos ou mais × 25 a 34 (todos que não usam; passe o mouse para ver por idade)", 11, TINTA, False)])
+texto(p, "t4_fato3_txt", 57, 855, 540, 70, [("citaram só isso: 60 anos ou mais × 25 a 34 (todos que não usam; passe o mouse para ver por idade)", T_CORPO, TINTA, False)])
 filete(p, "t4_vert", 643, 324, 2, 572)
 texto(p, "t4_graf_rot", 710, 315, 1150, 32, [("Quem não usa, dividido pelo que citou (cada pessoa em um grupo; soma 100%)", 16, TINTA, True)])
 barras(p, "t4_barras", 710, 370, 1110, 500, coluna("Barreiras", "categoria"), "Barreira %", "Cor barra T4",
@@ -567,8 +648,8 @@ barras(p, "t4_barras", 710, 370, 1110, 500, coluna("Barreiras", "categoria"), "B
 texto(p, "t4_nota", 710, 885, 1150, 105, [
     ("Todos os valores da tela passam na regra do projeto (n ≥ 300 e margem ≤ ±7,5 pontos). Na dica de cada barra: margem, definição e o valor "
      "entre quem trabalha (inclui autônomos e empregadores). A base não identifica o motivo principal, e pode haver tendência a responder "
-     "\"sim\" a vários itens.", 10, TINTA2, False), None,
-    (FONTE_TIC, 10, TINTA2, False)])
+     "\"sim\" a vários itens.", T_NOTA, TINTA2, False), None,
+    (FONTE_TIC, T_NOTA, TINTA2, False)])
 
 # ---------------------------------------------------------------- tela 5 · Empresas
 p = "tela5"
@@ -576,58 +657,57 @@ moldura(p, 5, "Em um ano, o uso de IA nas empresas subiu de 12,9% para 17,5%.", 
         f"{H9}. Brasil, 2024 e 2025 (n = 4.449 e 4.171).",
         "O que tudo isso diz sobre onde o Brasil está?", ("Conclusão", "tela6"))
 segmentador(p, "t5_seg", 57, 208, 360, 50, "Recorte", "Recorte", "Setor")
-texto(p, "t5_seg_txt", 425, 215, 600, 36, [("← seletor: troca o recorte do gráfico", 11, TINTA2, False)])
-rotulo(p, "t5_rot", 57, 315, "250 OU MAIS PESSOAS OCUPADAS")
+texto(p, "t5_seg_txt", 425, 215, 600, 36, [("← seletor: troca o recorte do gráfico", T_NOTA, TINTA2, False)], fixo=True)
+rotulo(p, "t5_rot", 57, 315, "EMPRESAS COM 250 PESSOAS OU MAIS")
 texto(p, "t5_num", 57, 360, 560, 120, [("49,5%", 66, DESTAQUE, True)])
-texto(p, "t5_num_txt", 57, 485, 540, 90, [("usaram IA em 2025 (±3,8), contra 14,9% nas de 10 a 49 pessoas. ", 13, TINTA, False),
-                                          (f"{H9}.", 13, TINTA2, False)])
+texto(p, "t5_num_txt", 57, 485, 540, 90, [("usaram IA em 2025 (±3,8).", T_CORPO, TINTA, False)])
 filete(p, "t5_f1", 57, 600, 519)
 rotulo(p, "t5_fatos_rot", 57, 615, "FATOS DE APOIO")
-texto(p, "t5_fato1", 57, 652, 520, 50, [("48,8%*", 26, TINTA, True)])
-texto(p, "t5_fato1_txt", 57, 705, 540, 32, [("em Informação e comunicação, 2025 (±5,8)", 12, TINTA, False)])
+texto(p, "t5_fato1", 57, 652, 520, 50, [("14,9%", 26, TINTA, True)])
+texto(p, "t5_fato1_txt", 57, 705, 540, 36, [("empresas de 10 a 49 pessoas, 2025 (±1,9)", T_CORPO, TINTA, False)], fixo=True)
 filete(p, "t5_f2", 57, 748, 519)
-texto(p, "t5_fato2", 57, 762, 520, 50, [("+4,5 ±2,3*", 26, TINTA, True)])
-texto(p, "t5_fato2_txt", 57, 815, 540, 32, [("pontos no total, de 2024 a 2025", 12, TINTA, False)])
-texto(p, "t5_ast", 57, 860, 540, 50, [(f"* {H9}.", 10, TINTA2, False)])
+texto(p, "t5_fato2", 57, 762, 520, 50, [("+4,5 ±2,3", 26, TINTA, True)])
+texto(p, "t5_fato2_txt", 57, 815, 540, 36, [("pontos no total, de 2024 a 2025", T_CORPO, TINTA, False)], fixo=True)
 filete(p, "t5_vert", 643, 324, 2, 572)
 texto(p, "t5_graf_rot", 710, 315, 1150, 32, [("Uso de IA em 2025 e variação desde 2024, em pontos (± margem)", 16, TINTA, True)])
-texto(p, "t5_leg", 710, 352, 1150, 30, [("Variação conclusiva em roxo; dentro da margem em cinza. Barra roxa: o setor que mais usa.", 11, TINTA2, False)])
+texto(p, "t5_leg", 710, 352, 1150, 35, [("Variação conclusiva em roxo; dentro da margem em cinza. Barra roxa: a maior de cada recorte.", T_NOTA, TINTA2, False)], fixo=True)
 barras(p, "t5_barras", 710, 390, 1110, 470,
        [coluna("Empresas", "Setor"), coluna("Empresas", "Porte"), coluna("Empresas", "Região")],
-       "Uso de IA em 2025", "Cor barra T5", dicas=("Em 2024", "Margem em 2025", "Empresas na amostra em 2025"),
+       "Uso de IA em 2025", "Cor barra T5", dicas=("Em 2024", "Margem em 2025", "Empresas na amostra em 2025", "Composição"),
        ordenar_por=medida("Uso de IA em 2025"), desc=True, cor_rotulo="Cor rótulo T5",
        parametro=coluna("Recorte", "Recorte"))
 texto(p, "t5_nota", 710, 870, 1150, 120, [
     ("Variação conclusiva: maior que a margem da diferença, √(m₂₀₂₄² + m₂₀₂₅²). Construção (+5,2 contra ±4,6) é a variação conclusiva mais perto da margem. "
      "Serviços (3 setores): sem conclusão sobre eles; dado publicado pelo Cetic, sem reprodução (2025): transporte 16,5%; imobiliárias, "
-     "profissionais e administrativas 24,3%; artes e outros serviços 18,7%.", 10, TINTA2, False), None,
-    (FONTE_EMP, 10, TINTA2, False)])
+     "profissionais e administrativas 24,3%; artes e outros serviços 18,7%.", T_NOTA, TINTA2, False), None,
+    (FONTE_EMP, T_NOTA, TINTA2, False)])
 
 # ---------------------------------------------------------------- tela 6 · Conclusão
 p = "tela6"
 moldura(p, 6, "Onde há dois momentos para comparar, a IA avança no Brasil.", "E é maior entre quem tem mais escolaridade e nas empresas grandes.",
         "Uma linha por capítulo. Fatos e estimativas vêm das telas anteriores; a síntese no fim é opinião.",
-        "Dados, código e método: github.com/pedrodalapacha/quem-usa-ia-no-brasil", None)
+        "Dados, código e método:", None,
+        link=("github.com/pedrodalapacha/quem-usa-ia-no-brasil", "https://github.com/pedrodalapacha/quem-usa-ia-no-brasil"))
 linhas = [("15,6% → 20,2%", "Mundo · tela 2 · estimativa (telemetria)", "Avança, e acima da média mundial.",
            "Pessoas de 15 a 64 anos, de meados de 2025 a meados de 2026. Mundo: 18,8%. Na América Latina, o Brasil fica no meio."),
           ("+28 / −31", "Pessoas · tela 3 · estimativa (2025)", "Desigual: escolaridade e idade pesam mais.",
            "Pontos na chance de usar IA (superior × médio; 60+ × 25 a 34), com perfis parecidos. A TIC Domicílios tem um só ano "
            "(32,5% em 2025): aqui não dá para dizer se avança."),
           ("12,9% → 17,5%", "Empresas · tela 5 · estimativa", "Avança, e é maior nas grandes.",
-           f"{H9}. De 2024 a 2025 (+4,5 ±2,3). 250 ou mais pessoas: 49,5%; Informação e comunicação: 48,8%.")]
+           f"{H9}. De 2024 a 2025 (+4,5 ±2,3). 250 pessoas ou mais: 49,5%; Informação e comunicação: 48,8%.")]
 for i, (num, rot, tit, txt) in enumerate(linhas):
     y = 315 + i * 160
     texto(p, f"t6_v{i}", 57, y, 560, 60, [(num, 34, DESTAQUE, True)])
-    texto(p, f"t6_r{i}", 57, y + 68, 560, 32, [(rot, 11, TINTA2, False)])
+    texto(p, f"t6_r{i}", 57, y + 68, 560, 35, [(rot, T_CORPO, TINTA2, False)], fixo=True)
     texto(p, f"t6_t{i}", 640, y + 2, 1225, 40, [(tit, 17, TINTA, True)])
-    texto(p, f"t6_x{i}", 640, y + 48, 1225, 70, [(txt, 13, TINTA, False)])
+    texto(p, f"t6_x{i}", 640, y + 48, 1225, 70, [(txt, T_CORPO, TINTA, False)])
     filete(p, f"t6_f{i}", 57, y + 140, 1806)
 rotulo(p, "t6_sint_rot", 57, 805, "SÍNTESE (OPINIÃO)")
 texto(p, "t6_sint", 57, 840, 1100, 80, [("A IA se espalha rápido, mas alcança mais quem já tem mais escolaridade e as empresas maiores.", 17, TINTA, True)])
-rotulo(p, "t6_prox_rot", 1250, 805, "PRÓXIMOS PASSOS", w=610)
+rotulo(p, "t6_prox_rot", 1250, 805, "PRÓXIMOS PASSOS", w=610, tam=T_NOTA)
 texto(p, "t6_prox", 1250, 840, 610, 90, [("Medir o avanço entre pessoas com a próxima TIC Domicílios; modelos de IA mais usados; "
-                                           "resposta do Cetic sobre os fatores de variância.", 12, TINTA, False)])
-texto(p, "t6_nota", 57, 950, 1800, 36, [("Estimativas com margem de 95%, exceto a Microsoft (telemetria). São associações, não causas.", 10, TINTA2, False)])
+                                           "resposta do Cetic sobre os fatores de variância.", T_NOTA, TINTA, False)])
+texto(p, "t6_nota", 57, 950, 1800, 36, [("Estimativas com margem de 95%, exceto a Microsoft (telemetria). São associações, não causas.", T_NOTA, TINTA2, False)], fixo=True)
 
 # ---------------------------------------------------------------- dica de ferramenta: quem não usa, por idade
 p = "dicaidade"
@@ -686,14 +766,20 @@ tema = {
     "dataColors": [DESTAQUE, NEBLINA, TINTA2, "#C9C5DA", TINTA],
     "background": PLANO, "foreground": TINTA, "tableAccent": DESTAQUE,
     "textClasses": {
-        "title": {"fontFace": "Segoe UI", "color": TINTA, "fontSize": 14},
-        "label": {"fontFace": "Segoe UI", "color": TINTA, "fontSize": 11},
+        "title": {"fontFace": "Segoe UI", "color": TINTA, "fontSize": T_CORPO},
+        "header": {"fontFace": "Segoe UI", "color": TINTA2, "fontSize": T_ROT},
+        "label": {"fontFace": "Segoe UI", "color": TINTA, "fontSize": T_CORPO},
         "callout": {"fontFace": "Segoe UI", "color": TINTA, "fontSize": 28},
     },
     "visualStyles": {
         "*": {"*": {"background": [{"show": False}], "border": [{"show": False}], "dropShadow": [{"show": False}]}},
         "page": {"*": {"background": [{"color": {"solid": {"color": PLANO}}, "transparency": 0}],
                        "outspace": [{"color": {"solid": {"color": PLANO}}, "transparency": 0}]}},
+        # padrões dos gráficos e do seletor (os visuais gerados também trazem esses valores explícitos)
+        "barChart": {"*": {"categoryAxis": [{"fontSize": T_EIXO, "labelColor": {"solid": {"color": TINTA}}}],
+                           "labels": [{"fontSize": T_DADOS, "color": {"solid": {"color": TINTA}}}]}},
+        "slicer": {"*": {"items": [{"textSize": T_EIXO, "fontColor": {"solid": {"color": TINTA}}}]}},
+        "textbox": {"*": {"text": [{"fontSize": T_CORPO}]}},
     },
 }
 rr = RP / "StaticResources" / "RegisteredResources"

@@ -23,11 +23,6 @@
     },
     {
       "source": "t3_barras",
-      "target": "tela3_nav",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t3_barras",
       "target": "tela3_filete_topo",
       "type": "NoFilter"
     },

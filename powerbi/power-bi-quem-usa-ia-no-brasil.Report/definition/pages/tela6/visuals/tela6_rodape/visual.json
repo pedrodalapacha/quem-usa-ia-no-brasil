@@ -5,7 +5,7 @@
     "x": 45,
     "y": 1012,
     "z": 600,
-    "width": 1450,
+    "width": 700,
     "height": 50,
     "tabOrder": 600
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Dados, código e método: github.com/pedrodalapacha/quem-usa-ia-no-brasil",
+                    "value": "Dados, código e método:",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "16pt",

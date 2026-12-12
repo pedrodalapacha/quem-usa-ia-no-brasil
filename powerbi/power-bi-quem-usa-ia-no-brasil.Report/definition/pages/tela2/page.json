@@ -23,11 +23,6 @@
     },
     {
       "source": "t2_barras",
-      "target": "tela2_nav",
-      "type": "NoFilter"
-    },
-    {
-      "source": "t2_barras",
       "target": "tela2_filete_topo",
       "type": "NoFilter"
     },

@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "tela2_filete_topo",
   "position": {
-    "x": 57,
-    "y": 284,
+    "x": 60,
+    "y": 232.5,
     "z": 400,
     "width": 1806,
     "height": 2,

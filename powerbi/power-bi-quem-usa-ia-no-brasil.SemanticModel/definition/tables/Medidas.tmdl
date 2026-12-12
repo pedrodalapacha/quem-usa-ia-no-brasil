@@ -12,13 +12,13 @@ table Medidas
 	measure 'Cor Mundo' = SWITCH(SELECTEDVALUE(Mundo[tipo]), "Brasil", "#6C4CF0", "Mundo", "#5F5A78", "#A8A3BE")
 
 	measure Efeito = VAR r = SELECTEDVALUE(Efeitos[rotulo]) RETURN IF(NOT ISBLANK(r), MAX(Efeitos[efeito_pp]))
-		formatString: +0.0;-0.0;0.0
+		formatString: +0.0;"−"0.0;0.0
 
 	measure 'IC inferior' = IF(NOT ISBLANK(SELECTEDVALUE(Efeitos[rotulo])), MAX(Efeitos[ic_inf]))
-		formatString: +0.0;-0.0;0.0
+		formatString: +0.0;"−"0.0;0.0
 
 	measure 'IC superior' = IF(NOT ISBLANK(SELECTEDVALUE(Efeitos[rotulo])), MAX(Efeitos[ic_sup]))
-		formatString: +0.0;-0.0;0.0
+		formatString: +0.0;"−"0.0;0.0
 
 	measure 'Sem ajuste' = IF(NOT ISBLANK(SELECTEDVALUE(Efeitos[rotulo])), SELECTEDVALUE(Efeitos[sem_ajuste]))
 
@@ -34,6 +34,8 @@ table Medidas
 		formatString: 0.0"%"
 
 	measure 'T4 algum texto' = VAR v = [T4 algum conhecer] RETURN IF(ISBLANK(v), "—", SUBSTITUTE(FORMAT(v, "0.0"), ".", ",") & "%")
+
+	measure 'T4 só conhecer texto' = VAR v = [T4 só conhecer] RETURN IF(ISBLANK(v), "—", SUBSTITUTE(FORMAT(v, "0.0"), ".", ",") & "%")
 
 	measure 'T4 privacidade texto' = VAR v = [T4 privacidade] RETURN IF(ISBLANK(v), "—", SUBSTITUTE(FORMAT(v, "0.0"), ".", ",") & "%")
 
@@ -70,7 +72,9 @@ table Medidas
 	measure 'Empresas na amostra em 2025' = IF(NOT ISBLANK(SELECTEDVALUE(Empresas[rotulo])), MAX(Empresas[n_2025]))
 		formatString: #,0
 
-	measure 'Cor barra T5' = IF(SELECTEDVALUE(Empresas[rotulo]) = "Informação e comunicação", "#6C4CF0", "#A8A3BE")
+	measure 'Composição' = IF(SELECTEDVALUE(Empresas[rotulo]) = "Serviços (3 setores)", "Transporte; imobiliárias, profissionais e administrativas; artes e outros serviços (valores de cada um na nota abaixo do gráfico)")
+
+	measure 'Cor barra T5' = IF(SELECTEDVALUE(Empresas[rotulo]) IN {"Informação e comunicação", "250 pessoas ou mais", "Norte"}, "#6C4CF0", "#A8A3BE")
 
 	measure 'Cor rótulo T5' = IF(SELECTEDVALUE(Empresas[status_variacao]) = "dentro da margem", "#5F5A78", "#6C4CF0")
 

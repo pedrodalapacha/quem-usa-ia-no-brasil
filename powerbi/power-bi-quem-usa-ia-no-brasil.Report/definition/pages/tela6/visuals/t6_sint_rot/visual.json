@@ -4,10 +4,10 @@
   "position": {
     "x": 57,
     "y": 805,
-    "z": 2200,
+    "z": 2300,
     "width": 520,
     "height": 36,
-    "tabOrder": 2200
+    "tabOrder": 2300
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,7 @@
                     "value": "SÍNTESE (OPINIÃO)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "16pt",
                       "color": "#5F5A78",
                       "fontWeight": "bold"
                     }

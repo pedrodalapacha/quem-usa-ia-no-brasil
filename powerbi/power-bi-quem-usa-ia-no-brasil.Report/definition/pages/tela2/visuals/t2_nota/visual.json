@@ -3,10 +3,10 @@
   "name": "t2_nota",
   "position": {
     "x": 710,
-    "y": 890,
+    "y": 865,
     "z": 2100,
     "width": 1150,
-    "height": 100,
+    "height": 130,
     "tabOrder": 2100
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Mundo (barra escura): valor do relatório, ponderado pela população de 15 a 64 anos; a média simples dos 147 países seria 19,9%. América Latina: os 19 países de língua espanhola ou portuguesa do arquivo. A telemetria mede o uso dos produtos da Microsoft e não se compara com pesquisas como a TIC.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
+                      "fontSize": "14pt",
                       "color": "#5F5A78"
                     }
                   }
@@ -35,7 +35,7 @@
                     "value": "Fonte: Microsoft AI Diffusion Report, atualização do 2º trimestre de 2026 (licença MIT). Cálculos de Pedro Christo Reis.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
+                      "fontSize": "14pt",
                       "color": "#5F5A78"
                     }
                   }

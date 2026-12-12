@@ -64,3 +64,42 @@ Inconsistência do Cetic: M2 e M3 dizem "usuários de internet" no título, mas 
 **Decisão:** reproduzir as tabelas publicadas com o universo delas (para conferência) e, na análise própria, usar `C3 == 1` em todas as perguntas, por coerência com a M1. Diferença esperada: < 1 ponto.
 
 **Decisão provisória:** usar `var = 1,3009 × Σ(θᵣ − θ̄)² / (R − 1)`, que reproduz a M1 até a 4ª casa. É a opção conservadora (intervalos mais largos). Status: **empírico, não documentado pelo Cetic** — confirmar com o Cetic antes da publicação.
+
+## Marts do panorama (`src/marts_panorama.py`)
+
+### `data/marts/empresas_uso_ia.parquet` — indicador H9 da TIC Empresas, 2024 e 2025 (18 linhas)
+| Coluna | Tipo | O que é |
+|---|---|---|
+| `fonte` | texto | `base_por_empresa` (nossa estimativa) ou `tabelas_publicadas` (os 3 setores agrupados em "Serviços", só como dado publicado) |
+| `fonte_rotulo` | texto | a mesma fonte, por extenso |
+| `recorte_tipo` | texto | `Total`, `Setor`, `Porte` ou `Região` |
+| `recorte` | texto | rótulo original do Cetic (ex.: "De 250 pessoas ocupadas ou mais") |
+| `rotulo` | texto | rótulo exibido no painel (ver tabela abaixo) |
+| `p_2024`, `p_2025` | número | % das empresas que usaram IA |
+| `m_2024`, `m_2025` | número | margem de erro de 95%, em pontos |
+| `n_2024`, `n_2025` | número | empresas na amostra |
+| `dif`, `m_dif` | número | variação de 2024 a 2025 e a margem dela, √(m₂₀₂₄² + m₂₀₂₅²) |
+| `cresceu`, `no_limite` | lógico | variação maior que a margem; variação conclusiva perto da margem (Construção) |
+| `status_variacao` | texto | `conclusiva`, `no limite da margem` ou `dentro da margem` |
+| `variacao_texto` | texto | texto do rótulo da tela 5 (ex.: "+11,8 ±5,8") |
+
+Rótulos de porte, do Cetic para o painel (11/12/2026: "250 ou mais pessoas" passou a "250 pessoas ou mais"):
+
+| Cetic (`recorte`) | Painel (`rotulo`) |
+|---|---|
+| De 10 a 49 pessoas ocupadas | 10 a 49 pessoas |
+| De 50 a 249 pessoas ocupadas | 50 a 249 pessoas |
+| De 250 pessoas ocupadas ou mais | 250 pessoas ou mais |
+
+O painel compara `rotulo` com um texto em duas medidas: "Cor barra T5" (barra roxa: Informação e comunicação, 250 pessoas ou mais, Norte) e "Composição" (Serviços (3 setores)). Ao trocar um rótulo aqui, troque também no `gerar_pbip.py`.
+
+### `data/marts/microsoft_ai_diffusion.parquet` — Microsoft AI Diffusion, atualização do 2º tri. de 2026 (148 linhas)
+| Coluna | Tipo | O que é |
+|---|---|---|
+| `economia`, `economia_pt` | texto | nome no arquivo da Microsoft e em português |
+| `tipo` | texto | `Brasil`, `América Latina`, `Outros` ou `Mundo` |
+| `america_latina` | lógico | um dos 19 países de língua espanhola ou portuguesa do arquivo |
+| `posicao_mundo` | inteiro | posição entre as 147 economias no 2º tri. de 2026 (vazio no Mundo) |
+| `h1_2025`, `h2_2025`, `q1_2026`, `q2_2026` | número | % da população de 15 a 64 anos que usou IA (telemetria, sem margem) |
+
+A linha `Mundo` vem da tabela de regiões do relatório em PDF (ponderada pela população de 15 a 64 anos), não do CSV.

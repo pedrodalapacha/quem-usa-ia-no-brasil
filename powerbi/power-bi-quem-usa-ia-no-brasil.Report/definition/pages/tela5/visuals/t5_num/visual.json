@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t5_num",
   "position": {
-    "x": 57,
-    "y": 360,
+    "x": 57.5,
+    "y": 350,
     "z": 1100,
     "width": 560,
     "height": 122,

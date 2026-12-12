@@ -4,10 +4,10 @@
   "position": {
     "x": 57,
     "y": 383,
-    "z": 800,
+    "z": 900,
     "width": 560,
     "height": 35,
-    "tabOrder": 800
+    "tabOrder": 900
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,7 @@
                     "value": "Mundo · tela 2 · estimativa (telemetria)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "16pt",
                       "color": "#5F5A78"
                     }
                   }

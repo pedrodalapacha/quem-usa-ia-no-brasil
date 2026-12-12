@@ -3,10 +3,10 @@
   "name": "t3_nota",
   "position": {
     "x": 710,
-    "y": 880,
+    "y": 840,
     "z": 1900,
     "width": 1150,
-    "height": 110,
+    "height": 157,
     "tabOrder": 1900
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Com o resto do perfil igual, sem diferença conclusiva: sexo, região e cor ou raça (sem ajuste, pessoas pretas e pardas usam menos; a diferença acompanha classe, escolaridade e área, que também são desigualdades raciais). Só efeitos significativos após correção de Holm (17 testes); intervalos de 95% e percentuais sem ajuste na dica de cada barra. Associação, não causa. O modelo usa 16 anos ou mais; o pré-registrado, com 10 a 15 anos, está no notebook.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
+                      "fontSize": "14pt",
                       "color": "#5F5A78"
                     }
                   }
@@ -35,7 +35,7 @@
                     "value": "Fonte: dados de TIC Domicílios 2025, Cetic.br/NIC.br (CC BY 4.0). Cálculos de Pedro Christo Reis. Margens com 200 pesos de réplica.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
+                      "fontSize": "14pt",
                       "color": "#5F5A78"
                     }
                   }

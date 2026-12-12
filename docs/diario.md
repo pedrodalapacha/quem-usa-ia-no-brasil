@@ -291,3 +291,47 @@
   - Porte e Região do seletor não foram conferidos por print. Gerei o painel com outro padrão, mas a recarga não mudou a seleção.
   - Um encadeamento de comandos recarregou o Desktop com `hasUnsavedChanges: true` (o filtro por texto não parou a sequência). Não havia edição de Pedro pendente. Daqui em diante, a recarga só segue com o status conferido num passo separado.
   - A faixa "tabelas calculadas precisam ser atualizadas" continua no Desktop: Pedro clica em "Atualizar agora" e salva.
+
+## 11/12/2026 — Fontes e contraste do ajuste manual levados ao gerador
+
+**O que foi feito**
+- O Pedro ajustou à mão no Desktop: tirou o indicador "x de 6" e aumentou as fontes. Por tipo de texto: subtítulo 16pt, rótulo de seção 16pt, texto de apoio e fatos 16pt, notas e fontes 14pt, eixo e itens do seletor 16, rótulos de dados 15, número de contexto da tela 3 32pt. As cores dos textos não mudaram no arquivo.
+- Os tamanhos viraram constantes no `gerar_pbip.py` (T_SUB, T_ROT, T_CORPO, T_NOTA, T_EIXO, T_DADOS) e entraram no tema. As posições ajustadas à mão ficam em POSICAO_MANUAL.
+- O gerador agora para se houver texto em Neblina (#A8A3BE, contraste de 2,2:1) e confere se o cinza das notas (#5F5A78) tem pelo menos 4,5:1 sobre #F6F5FB (tem 6,0:1). Os números do índice da tela 1 saíram da Neblina.
+- Barra roxa na tela 5: passou a ser a maior de cada recorte (Informação e comunicação, 250 ou mais pessoas, Norte), como o Pedro marcou à mão.
+- Ajustes pendentes:
+  - o botão "próxima →" não aparecia: o texto do botão precisa de duas entradas (`show` sem seletor; estilo com o seletor `default`) e da forma (`tileShape`);
+  - link clicável para o GitHub no rodapé da tela 6;
+  - índice da tela 1 clicável, com botões transparentes;
+  - composição de "Serviços (3 setores)" na dica da barra;
+  - a página de dica já estava oculta no modo de leitura.
+- Com 14pt, as notas das telas 1 a 5 ficavam com barra de rolagem: as caixas ganharam altura e os gráficos encolheram de 20 a 40 px.
+
+**Como verificar**
+- A comparação entre o arquivo gerado e a cópia salva pelo Pedro, visual por visual, deu igual. Sobraram só o ruído do Desktop e as mudanças intencionais listadas acima.
+- `powerbi-report-author validate`: 0 erros; 35 avisos de altura de caixa, nas alturas que o Pedro deixou. Os prints não mostram barra de rolagem.
+- Prints das 6 telas conferidos depois da recarga.
+
+## 11/12/2026 — Revisão dos prints v7_r3 (telas 3 a 6)
+
+**O que foi feito**
+- **Tela 3:** sinal de menos tipográfico (−, U+2212) no formato dos efeitos e dos intervalos de confiança.
+- **Tela 4:** o 18,6% passou de cartão (centralizado) a texto ligado à medida "T4 só conhecer texto", alinhado à esquerda como o +28,0.
+- **Tela 5:**
+  - o aviso da H9 ficou só no subtítulo;
+  - saíram os asteriscos e a nota com asterisco;
+  - o fato de apoio passou a ser "14,9% · empresas de 10 a 49 pessoas, 2025 (±1,9)";
+  - o texto do número grande ficou "usaram IA em 2025 (±3,8)." (o 14,9% foi para o fato);
+  - o rótulo virou "EMPRESAS COM 250 PESSOAS OU MAIS" e o porte no mart virou "250 pessoas ou mais";
+  - o "+4,5 ±2,3" ficou alinhado à esquerda.
+- **Seletor da tela 5:** testei o seletor de botões (`advancedSlicerVisual`), com sublinhado roxo no item selecionado. Saiu quebrado e o Pedro preferiu o seletor clássico de antes, que voltou. Com ele, o item selecionado continua com o cinza-padrão.
+- **Tela 6:** o link do GitHub virou um botão "→" em Ipê-roxo (WebUrl), no estilo dos outros links do rodapé.
+- **Busca pelo rótulo antigo do porte:**
+  - só a medida "Cor barra T5" usava o texto, e foi corrigida no gerador;
+  - "pessoas ocupadas" fica como rótulo original do Cetic no mart e como definição do universo nos docs;
+  - o `docs/dicionario_de_dados.md` ganhou a seção dos marts do panorama.
+
+**Como verificar**
+- `validate`: 0 erros.
+- Comparação com a cópia salva pelo Pedro: nenhuma edição manual perdida.
+- Prints das telas 3 a 6 conferidos depois da atualização dos dados.

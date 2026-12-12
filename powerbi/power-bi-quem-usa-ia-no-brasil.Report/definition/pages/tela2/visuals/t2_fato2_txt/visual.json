@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t2_fato2_txt",
   "position": {
-    "x": 57,
-    "y": 815,
+    "x": 57.5,
+    "y": 847.5,
     "z": 1700,
     "width": 540,
-    "height": 50,
+    "height": 75,
     "tabOrder": 1700
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Equador e El Salvador: o Brasil está praticamente empatado com os dois.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "16pt",
                       "color": "#1E1E2E"
                     }
                   }

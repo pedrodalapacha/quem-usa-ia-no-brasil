@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t5_seg",
   "position": {
-    "x": 57,
-    "y": 208,
+    "x": 45,
+    "y": 207.5,
     "z": 800,
-    "width": 360,
-    "height": 50,
+    "width": 380,
+    "height": 77.5,
     "tabOrder": 800
   },
   "visual": {
@@ -152,7 +152,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "16D"
                 }
               }
             }

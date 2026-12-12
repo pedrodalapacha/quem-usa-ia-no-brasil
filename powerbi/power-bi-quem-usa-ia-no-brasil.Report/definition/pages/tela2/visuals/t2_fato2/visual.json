@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t2_fato2",
   "position": {
-    "x": 57,
-    "y": 760,
+    "x": 57.5,
+    "y": 767.5,
     "z": 1600,
     "width": 520,
     "height": 59,

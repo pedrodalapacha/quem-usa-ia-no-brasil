@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t2_rot",
   "position": {
-    "x": 57,
-    "y": 315,
+    "x": 57.5,
+    "y": 257.5,
     "z": 800,
     "width": 520,
     "height": 36,
@@ -22,7 +22,7 @@
                     "value": "BRASIL, 2º TRI. DE 2026",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "16pt",
                       "color": "#5F5A78",
                       "fontWeight": "bold"
                     }

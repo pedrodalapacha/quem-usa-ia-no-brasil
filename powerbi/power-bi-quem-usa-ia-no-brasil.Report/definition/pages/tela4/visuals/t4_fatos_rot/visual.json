@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t4_fatos_rot",
   "position": {
-    "x": 57,
-    "y": 605,
+    "x": 57.5,
+    "y": 585,
     "z": 1200,
     "width": 520,
     "height": 36,
@@ -22,7 +22,7 @@
                     "value": "FATOS DE APOIO",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "16pt",
                       "color": "#5F5A78",
                       "fontWeight": "bold"
                     }

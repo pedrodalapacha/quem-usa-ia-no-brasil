@@ -4,10 +4,10 @@
   "position": {
     "x": 57,
     "y": 950,
-    "z": 2600,
+    "z": 2700,
     "width": 1800,
     "height": 36,
-    "tabOrder": 2600
+    "tabOrder": 2700
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,7 @@
                     "value": "Estimativas com margem de 95%, exceto a Microsoft (telemetria). São associações, não causas.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
+                      "fontSize": "14pt",
                       "color": "#5F5A78"
                     }
                   }

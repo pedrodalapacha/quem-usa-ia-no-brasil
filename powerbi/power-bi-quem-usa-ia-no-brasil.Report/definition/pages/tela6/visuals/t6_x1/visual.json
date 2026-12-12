@@ -4,10 +4,10 @@
   "position": {
     "x": 640,
     "y": 523,
-    "z": 1500,
+    "z": 1600,
     "width": 1225,
     "height": 70,
-    "tabOrder": 1500
+    "tabOrder": 1600
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,7 @@
                     "value": "Pontos na chance de usar IA (superior × médio; 60+ × 25 a 34), com perfis parecidos. A TIC Domicílios tem um só ano (32,5% em 2025): aqui não dá para dizer se avança.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
+                      "fontSize": "16pt",
                       "color": "#1E1E2E"
                     }
                   }

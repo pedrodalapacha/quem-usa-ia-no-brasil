@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "t2_num_txt",
   "position": {
-    "x": 57,
-    "y": 490,
+    "x": 57.5,
+    "y": 452.5,
     "z": 1000,
     "width": 540,
     "height": 60,
@@ -22,7 +22,7 @@
                     "value": "contra 18,8% no mundo. Era 15,6% em meados de 2025.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
+                      "fontSize": "16pt",
                       "color": "#1E1E2E"
                     }
                   }

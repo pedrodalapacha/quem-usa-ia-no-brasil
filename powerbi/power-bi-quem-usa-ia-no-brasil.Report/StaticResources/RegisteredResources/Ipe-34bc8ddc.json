@@ -1,5 +1,5 @@
 {
-  "name": "Ipe-05588925.json",
+  "name": "Ipe-34bc8ddc.json",
   "dataColors": [
     "#6C4CF0",
     "#A8A3BE",
@@ -14,12 +14,17 @@
     "title": {
       "fontFace": "Segoe UI",
       "color": "#1E1E2E",
-      "fontSize": 14
+      "fontSize": 16
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "color": "#5F5A78",
+      "fontSize": 16
     },
     "label": {
       "fontFace": "Segoe UI",
       "color": "#1E1E2E",
-      "fontSize": 11
+      "fontSize": 16
     },
     "callout": {
       "fontFace": "Segoe UI",
@@ -67,6 +72,53 @@
               }
             },
             "transparency": 0
+          }
+        ]
+      }
+    },
+    "barChart": {
+      "*": {
+        "categoryAxis": [
+          {
+            "fontSize": 16,
+            "labelColor": {
+              "solid": {
+                "color": "#1E1E2E"
+              }
+            }
+          }
+        ],
+        "labels": [
+          {
+            "fontSize": 15,
+            "color": {
+              "solid": {
+                "color": "#1E1E2E"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [
+          {
+            "textSize": 16,
+            "fontColor": {
+              "solid": {
+                "color": "#1E1E2E"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "text": [
+          {
+            "fontSize": 16
           }
         ]
       }

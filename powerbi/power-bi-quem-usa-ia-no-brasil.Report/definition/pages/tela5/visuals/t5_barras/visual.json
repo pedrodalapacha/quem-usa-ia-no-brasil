@@ -4,10 +4,10 @@
   "position": {
     "x": 710,
     "y": 390,
-    "z": 2400,
+    "z": 2300,
     "width": 1110,
-    "height": 470,
-    "tabOrder": 2400
+    "height": 440,
+    "tabOrder": 2300
   },
   "visual": {
     "visualType": "barChart",
@@ -136,6 +136,20 @@
               },
               "queryRef": "Medidas.Empresas na amostra em 2025",
               "nativeQueryRef": "Empresas na amostra em 2025"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Composição"
+                }
+              },
+              "queryRef": "Medidas.Composição",
+              "nativeQueryRef": "Composição"
             }
           ]
         }
@@ -215,7 +229,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "15D"
                 }
               }
             }
@@ -275,7 +289,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "16D"
                 }
               }
             },

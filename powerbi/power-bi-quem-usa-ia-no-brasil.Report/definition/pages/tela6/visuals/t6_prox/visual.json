@@ -4,10 +4,10 @@
   "position": {
     "x": 1250,
     "y": 840,
-    "z": 2500,
+    "z": 2600,
     "width": 610,
     "height": 90,
-    "tabOrder": 2500
+    "tabOrder": 2600
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,7 @@
                     "value": "Medir o avanço entre pessoas com a próxima TIC Domicílios; modelos de IA mais usados; resposta do Cetic sobre os fatores de variância.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "14pt",
                       "color": "#1E1E2E"
                     }
                   }
