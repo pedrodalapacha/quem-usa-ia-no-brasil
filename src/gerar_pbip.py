@@ -16,8 +16,16 @@ SM = BASE / f"{NOME}.SemanticModel" / "definition"
 RP = BASE / f"{NOME}.Report"
 DEF = RP / "definition"
 
-TINTA, TINTA2, FILETE, PLANO = "#1E1E2E", "#5F5A78", "#E4E2EE", "#F6F5FB"
-DESTAQUE, NEBLINA = "#6C4CF0", "#A8A3BE"
+# Paleta Ipê quente (aprovada em 11/12/2026 a partir da prévia da tela 2)
+TINTA = "#3D1C5C"     # ameixa: título (linha 1), números de apoio e corpo
+TINTA2 = "#84618F"    # malva: subtítulos, rótulos de seção, notas e fontes
+FILETE = TINTA2       # filetes na mesma malva
+PLANO = "#FFFAF3"     # fundo: tom quase branco derivado de #FFDBAE
+DESTAQUE = "#6C4CF0"  # Ipê-roxo: 2ª linha do título, número grande, barras e rótulos que provam o título, texto dos links
+NEBLINA = "#A8A3BE"   # barras comuns
+CORAL = "#E8694A"     # só marca de referência: a barra "Mundo" da tela 2 (3:1 sobre o fundo)
+PESSEGO = "#FFC08A"   # só o sublinhado dos links
+SO_MARCA = {NEBLINA, CORAL, PESSEGO}  # cores que nunca vão em texto
 # fontes no formato que o Power BI grava, com a lista de reserva (sem ela o cartão cai numa fonte serifada)
 FONTE_TEXTO = "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
 FONTE_NUMERO = "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
@@ -43,8 +51,26 @@ def contraste(c1, c2):
     return (b + 0.05) / (a + 0.05)
 
 
-# regra: notas e fontes num cinza com contraste de pelo menos 4,5:1 sobre o fundo
-assert contraste(TINTA2, PLANO) >= 4.5, "TINTA2 sem contraste para notas e fontes"
+def cor_de_texto(c, t="(sem texto)"):
+    """Regra: nenhum texto em Neblina, coral ou pêssego, e todo texto com pelo menos 4,5:1 sobre o fundo."""
+    assert c.upper() not in SO_MARCA, f"texto em cor só de marca ({c}): {t!r}"
+    assert contraste(c, PLANO) >= 4.5, f"texto sem contraste 4,5:1 ({c}, {contraste(c, PLANO):.2f}): {t!r}"
+    return c
+
+
+for c in (TINTA, TINTA2, DESTAQUE):
+    cor_de_texto(c)
+assert contraste(CORAL, PLANO) >= 3, "coral abaixo de 3:1 para marca de gráfico"
+
+
+def largura_texto(t, pt, negrito=True):
+    """Largura aproximada do texto em px da tela (1 pt = 4/3 px), pela Segoe UI instalada no Windows."""
+    try:
+        from PIL import ImageFont
+        f = ImageFont.truetype("segoeuib.ttf" if negrito else "segoeui.ttf", round(pt * 4 / 3))
+        return f.getlength(t)
+    except (ImportError, OSError):
+        return len(t) * pt * 4 / 3 * 0.58
 
 # Posições ajustadas à mão no Desktop (11/12/2026): nome do visual -> campos de position que mudam.
 POSICAO_MANUAL = {
@@ -268,7 +294,7 @@ MEDIDAS = [
     ("Uso de IA no 2º tri. de 2026", "IF(NOT ISBLANK(SELECTEDVALUE(Mundo[economia_pt])), MAX(Mundo[q2_2026]))", P),
     ("Em meados de 2025", "IF(NOT ISBLANK(SELECTEDVALUE(Mundo[economia_pt])), MAX(Mundo[h1_2025]))", P),
     ("Posição entre 147 economias", "IF(NOT ISBLANK(SELECTEDVALUE(Mundo[economia_pt])), MAX(Mundo[posicao_mundo]))", '0"º"'),
-    ("Cor Mundo", f'SWITCH(SELECTEDVALUE(Mundo[tipo]), "Brasil", "{DESTAQUE}", "Mundo", "{TINTA2}", "{NEBLINA}")', None),
+    ("Cor Mundo", f'SWITCH(SELECTEDVALUE(Mundo[tipo]), "Brasil", "{DESTAQUE}", "Mundo", "{CORAL}", "{NEBLINA}")', None),
     # ---------- tela 3 (Quem usa)
     ("Efeito", "VAR r = SELECTEDVALUE(Efeitos[rotulo]) RETURN IF(NOT ISBLANK(r), MAX(Efeitos[efeito_pp]))", '+0.0;"−"0.0;0.0'),  # menos tipográfico (U+2212)
     ("IC inferior", "IF(NOT ISBLANK(SELECTEDVALUE(Efeitos[rotulo])), MAX(Efeitos[ic_inf]))", '+0.0;"−"0.0;0.0'),  # menos tipográfico (U+2212)
@@ -307,8 +333,8 @@ MEDIDAS += [
     ("Composição", 'IF(SELECTEDVALUE(Empresas[rotulo]) = "Serviços (3 setores)", "Transporte; imobiliárias, profissionais e administrativas; artes e outros serviços (valores de cada um na nota abaixo do gráfico)")', None),
     # roxo: a maior barra de cada recorte (setor, porte e região), como o Pedro marcou à mão
     ("Cor barra T5", f'IF(SELECTEDVALUE(Empresas[rotulo]) IN {{"Informação e comunicação", "250 pessoas ou mais", "Norte"}}, "{DESTAQUE}", "{NEBLINA}")', None),
-    # variação conclusiva (inclusive Construção, no limite) em roxo; dentro da margem em cinza escuro
-    ("Cor rótulo T5", f'IF(SELECTEDVALUE(Empresas[status_variacao]) = "dentro da margem", "{TINTA2}", "{DESTAQUE}")', None),
+    # variação conclusiva (inclusive Construção, no limite) em roxo; dentro da margem em malva (cores de texto, passam na regra)
+    ("Cor rótulo T5", f'IF(SELECTEDVALUE(Empresas[status_variacao]) = "dentro da margem", "{cor_de_texto(TINTA2)}", "{cor_de_texto(DESTAQUE)}")', None),
 ]
 
 SM.joinpath("tables").mkdir(parents=True, exist_ok=True)
@@ -399,8 +425,9 @@ def texto(pagina, nome, x, y, w, h, runs, alinhar="left", fixo=False):
             atual = []
             continue
         t, tam, c, neg = r[:4]
-        # regra: texto nunca em Neblina (2,2:1 sobre o fundo); o quadrado de legenda (■) é marca, não texto
-        assert c.upper() != NEBLINA or not t.replace("■", "").strip(), f"texto em Neblina: {t!r}"
+        # regra de cor de texto; o quadrado de legenda (■) é marca, não texto
+        if t.replace("■", "").strip():
+            cor_de_texto(c, t)
         estilo = {"fontFamily": "Segoe UI", "fontSize": f"{tam}pt", "color": c}
         if neg:
             estilo["fontWeight"] = "bold"
@@ -416,6 +443,7 @@ def texto(pagina, nome, x, y, w, h, runs, alinhar="left", fixo=False):
 
 def titulo_dinamico(pagina, nome, x, y, w, h, nome_medida, tam, c, neg=True):
     """Texto ligado a uma medida: forma sem preenchimento com o título vindo da medida."""
+    cor_de_texto(c, nome)
     add(pagina, nome, x, y, w, h,
         {"visualType": "shape", "objects": {"fill": [{"properties": {"show": L("false")}}],
                                             "outline": [{"properties": {"show": L("false")}}]}},
@@ -424,9 +452,11 @@ def titulo_dinamico(pagina, nome, x, y, w, h, nome_medida, tam, c, neg=True):
                                    "alignment": L("'left'"), "titleWrap": L("true"), "fontFamily": L(FONTE_TEXTO)}}]})
 
 
-def filete(pagina, nome, x, y, w, h=2):
+def filete(pagina, nome, x, y, w, h=2, c=FILETE):
     add(pagina, nome, x, y, w, h,
-        {"visualType": "shape", "objects": {"fill": [{"properties": {"show": L("true"), "fillColor": cor(FILETE), "transparency": L("0D")}}],
+        # a cor da forma só vale com o seletor "default"; sem ele, a forma usa a 1ª cor do tema (roxo)
+        {"visualType": "shape", "objects": {"fill": [{"properties": {"show": L("true"), "fillColor": cor(c), "transparency": L("0D")},
+                                                      "selector": {"id": "default"}}],
                                             "outline": [{"properties": {"show": L("false")}}]}})
 
 
@@ -434,6 +464,7 @@ def cartao(pagina, nome, x, y, w, h, nome_medida, tam, c, dica_pagina=None):
     extra = None
     if dica_pagina:
         extra = {"visualTooltip": [{"properties": {"show": L("true"), "type": L("'Canvas'"), "section": L(f"'{dica_pagina}'")}}]}
+    cor_de_texto(c, nome)
     add(pagina, nome, x, y, w, h,
         {"visualType": "card",
          "query": {"queryState": {"Values": {"projections": [proj(medida(nome_medida))]}}},
@@ -482,7 +513,7 @@ def segmentador(pagina, nome, x, y, w, h, tabela, col, padrao):
                              "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "s"}}, "Property": col}}],
                              "Values": [[{"Literal": {"Value": f"'{padrao}'"}}]]}}}]}}}}],
                      "header": [{"properties": {"show": L("false")}}],
-                     "items": [{"properties": {"fontColor": cor(TINTA), "textSize": L(f"{T_EIXO}D")}}]}})
+                     "items": [{"properties": {"fontColor": cor(TINTA), "textSize": L(f"{T_EIXO}D"), "background": cor(PLANO)}}]}})
 
 
 def link_pagina(pagina, nome, x, y, w, h, destino, dica):
@@ -496,6 +527,9 @@ def link_pagina(pagina, nome, x, y, w, h, destino, dica):
                      "outline": [{"properties": {"show": L("false")}}]}},
         {"visualLink": [{"properties": {"show": L("true"), "type": L("'PageNavigation'"), "navigationSection": L(f"'{destino}'"),
                                         "tooltip": L(f"'{dica}'")}}]})
+
+
+FOLGA_BOTAO = 10  # espaço entre o texto alinhado à direita e a borda do botão (conferido no print)
 
 
 def botao_proxima(pagina, nome, rotulo, destino, url=None, x=1560, w=303):
@@ -514,6 +548,9 @@ def botao_proxima(pagina, nome, rotulo, destino, url=None, x=1560, w=303):
                      "fill": [{"properties": {"show": L("false")}}],
                      "outline": [{"properties": {"show": L("false")}}]}},
         {"visualLink": [{"properties": acao}]})
+    # sublinhado em pêssego sob o texto (o botão não tem sublinhado com cor própria)
+    larg = largura_texto(rotulo, 16)
+    filete(pagina, f"{nome}_sub", x + w - FOLGA_BOTAO - larg, 1050, larg, 3, PESSEGO)
 
 
 def moldura(p, n, l1, l2, sub, rodape, proxima, link=None):
@@ -595,7 +632,7 @@ barras(p, "t2_barras", 710, 355, 1110, 525, coluna("Mundo", "economia_pt"), "Uso
        dicas=("Em meados de 2025", "Posição entre 147 economias"), ordenar_por=medida("Uso de IA no 2º tri. de 2026"),
        desc=True)
 texto(p, "t2_nota", 710, 890, 1150, 100, [
-    ("Mundo (barra escura): valor do relatório, ponderado pela população de 15 a 64 anos; a média simples dos 147 países seria 19,9%. "
+    ("Mundo (barra coral): valor do relatório, ponderado pela população de 15 a 64 anos; a média simples dos 147 países seria 19,9%. "
      "América Latina: os 19 países de língua espanhola ou portuguesa do arquivo. A telemetria mede o uso dos produtos da Microsoft "
      "e não se compara com pesquisas como a TIC.", T_NOTA, TINTA2, False), None, (FONTE_MS, T_NOTA, TINTA2, False)])
 
@@ -670,7 +707,7 @@ texto(p, "t5_fato2", 57, 762, 520, 50, [("+4,5 ±2,3", 26, TINTA, True)])
 texto(p, "t5_fato2_txt", 57, 815, 540, 36, [("pontos no total, de 2024 a 2025", T_CORPO, TINTA, False)], fixo=True)
 filete(p, "t5_vert", 643, 324, 2, 572)
 texto(p, "t5_graf_rot", 710, 315, 1150, 32, [("Uso de IA em 2025 e variação desde 2024, em pontos (± margem)", 16, TINTA, True)])
-texto(p, "t5_leg", 710, 352, 1150, 35, [("Variação conclusiva em roxo; dentro da margem em cinza. Barra roxa: a maior de cada recorte.", T_NOTA, TINTA2, False)], fixo=True)
+texto(p, "t5_leg", 710, 352, 1150, 35, [("Variação conclusiva em roxo; dentro da margem em malva. Barra roxa: a maior de cada recorte.", T_NOTA, TINTA2, False)], fixo=True)
 barras(p, "t5_barras", 710, 390, 1110, 470,
        [coluna("Empresas", "Setor"), coluna("Empresas", "Porte"), coluna("Empresas", "Região")],
        "Uso de IA em 2025", "Cor barra T5", dicas=("Em 2024", "Margem em 2025", "Empresas na amostra em 2025", "Composição"),
@@ -760,7 +797,7 @@ for pid, (nome, w, h) in paginas_def.items():
     "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
     "pageOrder": list(paginas_def), "activePageName": "tela1"}, ensure_ascii=False, indent=2), encoding="utf-8")
 
-# Tema Ipê
+# Tema Ipê (paleta quente)
 tema = {
     "name": "",  # preenchido abaixo: igual ao nome do arquivo
     "dataColors": [DESTAQUE, NEBLINA, TINTA2, "#C9C5DA", TINTA],
@@ -778,7 +815,7 @@ tema = {
         # padrões dos gráficos e do seletor (os visuais gerados também trazem esses valores explícitos)
         "barChart": {"*": {"categoryAxis": [{"fontSize": T_EIXO, "labelColor": {"solid": {"color": TINTA}}}],
                            "labels": [{"fontSize": T_DADOS, "color": {"solid": {"color": TINTA}}}]}},
-        "slicer": {"*": {"items": [{"textSize": T_EIXO, "fontColor": {"solid": {"color": TINTA}}}]}},
+        "slicer": {"*": {"items": [{"textSize": T_EIXO, "fontColor": {"solid": {"color": TINTA}}, "background": {"solid": {"color": PLANO}}}]}},
         "textbox": {"*": {"text": [{"fontSize": T_CORPO}]}},
     },
 }

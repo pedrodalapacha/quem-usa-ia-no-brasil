@@ -335,3 +335,28 @@
 - `validate`: 0 erros.
 - Comparação com a cópia salva pelo Pedro: nenhuma edição manual perdida.
 - Prints das telas 3 a 6 conferidos depois da atualização dos dados.
+
+## 11/12/2026 — Paleta Ipê quente em todas as telas
+
+**O que foi feito**
+- Prévia da tela 2 (PNG, fora do repositório) aprovada pelo Pedro; os commits até `c886ffa` foram para o `wip-panorama`.
+- Paleta no `gerar_pbip.py` e no tema:
+  - fundo #FFFAF3, um tom quase branco derivado de #FFDBAE;
+  - título (linha 1), números de apoio e corpo em ameixa #3D1C5C;
+  - subtítulos, rótulos de seção, filetes e notas em malva #84618F;
+  - Ipê-roxo #6C4CF0 só na 2ª linha do título, no número grande, nas barras e rótulos que provam o título e no texto dos links;
+  - links com sublinhado em pêssego #FFC08A (uma forma de 3 px sob o texto, com a largura medida pela Segoe UI);
+  - barras comuns em Neblina; coral #E8694A (3:1) só na barra "Mundo" da tela 2, e a nota passou a dizer "barra coral".
+- Regra no gerador (`cor_de_texto`): nenhum texto em Neblina, coral ou pêssego, e todo texto com pelo menos 4,5:1 sobre o fundo. Vale para caixas de texto, títulos ligados a medida, cartões e a medida de cor dos rótulos da tela 5.
+- Os filetes saíam na 1ª cor do tema porque a cor da forma só vale com o seletor "default". Agora levam o seletor e aparecem na cor definida.
+- Tela 5: a legenda diz "dentro da margem em malva".
+
+**Contraste sobre #FFFAF3:** ameixa 13,3:1; Ipê-roxo 5,15:1; malva 4,95:1; coral 3,0:1 (marca); Neblina 2,3:1 (marca); pêssego 1,5:1 (marca).
+
+**Limites:** o seletor clássico da tela 5 ignora a cor de fundo dos botões, que ficam brancos, e o item selecionado continua no cinza-padrão.
+
+**Como verificar**
+- Antes de gerar: Desktop salvo, e a comparação com a cópia salva mostrou só ruído do Desktop (ordem, aspas, marcas `active`, filtro do seletor reescrito).
+- A medida "Uso de IA no 2º tri. de 2026" voltou com `formatString: 0.0"%"`, conferida no TMDL e no modelo aberto.
+- "Cor Mundo" devolve #E8694A para "Mundo" no modelo aberto (consulta DAX).
+- `validate`: 0 erros e 35 avisos de altura, como antes.

@@ -43,6 +43,11 @@
     },
     {
       "source": "t5_barras",
+      "target": "tela5_proxima_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t5_barras",
       "target": "t5_seg",
       "type": "NoFilter"
     },

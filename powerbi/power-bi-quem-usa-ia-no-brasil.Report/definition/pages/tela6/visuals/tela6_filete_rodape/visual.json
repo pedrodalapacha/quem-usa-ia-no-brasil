@@ -27,7 +27,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E4E2EE'"
+                      "Value": "'#84618F'"
                     }
                   }
                 }
@@ -40,6 +40,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ],

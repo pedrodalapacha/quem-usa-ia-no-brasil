@@ -4,10 +4,10 @@
   "position": {
     "x": 710,
     "y": 395,
-    "z": 1800,
+    "z": 1900,
     "width": 1110,
     "height": 440,
-    "tabOrder": 1800
+    "tabOrder": 1900
   },
   "visual": {
     "visualType": "barChart",
@@ -162,7 +162,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E1E2E'"
+                      "Value": "'#3D1C5C'"
                     }
                   }
                 }
@@ -193,7 +193,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E1E2E'"
+                      "Value": "'#3D1C5C'"
                     }
                   }
                 }

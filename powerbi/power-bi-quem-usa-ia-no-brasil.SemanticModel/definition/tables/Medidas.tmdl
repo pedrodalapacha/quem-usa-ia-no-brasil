@@ -9,7 +9,7 @@ table Medidas
 	measure 'Posição entre 147 economias' = IF(NOT ISBLANK(SELECTEDVALUE(Mundo[economia_pt])), MAX(Mundo[posicao_mundo]))
 		formatString: 0"º"
 
-	measure 'Cor Mundo' = SWITCH(SELECTEDVALUE(Mundo[tipo]), "Brasil", "#6C4CF0", "Mundo", "#5F5A78", "#A8A3BE")
+	measure 'Cor Mundo' = SWITCH(SELECTEDVALUE(Mundo[tipo]), "Brasil", "#6C4CF0", "Mundo", "#E8694A", "#A8A3BE")
 
 	measure Efeito = VAR r = SELECTEDVALUE(Efeitos[rotulo]) RETURN IF(NOT ISBLANK(r), MAX(Efeitos[efeito_pp]))
 		formatString: +0.0;"−"0.0;0.0
@@ -76,7 +76,7 @@ table Medidas
 
 	measure 'Cor barra T5' = IF(SELECTEDVALUE(Empresas[rotulo]) IN {"Informação e comunicação", "250 pessoas ou mais", "Norte"}, "#6C4CF0", "#A8A3BE")
 
-	measure 'Cor rótulo T5' = IF(SELECTEDVALUE(Empresas[status_variacao]) = "dentro da margem", "#5F5A78", "#6C4CF0")
+	measure 'Cor rótulo T5' = IF(SELECTEDVALUE(Empresas[status_variacao]) = "dentro da margem", "#84618F", "#6C4CF0")
 
 	column x
 		dataType: string

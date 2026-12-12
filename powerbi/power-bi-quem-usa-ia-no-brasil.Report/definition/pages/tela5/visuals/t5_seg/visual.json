@@ -4,10 +4,10 @@
   "position": {
     "x": 45,
     "y": 207.5,
-    "z": 800,
+    "z": 900,
     "width": 380,
     "height": 77.5,
-    "tabOrder": 800
+    "tabOrder": 900
   },
   "visual": {
     "visualType": "slicer",
@@ -143,7 +143,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E1E2E'"
+                      "Value": "'#3D1C5C'"
                     }
                   }
                 }
@@ -153,6 +153,17 @@
               "expr": {
                 "Literal": {
                   "Value": "16D"
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFAF3'"
+                    }
+                  }
                 }
               }
             }

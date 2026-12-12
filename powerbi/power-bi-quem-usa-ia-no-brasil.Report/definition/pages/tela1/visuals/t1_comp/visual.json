@@ -4,10 +4,10 @@
   "position": {
     "x": 57,
     "y": 712,
-    "z": 1900,
+    "z": 2000,
     "width": 1140,
     "height": 60,
-    "tabOrder": 1900
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "textbox",
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "16pt",
-                      "color": "#1E1E2E"
+                      "color": "#3D1C5C"
                     }
                   }
                 ],

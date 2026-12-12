@@ -4,10 +4,10 @@
   "position": {
     "x": 710,
     "y": 865,
-    "z": 2100,
+    "z": 2200,
     "width": 1150,
     "height": 130,
-    "tabOrder": 2100
+    "tabOrder": 2200
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Mundo (barra escura): valor do relatório, ponderado pela população de 15 a 64 anos; a média simples dos 147 países seria 19,9%. América Latina: os 19 países de língua espanhola ou portuguesa do arquivo. A telemetria mede o uso dos produtos da Microsoft e não se compara com pesquisas como a TIC.",
+                    "value": "Mundo (barra coral): valor do relatório, ponderado pela população de 15 a 64 anos; a média simples dos 147 países seria 19,9%. América Latina: os 19 países de língua espanhola ou portuguesa do arquivo. A telemetria mede o uso dos produtos da Microsoft e não se compara com pesquisas como a TIC.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
-                      "color": "#5F5A78"
+                      "color": "#84618F"
                     }
                   }
                 ],
@@ -36,7 +36,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
-                      "color": "#5F5A78"
+                      "color": "#84618F"
                     }
                   }
                 ],

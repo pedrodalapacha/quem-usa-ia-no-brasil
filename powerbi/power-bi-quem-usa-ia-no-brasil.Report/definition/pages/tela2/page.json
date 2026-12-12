@@ -43,6 +43,11 @@
     },
     {
       "source": "t2_barras",
+      "target": "tela2_proxima_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "t2_barras",
       "target": "t2_rot",
       "type": "NoFilter"
     },

@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Ipe-34bc8ddc.json",
+      "name": "Ipe-5b0f3131.json",
       "reportVersionAtImport": {
         "visual": "2.11.0",
         "report": "3.4.0",
@@ -65,8 +65,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "Ipe-34bc8ddc.json",
-          "path": "Ipe-34bc8ddc.json",
+          "name": "Ipe-5b0f3131.json",
+          "path": "Ipe-5b0f3131.json",
           "type": "CustomTheme"
         }
       ]

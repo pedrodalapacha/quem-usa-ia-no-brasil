@@ -4,10 +4,10 @@
   "position": {
     "x": 710,
     "y": 352,
-    "z": 2200,
+    "z": 2300,
     "width": 1150,
     "height": 35,
-    "tabOrder": 2200
+    "tabOrder": 2300
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Variação conclusiva em roxo; dentro da margem em cinza. Barra roxa: a maior de cada recorte.",
+                    "value": "Variação conclusiva em roxo; dentro da margem em malva. Barra roxa: a maior de cada recorte.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
-                      "color": "#5F5A78"
+                      "color": "#84618F"
                     }
                   }
                 ],
