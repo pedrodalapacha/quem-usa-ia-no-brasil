@@ -407,3 +407,21 @@
 **Como verificar**
 - Todos os links relativos do README apontam para arquivos que existem.
 - O PDF tem 6 páginas de 1440×810 pt, cada uma com uma imagem de 1920×1080, sem a página da dica por idade; os filetes do rodapé caem no mesmo lugar nas 6 (y 998–1000, x 58–1863).
+
+## 12/12/2026 — Publicação no GitHub e perfil
+
+**O que foi feito**
+- Push dos 18 commits do `main` local para o `main` do repositório público (`01241db..6c0e7c2`), depois da auditoria: 250 arquivos versionados, `data/raw/` e `data/processed/` só com `.gitkeep`, nenhum `.env` nem `.pbix`, nenhum `C:\Users` no conteúdo dos commits; `expressions.tmdl` continua `S`. O e-mail pessoal aparece só no campo de autor, como nos commits já publicados; o Pedro decidiu não reescrever.
+- Branch `wip-panorama` apagada no GitHub: estava toda contida no `main` (`git branch -r --merged main`; nenhum commit fora). Não havia branch local.
+- Commits novos deste repositório com o e-mail noreply do GitHub (`git config user.email`, só neste repositório).
+- LinkedIn corrigido na seção Autor do README para `https://www.linkedin.com/in/pedro-christo-reis-9001b62b4/` (`5a29ceb`).
+- Descrição e 10 tópicos do repositório colocados pelo Pedro na página do GitHub (o `gh` não está instalado nesta máquina).
+- README do perfil (`pedrodalapacha/pedrodalapacha`): o projeto entrou como o primeiro de "Projetos em destaque", no formato dos outros (título com link, print da tela 1, pergunta, achado e três itens, ferramentas em código), com o e-mail noreply (`4aafba4`).
+
+**Como verificar**
+- Na página do repositório, o README mostra os 3 prints e o link do PDF abre (mesmo tamanho do arquivo local, 1.449.715 bytes).
+- A API pública do GitHub devolve a descrição igual ao texto combinado e os 10 tópicos.
+- `git status -sb` sem diferença em relação a `origin/main` nos dois repositórios.
+
+**Pendência**
+- Investigar por que a exportação nativa para PDF do Desktop encolhe a tela 5 (ver a entrada anterior).
