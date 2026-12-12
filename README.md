@@ -117,4 +117,4 @@ python -m venv .venv
 - **Código:** licença [MIT](LICENSE).
 
 ## Autor
-Pedro Christo Reis · [LinkedIn](https://www.linkedin.com/in/pedro-christo-9001b62b4/)
+Pedro Christo Reis · [LinkedIn](https://www.linkedin.com/in/pedro-christo-reis-9001b62b4/)
