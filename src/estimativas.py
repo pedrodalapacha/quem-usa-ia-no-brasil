@@ -10,8 +10,8 @@ Método (relatório metodológico TIC Domicílios 2025, p. 54–55; conferido co
     3. Variância: var = FATOR × Σ(θᵣ − θ̄)² / (R − 1), com R = 200 e θ̄ = média das 200 réplicas.
     4. Margem de erro (95%) = 1,96 × √var.
 
-    FATOR = 1,3009 é empírico: é o valor que reproduz até a 4ª casa as margens publicadas
-    em M1, M2 e M3. Provisório até a confirmação do Cetic.br (ver docs/dicionario_de_dados.md).
+    FATOR = 1,3009 reproduz até a 4ª casa as margens publicadas em M1, M2 e M3 e foi confirmado
+    pelo Cetic.br: scale = 0.00653728727167566 = 1,3009 × 1/199 (ver docs/dicionario_de_dados.md).
 
 Regra para grupos pequenos (docs/go_no_go.md): um grupo só aparece sozinho com
 n ≥ 300 entrevistados E margem ≤ 7,5 pontos percentuais.
@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 REPS = [f"rep{i}" for i in range(1, 201)]
-FATOR_CETIC = 1.3009  # provisório
+FATOR_CETIC = 1.3009  # confirmado pelo Cetic.br (TIC Domicílios 2025, indivíduos)
 Z_95 = 1.96
 N_MINIMO = 300
 MARGEM_MAXIMA = 7.5  # pontos percentuais

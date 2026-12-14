@@ -162,7 +162,7 @@ def gerar_excel(con: duckdb.DuckDBPyConnection) -> None:
         ["Gerado por src/rodar_sql.py a partir de data/marts/conferencia_cetic.parquet."],
         ["Fonte: Cetic.br/NIC.br, TIC Domicílios 2025, microdados de indivíduos v1.1 e tabelas v1.0 (CC BY 4.0). Dados de: 10/12/2026."],
         ["Universos: M1 = usuários de internet (C3 = 1); M2 = C13A = 1 e M3 = C13A = 0, sem filtrar C3 (como o Cetic)."],
-        ["Margens: 1,96 × raiz(1,3009 × soma(réplica − média das réplicas)² / 199). Fator 1,3009 provisório."],
+        ["Margens: 1,96 × raiz(1,3009 × soma(réplica − média das réplicas)² / 199). Fator 1,3009 confirmado pelo Cetic.br."],
         ["Situação: idêntico (|diferença| < 0,0001), arredondamento (< 0,01) ou divergente. As colunas de diferença e situação são fórmulas."],
         [f"Recortes publicados sem equivalente no projeto (não conferidos): {', '.join(recortes_sem_par)}."],
         [f"Células publicadas com '-' (não resposta ao item; sem número para conferir): {len(CELULAS_HIFEN)}."],

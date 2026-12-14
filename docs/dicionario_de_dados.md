@@ -63,7 +63,7 @@ Fonte: relatório metodológico, p. 54–55. Método de replicação bootstrap (
 Inconsistência do Cetic: M2 e M3 dizem "usuários de internet" no título, mas incluem 133 (M2) e 945 (M3) entrevistados com `C3 ≠ 1`. Em todas, 97/98 ficam no denominador.
 **Decisão:** reproduzir as tabelas publicadas com o universo delas (para conferência) e, na análise própria, usar `C3 == 1` em todas as perguntas, por coerência com a M1. Diferença esperada: < 1 ponto.
 
-**Decisão provisória:** usar `var = 1,3009 × Σ(θᵣ − θ̄)² / (R − 1)`, que reproduz a M1 até a 4ª casa. É a opção conservadora (intervalos mais largos). Status: **empírico, não documentado pelo Cetic** — confirmar com o Cetic antes da publicação.
+**Decisão:** usar `var = 1,3009 × Σ(θᵣ − θ̄)² / (R − 1)`, que reproduz a M1 até a 4ª casa. É a opção conservadora (intervalos mais largos). Status: **confirmado pelo Cetic.br** (14/12/2026) para a TIC Domicílios 2025, indivíduos: `scale = 0.00653728727167566`, equivalente a 1,3009 × 1/199. O projeto usa o valor com 4 casas (1,3009).
 
 ## Marts do panorama (`src/marts_panorama.py`)
 

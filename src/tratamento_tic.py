@@ -150,7 +150,7 @@ def main() -> int:
            f"uso de IA entre usuários = {br(p, 4)}% (M1 publicada: {br(M1_TOTAL_PUBLICADO, 4)}%)", conferencias)
     e = proporcao(usuarios, "usa_ia")
     checar(abs(e.margem - M1_MARGEM_PUBLICADA) < 0.0001,
-           f"margem de erro = {br(e.margem, 4)} (M1 publicada: {br(M1_MARGEM_PUBLICADA, 4)}; fator 1,3009 provisório)",
+           f"margem de erro = {br(e.margem, 4)} (M1 publicada: {br(M1_MARGEM_PUBLICADA, 4)}; fator 1,3009 confirmado pelo Cetic.br)",
            conferencias)
 
     # 5) Gravação

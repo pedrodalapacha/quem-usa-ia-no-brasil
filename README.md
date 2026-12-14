@@ -47,7 +47,7 @@ Cada número vem da sua fonte. As três fontes medem coisas diferentes e não se
 - **Síntese (opinião).** A IA se espalha rápido, mas alcança mais quem já tem mais escolaridade e as empresas maiores.
 
 ## Como os números foram validados
-- **Reprodução das tabelas oficiais.** As tabelas M1 (uso de IA), M2 (finalidade) e M3 (motivos de não uso) do Cetic.br foram recalculadas a partir dos microdados: as proporções batem até a 4ª casa decimal; as margens de erro também, com um fator de escala na variância (1,3009) ainda em confirmação com o Cetic.br.
+- **Reprodução das tabelas oficiais.** As tabelas M1 (uso de IA), M2 (finalidade) e M3 (motivos de não uso) do Cetic.br foram recalculadas a partir dos microdados: as proporções batem até a 4ª casa decimal; as margens de erro também, com um fator de escala na variância (1,3009) confirmado pelo Cetic.br.
 - **Universo único.** Todas as estimativas usam usuários de internet de 10 anos ou mais (`C3 = 1`); o modelo da tela 3 usa 16 anos ou mais (e a dica por idade da tela 4 também). As tabelas publicadas M2 e M3 usam outro universo; a diferença está documentada em [docs/medidas.md](docs/medidas.md).
 - **Regra para grupos pequenos**, decidida antes da análise: um grupo só aparece sozinho com pelo menos 300 entrevistados e margem de erro de até ±7,5 pontos ([docs/go_no_go.md](docs/go_no_go.md)).
 - **Pesos replicados.** Todas as margens de erro usam os 200 pesos de réplica bootstrap da pesquisa, e não a contagem de linhas ([docs/dicionario_de_dados.md](docs/dicionario_de_dados.md)).
@@ -66,7 +66,7 @@ Notas de método de cada tela do painel.
 - **Associação, não causa.** Os efeitos da tela 3 comparam pessoas de perfil parecido; não dizem que a escolaridade ou a idade causam o uso.
 - **Cor ou raça:** sem diferença após o ajuste; sem ajuste, pessoas pretas e pardas usam menos. A diferença acompanha classe, escolaridade e área, que também são desigualdades raciais.
 - **Empresas: só quem tem TI.** A pergunta de IA da TIC Empresas é feita só a empresas com área ou especialista de TI.
-- **Fatores de variância provisórios** (1,3009 na TIC Domicílios; 1,1534 e 1,1745 na TIC Empresas), até a resposta do Cetic.
+- **Fatores de variância da TIC Empresas provisórios** (1,1534 em 2024 e 1,1745 em 2025), até a resposta do Cetic. O da TIC Domicílios (1,3009) foi confirmado pelo Cetic.br.
 
 ## Como reproduzir
 Requer Python 3.14 (Windows, PowerShell):
@@ -99,7 +99,7 @@ python -m venv .venv
 - **Comparação com a Europa.**
 - **Avanço entre as pessoas:** medir com a TIC Domicílios 2026.
 - **IA e mercado de trabalho:** OIT × PNAD.
-- **Fatores de variância:** atualizar quando o Cetic responder (1,3009 na TIC Domicílios; 1,1534 e 1,1745 na TIC Empresas).
+- **Fatores de variância da TIC Empresas:** atualizar quando o Cetic responder (1,1534 em 2024 e 1,1745 em 2025).
 
 ## Documentação
 - [docs/dicionario_de_dados.md](docs/dicionario_de_dados.md): tabelas, colunas e marts.

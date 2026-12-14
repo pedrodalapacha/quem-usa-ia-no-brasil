@@ -11,7 +11,7 @@
 - ✅ todo código tem rótulo no dicionário (TIPO_OCUP = 99 tratado à parte) 
 - ✅ todo usuário de internet respondeu à C13A
 - ✅ uso de IA entre usuários = 32,4990% (M1 publicada: 32,4990%)
-- ✅ margem de erro = 2,0741 (M1 publicada: 2,0741; fator 1,3009 provisório)
+- ✅ margem de erro = 2,0741 (M1 publicada: 2,0741; fator 1,3009 confirmado pelo Cetic.br)
 - ✅ parquet relido com o mesmo formato (24.535 × 256)
 
 ## Tamanho

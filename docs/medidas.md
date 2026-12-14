@@ -38,4 +38,4 @@ O projeto usa `C3 = 1` em todas as perguntas para que todas falem do mesmo grupo
 A TIC não informa a ocupação (profissão, CBO). O projeto fala de *ocupados*, não de *ocupações*.
 
 ## Incerteza
-Toda proporção é ponderada por `PESO` e acompanhada de margem de erro de 95% calculada com os 200 pesos de réplica: `var = 1,3009 × Σ(θᵣ − θ̄)² / (R − 1)`, R = 200, θ̄ = média das réplicas. O fator 1,3009 reproduz as margens publicadas nas tabelas M1, M2 e M3 e é provisório até a confirmação do Cetic.
+Toda proporção é ponderada por `PESO` e acompanhada de margem de erro de 95% calculada com os 200 pesos de réplica: `var = 1,3009 × Σ(θᵣ − θ̄)² / (R − 1)`, R = 200, θ̄ = média das réplicas. O fator 1,3009 reproduz as margens publicadas nas tabelas M1, M2 e M3 e foi confirmado pelo Cetic.br (`scale = 0.00653728727167566`, equivalente a 1,3009 × 1/199).

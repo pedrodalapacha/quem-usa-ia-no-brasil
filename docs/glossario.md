@@ -13,7 +13,7 @@ Termos usados no projeto, em linguagem para quem não é especialista.
 | **Pesos replicados (bootstrap)** | 200 versões alternativas do peso, cada uma simulando uma nova amostra sorteada. A variação do resultado entre as 200 versões mede a incerteza. |
 | **Margem de erro** | Quanto o número pode variar por ser de uma amostra, com 95% de confiança. "32,5% ± 2,1" quer dizer algo entre 30,4% e 34,6%. |
 | **Intervalo de confiança** | A faixa formada pelo número ± a margem de erro. |
-| **Fator 1,3009** | Ajuste na variância que reproduz exatamente as margens publicadas pelo Cetic. Provisório até o Cetic confirmar sua origem. |
+| **Fator 1,3009** | Ajuste na variância que reproduz exatamente as margens publicadas pelo Cetic. Vale para a TIC Domicílios 2025 (indivíduos) e foi confirmado pelo Cetic.br. |
 | **Regra para grupos pequenos** | Um grupo só aparece sozinho se tiver pelo menos 300 entrevistados e margem de no máximo ±7,5 pontos. Senão, junta com o vizinho que faz sentido (ex.: classes A e B). |
 | **Diferença não conclusiva** | Quando os intervalos de dois grupos se sobrepõem, não se pode afirmar que um é maior que o outro. |
 | **Classe econômica (Critério Brasil 2015)** | Classificação A, B, C, DE pela posse de bens, escolaridade do chefe e acesso a serviços, não pela renda declarada. |

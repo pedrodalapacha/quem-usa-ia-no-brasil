@@ -31,7 +31,7 @@ UNION ALL SELECT QUEST, 'TIPO DE OCUPAÇÃO',      TIPO_OCUP_rot     FROM pessoa
 -- Método (igual a src/estimativas.py):
 --   p      = Σ(valor·PESO) / Σ(PESO)
 --   p_r    = Σ(valor·rep_r) / Σ(rep_r), para r = 1..200
---   var    = 1,3009 × Σ(p_r − média das p_r)² / 199      (fator provisório, ver docs/dicionario_de_dados.md)
+--   var    = 1,3009 × Σ(p_r − média das p_r)² / 199      (fator confirmado pelo Cetic.br, ver docs/dicionario_de_dados.md)
 --   margem = 1,96 × √var
 CREATE OR REPLACE MACRO estimar(tabela) AS TABLE
 WITH agregado AS (

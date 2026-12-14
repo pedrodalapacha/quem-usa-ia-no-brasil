@@ -425,3 +425,13 @@
 
 **Pendência**
 - Investigar por que a exportação nativa para PDF do Desktop encolhe a tela 5 (ver a entrada anterior).
+
+## 14/12/2026 — Fator de escala da TIC Domicílios confirmado
+
+**O que foi feito**
+- O fator de escala da TIC Domicílios 2025 (indivíduos) foi confirmado pelo Cetic.br: `scale = 0.00653728727167566`, equivalente a 1,3009 × 1/199.
+- "Provisório" retirado só da TIC Domicílios, em README, docs, `src/`, `sql/` e notebook 03. As entradas antigas deste diário ficam como estavam.
+- A constante do código continua 1,3009: nenhum número publicado muda.
+
+**Pendência**
+- Fatores da TIC Empresas (1,1534 em 2024 e 1,1745 em 2025): continuam provisórios.

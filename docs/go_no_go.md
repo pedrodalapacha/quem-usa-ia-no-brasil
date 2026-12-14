@@ -88,7 +88,7 @@ Substitui a v6 abaixo, que fica como histórico.
 - **Diferença para as tabelas principais:** são **6 mercados**. Transporte, Imobiliárias/profissionais/administrativas e Artes/outros serviços estão juntos em "Serviços". O porte é o do cadastro, por isso "250 ou mais" dá 37,7% em vez de 38,2% em 2024.
 - **Reprodução:**
   - as proporções da base batem com as tabelas que vêm no mesmo arquivo até 0,005 pp nos 15 recortes de cada ano;
-  - as margens saem dos 200 pesos de réplica, com Σ(θᵣ − θ̄)²/199 e um **fator constante na variância: 1,1534 (2024) e 1,1745 (2025)**, reproduzindo as tabelas até 0,001 pp. É a mesma lógica do 1,3009 da TIC Domicílios, e a origem do fator também não é explicada.
+  - as margens saem dos 200 pesos de réplica, com Σ(θᵣ − θ̄)²/199 e um **fator constante na variância: 1,1534 (2024) e 1,1745 (2025)**, reproduzindo as tabelas até 0,001 pp. É a mesma lógica do 1,3009 da TIC Domicílios (confirmado pelo Cetic.br em 14/12/2026), mas a origem destes dois fatores não é explicada.
 - **Consequência:** o critério n ≥ 300 passa a ser verificável, e passa em todos os recortes da base por empresa.
 
 | Recorte (base por empresa) | n 2024 | n 2025 |
@@ -100,7 +100,7 @@ Substitui a v6 abaixo, que fica como histórico.
 **Decisão de Pedro (11/12/2026): fonte do capítulo 3 = base por empresa (opção B)**
 - A base por empresa (arquivo `tic_empresas_{ano}_pós_cec_base_de_microdados.zip`) é a **fonte principal de todas as telas e conclusões** do capítulo 3, com **6 mercados**: Indústria de transformação; Construção; Comércio e reparação de veículos; Alojamento e alimentação; Informação e comunicação; Serviços.
 - **Os três mercados agrupados em "Serviços"** (Transporte, armazenagem e correio; Imobiliárias, profissionais, científicas e administrativas; Artes, cultura, esporte e outros serviços) aparecem só numa nota ou dica de ferramenta, com os números das tabelas publicadas e o rótulo **"dado publicado pelo Cetic, sem reprodução"**. Nenhuma conclusão se apoia neles.
-- **Fatores de variância provisórios:** 1,1534 (2024) e 1,1745 (2025), sobre Σ(θᵣ − θ̄)²/199. Foram calibrados contra as margens das tabelas do mesmo arquivo, e a origem não é explicada pelo Cetic. Ficam provisórios como o 1,3009 da TIC Domicílios. O notebook `notebooks/04_ia_nas_empresas.ipynb` mostra como eles afetam a margem do crescimento.
+- **Fatores de variância provisórios:** 1,1534 (2024) e 1,1745 (2025), sobre Σ(θᵣ − θ̄)²/199. Foram calibrados contra as margens das tabelas do mesmo arquivo, e a origem não é explicada pelo Cetic. Continuam provisórios; o 1,3009 da TIC Domicílios foi confirmado pelo Cetic.br em 14/12/2026. O notebook `notebooks/04_ia_nas_empresas.ipynb` mostra como eles afetam a margem do crescimento.
 - **O nome do arquivo é citado como está.** O projeto não interpreta a sigla do nome.
 - Opções que existiam, para registro: A (tabelas publicadas, 8 mercados, margens não reproduzíveis, sem n por setor); B (escolhida).
 
@@ -117,7 +117,7 @@ Substitui a v6 abaixo, que fica como histórico.
 | Download sem intervenção manual | Funciona do computador local ✅ |
 | Rótulos das variáveis | Conferidos no dicionário v1.1 ✅ |
 | Proporções publicadas (M1, M2, M3) | Reproduzidas até a 4ª casa ✅ (universo de cada tabela documentado) |
-| Margens de erro publicadas | Reproduzidas com fator 1,3009 sobre `Σ(θᵣ − θ̄)² / (R − 1)` ✅ — origem do fator: e-mail ao Cetic |
+| Margens de erro publicadas | Reproduzidas com fator 1,3009 sobre `Σ(θᵣ − θ̄)² / (R − 1)` ✅ — fator confirmado pelo Cetic.br (14/12/2026) |
 | Variável de trabalho (pergunta 5) | Ocupados (`PEA` 1–3) passa na regra; não há CBO ✅ |
 | Documentos | `dicionario_de_dados.md`, `licencas.md`, `glossario.md`, `medidas.md` ✅ |
 
@@ -132,7 +132,7 @@ Substitui a decisão "escopo enxuto" abaixo, que fica como histórico.
 - **Microsoft AI Diffusion:** só um número de contexto (Brasil 20,2%, 58º de 147 no 2º tri de 2026), sem regressão entre países, com a ressalva de que mede outra coisa (telemetria, pessoas de 15 a 64 anos).
 - **Saem** (viram "próximos passos" no README): Análise A (regressão entre países com o Banco Mundial), capítulo de empresas (TIC Empresas × Eurostat) e as fontes apenas citadas (AI Index, OIT, "Canaries" etc.).
 - **Power BI:** ~~3 telas~~ → 5 telas em formato de storytelling (decisão de 10/12/2026, abaixo).
-- **Continuam valendo:** a regra para grupos pequenos e o fator 1,3009 na variância (provisório, até a resposta do Cetic).
+- **Continuam valendo:** a regra para grupos pequenos e o fator 1,3009 na variância (confirmado pelo Cetic.br em 14/12/2026).
 
 **As 5 perguntas**
 | # | Pergunta | Variáveis | Condição antes de usar |
@@ -145,7 +145,7 @@ Substitui a decisão "escopo enxuto" abaixo, que fica como histórico.
 
 **Resultado da sessão 2 (10/12/2026)**
 - **Pergunta 3 (M2) e 4 (M3): ✅ denominadores reproduzidos** até a 4ª casa. O Cetic usa `C13A == 1` (M2) e `C13A == 0` (M3) sem filtrar `C3`, apesar do título "usuários de internet". Na análise própria usaremos `C3 == 1` em tudo, por coerência com a M1 (diferença < 1 ponto). Detalhes em `docs/dicionario_de_dados.md`.
-- **Fator 1,3009: confirmado em M1, M2 e M3** (razão de variâncias 1,3008–1,3009 em todos os testes). Continua provisório só quanto à *origem*; e-mail ao Cetic redigido.
+- **Fator 1,3009: confirmado em M1, M2 e M3** (razão de variâncias 1,3008–1,3009 em todos os testes). Confirmado pelo Cetic.br em 14/12/2026: `scale = 0.00653728727167566`, equivalente a 1,3009 × 1/199.
 - **Pergunta 5: ✅ viável, com ajuste de nome.** Não existe variável de *ocupação* (CBO/ISCO); existe condição de atividade (`PEA`), posição na ocupação (`OCUP_12`) e formalidade (`TIPO_OCUP`). Ocupados = `PEA` 1–3. Entre usuários de internet:
 
 | Recorte | n | Uso de IA | Regra |
@@ -386,5 +386,5 @@ Base: quem respondeu à C13A (códigos 0, 1, 97 e 98). Ponderado por `PESO`. Os 
 - ~~Calcular "classes A e B juntas" com intervalo.~~ Feito: 53,3% ± 6,5.
 - ~~Conferir o rótulo de `GRAU_INST_1 = 1`.~~ Feito.
 - ~~Conferir rótulos de `COD_REGIAO_2` e `AREA`.~~ Feito.
-- Confirmar com o Cetic a origem do fator 1,3009 na variância (e-mail redigido em 10/12/2026, aguardando envio por Pedro).
+- ~~Confirmar com o Cetic o fator 1,3009 na variância.~~ Confirmado pelo Cetic.br em 14/12/2026.
 - ~~Reproduzir o denominador da tabela M2.~~ Feito (e M3 também).
